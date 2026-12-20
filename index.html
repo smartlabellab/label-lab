@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E4E4A">
+  <title>라벨 랩 · LABEL LAB — 약·영양제·스킨케어 자동 스케줄 & 상호작용 체크</title>
+  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. 모든 기록은 내 브라우저에만 저장됩니다.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🧪</div>
+        <div class="brand-text">
+          <div class="brand-name">라벨 랩 <span class="brand-en">LABEL LAB</span></div>
+          <div class="brand-tag">약 · 영양제 · 스킨케어를 한눈에 정리하는 나만의 라벨 실험실</div>
+        </div>
+      </div>
+      <div class="top-side">
+        <span class="local-pill" title="모든 기록은 서버로 전송되지 않습니다.">🔒 이 기기에만 저장</span>
+      </div>
+    </header>
+
+    <div class="disclaimer" role="note" aria-label="의학적 안전 고지">
+      <span class="disclaimer-icon" aria-hidden="true">⚠️</span>
+      <p id="disclaimer-text"></p>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="주요 기능">
+      <button class="tab active" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="true" data-tab="schedule">
+        <span class="tab-icon" aria-hidden="true">🗓️</span>
+        <span class="tab-label"><b>내 스케줄</b><small>복용·도포 자동 타임라인</small></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-interactions" aria-controls="tab-interactions" aria-selected="false" data-tab="interactions">
+        <span class="tab-icon" aria-hidden="true">🧬</span>
+        <span class="tab-label"><b>상호작용 · CYP 체크</b><small>4단계 위험도 교차 검사</small></span>
+        <span class="tab-dot" id="tab-dot-interactions" hidden></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-nutrition" aria-controls="tab-nutrition" aria-selected="false" data-tab="nutrition">
+        <span class="tab-icon" aria-hidden="true">📊</span>
+        <span class="tab-label"><b>영양소 % · 위시리스트</b><small>권장량·상한선(UL) 계산</small></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-encyclopedia" aria-controls="tab-encyclopedia" aria-selected="false" data-tab="encyclopedia">
+        <span class="tab-icon" aria-hidden="true">📚</span>
+        <span class="tab-label"><b>성분 백과</b><small>7대 분류·121종 성분</small></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-factcheck" aria-controls="tab-factcheck" aria-selected="false" data-tab="factcheck">
+        <span class="tab-icon" aria-hidden="true">🔬</span>
+        <span class="tab-label"><b>진짜 효과 있을까?</b><small>근거·흡수율·제형 팩트체크</small></span>
+      </button>
+    </nav>
+
+    <main id="main">
+      <!-- ───────────── 1. 내 스케줄 ───────────── -->
+      <section class="tab-panel active" id="tab-schedule" role="tabpanel" aria-labelledby="tabbtn-schedule">
+        <div class="panel-head">
+          <div>
+            <h2>내 스케줄</h2>
+            <p class="panel-sub">담아 둔 약·영양제·화장품을 최적 시간대 타임라인으로 자동 정리합니다.</p>
+          </div>
+          <div class="panel-actions">
+            <button class="btn primary" id="btn-example" type="button">✨ 예시 루틴 불러오기</button>
+            <button class="btn ghost" id="btn-backup" type="button">⬇ JSON 백업</button>
+            <label class="btn ghost" for="file-restore">⬆ JSON 복원<input id="file-restore" type="file" accept="application/json,.json" hidden></label>
+            <button class="btn danger-ghost" id="btn-reset" type="button">초기화</button>
+          </div>
+        </div>
+
+        <div class="product-tools">
+          <div class="card product-card" id="product-preset-card">
+            <div class="card-head wrap">
+              <div>
+                <h3 class="card-title">🏷️ 제품(브랜드)으로 한 번에 담기 <span class="pill-soft" id="product-count-pill">프리셋</span></h3>
+                <p class="panel-sub small">공식 라벨로 확인한 인기 제품을 클릭 한 번에 전 성분·함량 추가. 이미 먹는 종합비타민이 있으면 중복·UL 초과를 즉시 적발합니다.</p>
+              </div>
+            </div>
+            <div class="search-wrap">
+              <input class="search-input" id="product-search" type="search" autocomplete="off" placeholder="브랜드·제품명 검색 (예: 센트룸, 얼라이브, 오쏘몰, 락토핏)" aria-label="제품 프리셋 검색">
+            </div>
+            <div class="quick-row" id="product-quick"></div>
+            <div class="product-list" id="product-list"></div>
+          </div>
+          <div class="card parser-card" id="label-parser-card">
+            <div class="card-head wrap">
+              <div>
+                <h3 class="card-title">📋 라벨 텍스트 붙여넣기 자동 파서</h3>
+                <p class="panel-sub small">DB에 없는 제품도 쿠팡·아이허브·공식몰 성분표를 그대로 붙여넣으면 브라우저에서 성분명+함량을 자동 추출합니다. (외부 API·제미나이 0회)</p>
+              </div>
+            </div>
+            <textarea id="parser-text" class="parser-text" rows="4" placeholder="예)&#10;비타민 A 900mcg&#10;비타민 D3 2000 IU&#10;아연 15mg" aria-label="성분표 텍스트 붙여넣기"></textarea>
+            <div class="parser-actions">
+              <button class="btn primary" id="parser-run" type="button">🔍 분석하기</button>
+              <button class="btn ghost" id="parser-sample" type="button">예시 붙여넣기</button>
+              <button class="btn ghost" id="parser-clear" type="button">지우기</button>
+            </div>
+            <div id="parser-result" class="parser-result"></div>
+          </div>
+        </div>
+        <div id="product-result" class="product-result" aria-live="polite"></div>
+
+        <div class="sched-layout">
+          <div class="sched-left">
+            <div class="card add-card">
+              <h3 class="card-title">내 루틴에 담기</h3>
+              <div class="search-wrap">
+                <input class="search-input" id="sched-search" type="search" autocomplete="off" placeholder="약·영양제·화장품 검색 (예: 비스포스포네이트, 레티놀)" aria-label="내 루틴에 추가할 성분 검색">
+                <div class="suggest" id="sched-suggest" hidden role="listbox"></div>
+              </div>
+              <div class="quick-row" id="sched-quick"></div>
+              <div class="routine-head">
+                <h4>담은 항목 <span class="count-pill" id="routine-count">0</span></h4>
+                <span class="hint">함량을 바꾸면 영양소 %에 바로 반영됩니다.</span>
+              </div>
+              <div class="routine-list" id="routine-list"></div>
+              <p class="privacy-note">🔒 모든 기록은 이 브라우저(localStorage)에만 저장됩니다. JSON 백업·복원으로 다른 기기에 옮길 수 있어요.</p>
+            </div>
+          </div>
+
+          <div class="sched-right">
+            <div class="card timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="card-title">오늘의 타임라인</h3>
+                  <p class="panel-sub small" id="timeline-sub">루틴을 담으면 시간대별로 자동 배치됩니다.</p>
+                </div>
+                <div class="timeline-badges" id="timeline-badges"></div>
+              </div>
+              <div id="timeline" class="timeline"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── 2. 상호작용 · CYP 체크 ───────────── -->
+      <section class="tab-panel" id="tab-interactions" role="tabpanel" aria-labelledby="tabbtn-interactions">
+        <div class="panel-head">
+          <div>
+            <h2>상호작용 · CYP 체크</h2>
+            <p class="panel-sub">내 루틴(과 위시리스트) 안의 모든 조합을 4단계 위험도로 교차 검사하고, CYP450 효소 역할을 살펴봅니다.</p>
+          </div>
+        </div>
+
+        <div class="stat-row" id="inter-stats"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">내 루틴 교차 검사</h3>
+              <p class="panel-sub small" id="inter-sub"></p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="include-wishlist">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-label">위시리스트도 함께 검사</span>
+            </label>
+          </div>
+          <div id="interaction-list" class="inter-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head wrap">
+            <div>
+              <h3 class="card-title">CYP450 · P-gp 효소 탐색</h3>
+              <p class="panel-sub small">억제제(Inhibitor)는 기질의 혈중농도를 높이고, 유도제(Inducer)는 낮춥니다.</p>
+            </div>
+            <div class="pill-tabs" id="cyp-tabs" role="tablist" aria-label="CYP 효소 선택"></div>
+          </div>
+          <div id="cyp-personal"></div>
+          <div id="cyp-panel"></div>
+        </div>
+      </section>
+
+      <!-- ───────────── 3. 영양소 % · 위시리스트 ───────────── -->
+      <section class="tab-panel" id="tab-nutrition" role="tabpanel" aria-labelledby="tabbtn-nutrition">
+        <div class="panel-head">
+          <div>
+            <h2>영양소 % · 위시리스트</h2>
+            <p class="panel-sub">성인 19~49세 일반 기준으로 권장량 대비 %와 상한섭취량(UL) 초과를 계산합니다.</p>
+          </div>
+          <div class="toggle-group">
+            <div class="seg" id="ref-toggle" role="group" aria-label="영양소 기준 선택">
+              <button type="button" data-ref="kr" class="active">🇰🇷 식약처 KDRIs</button>
+              <button type="button" data-ref="us">🇺🇸 NIH ODS</button>
+            </div>
+            <div class="seg" id="sex-toggle" role="group" aria-label="성별 기준 선택">
+              <button type="button" data-sex="f" class="active">여성</button>
+              <button type="button" data-sex="m">남성</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-row" id="nut-stats"></div>
+        <div id="nut-interference" class="interference-wrap"></div>
+
+        <div class="card">
+          <div class="card-head wrap">
+            <div>
+              <h3 class="card-title">일일 영양소 게이지</h3>
+              <p class="panel-sub small" id="nut-basis"></p>
+            </div>
+            <div class="filters" id="nut-filters" role="group" aria-label="영양소 상태 필터">
+              <button type="button" data-filter="all" class="active">전체</button>
+              <button type="button" data-filter="under">부족 (&lt;70%)</button>
+              <button type="button" data-filter="over">⚠️ UL 초과</button>
+              <button type="button" data-filter="taken">섭취 중</button>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span class="legend"><i class="dot under"></i>부족 &lt;70%</span>
+            <span class="legend"><i class="dot ok"></i>적정 70~100%</span>
+            <span class="legend"><i class="dot sufficient"></i>충분 100%~UL</span>
+            <span class="legend"><i class="dot over"></i>⚠️ UL 초과</span>
+          </div>
+          <div class="nutrient-grid" id="nutrient-bars"></div>
+        </div>
+
+        <div class="card wishlist-card">
+          <div class="card-head wrap">
+            <div>
+              <h3 class="card-title">사기 전 미리 체크 · 위시리스트</h3>
+              <p class="panel-sub small">담아만 두고, ‘가상 추가’를 켜면 지금 루틴에 넣었을 때의 함량 변화·UL 초과·상호작용을 미리 시뮬레이션합니다.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="wishlist-sim">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-label">현재 루틴에 가상 추가해보기</span>
+            </label>
+          </div>
+          <div class="search-wrap">
+            <input class="search-input" id="wish-search" type="search" autocomplete="off" placeholder="위시리스트에 담을 약·영양제·화장품 검색" aria-label="위시리스트에 담을 성분 검색">
+            <div class="suggest" id="wish-suggest" hidden role="listbox"></div>
+          </div>
+          <div class="quick-row" id="wish-quick"></div>
+          <div id="wishlist-list" class="wish-list"></div>
+          <div id="sim-result"></div>
+        </div>
+      </section>
+
+      <!-- ───────────── 4. 성분 백과 ───────────── -->
+      <section class="tab-panel" id="tab-encyclopedia" role="tabpanel" aria-labelledby="tabbtn-encyclopedia">
+        <div class="panel-head">
+          <div>
+            <h2>성분 백과</h2>
+            <p class="panel-sub">7대 대분류·세부 소분류·다중 태그 교차 소속으로 의약품·영양제·화장품을 탐색하고, 레티노이드 비교표까지 확인하세요.</p>
+          </div>
+          <div class="enc-count" id="enc-count"></div>
+        </div>
+
+        <div class="card enc-controls">
+          <div class="search-wrap">
+            <input class="search-input" id="enc-search" type="search" autocomplete="off" placeholder="성분명·영문명·별칭 검색 (예: 레티놀, adapalene, 자몽)" aria-label="성분 백과 검색">
+          </div>
+          <div class="chip-row" id="enc-cats" role="group" aria-label="대분류 필터"></div>
+          <div class="chip-row sub" id="enc-subs" role="group" aria-label="소분류 필터" hidden></div>
+          <div class="chip-row small">
+            <span class="chip-row-label">뱃지 필터</span>
+            <div id="enc-tags" class="chip-inline" role="group" aria-label="뱃지 필터"></div>
+            <button class="chip mini" id="enc-retinoid-btn" type="button">📊 레티노이드 비교표 보기</button>
+          </div>
+        </div>
+
+        <div id="retinoid-compare" class="card compare-card" hidden></div>
+        <div id="enc-grid" class="enc-grid"></div>
+        <div id="enc-empty" class="empty-state" hidden>검색 결과가 없어요. 다른 검색어나 필터를 사용해 다시 찾아보세요.</div>
+      </section>
+
+      <!-- ───────────── 5. 진짜 효과 있을까? ───────────── -->
+      <section class="tab-panel" id="tab-factcheck" role="tabpanel" aria-labelledby="tabbtn-factcheck">
+        <div class="panel-head">
+          <div>
+            <h2>🔬 진짜 효과 있을까?</h2>
+            <p class="panel-sub">광고 문구를 공식 기관·동료심사 논문으로 검증합니다. 근거 수준 · 흡수율/분자량 · 제형별 차이 · 광고 팩트체크.</p>
+          </div>
+          <div class="enc-count" id="fc-count"></div>
+        </div>
+        <div class="fc-hero" id="fc-hero"></div>
+        <div class="fc-filter" id="fc-filter" role="group" aria-label="근거 수준 필터"></div>
+        <div class="fc-grid" id="fc-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p id="footer-disclaimer"></p>
+      <p class="footer-meta">라벨 랩 LABEL LAB · v1.2.0-prototype · 최종 데이터 검토 2026-12-20 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음</p>
+    </footer>
+  </div>
+
+  <!-- 상세 모달 -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-modal-close aria-label="닫기">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
