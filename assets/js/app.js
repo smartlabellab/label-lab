@@ -841,7 +841,7 @@
     var guideCount = rows.filter(function (r) { return r.st.status === 'guide'; }).length;
 
     $('#nut-stats').innerHTML =
-      '<div class="stat tone-teal"><div class="stat-num">' + taken.length + '<span style="font-size:13px;font-weight:700;color:var(--muted)"> / ' + calcCount + '</span></div><div class="stat-label">📦 섭취 중인 영양소 <small>(가이드 ' + guideCount + '종 별도)</small></div></div>' +
+      '<div class="stat tone-teal"><div class="stat-num">' + taken.length + '<span style="font-size:13px;font-weight:700;color:var(--muted)"> / ' + calcCount + '</span></div><div class="stat-label">📦 섭취 중인 영양소' + (guideCount ? ' <small>(가이드 ' + guideCount + '종 별도)</small>' : '') + '</div></div>' +
       '<div class="stat ok" style="--x:1"><div class="stat-num" style="color:var(--good)">' + met.length + '</div><div class="stat-label">✅ 충족 (권장량 70% 이상)</div></div>' +
       '<div class="stat"><div class="stat-num" style="color:var(--info)">' + lacking.length + '</div><div class="stat-label">📉 부족 · 미기록 (&lt;70%)</div></div>' +
       '<div class="stat critical"><div class="stat-num">' + over.length + '</div><div class="stat-label">⚠️ 상한섭취량(UL) 초과</div></div>';
