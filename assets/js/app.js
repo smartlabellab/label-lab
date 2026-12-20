@@ -86,6 +86,7 @@
     encSub: null,
     encTag: null,
     fcFilter: 'all',
+    fcQuery: '',
     productQuery: '',
     parsed: null,
     cyp: 'CYP3A4',
@@ -713,7 +714,7 @@
   }
 
   // ───────────────────────── 렌더: 영양소 ─────────────────────────
-  var STATUS_LABEL = { under: '부족', ok: '적정 충족', sufficient: '충분', over: '⚠️ 상한섭취량 초과!', none: '부족 · 미기록' };
+  var STATUS_LABEL = { under: '부족', ok: '적정 충족', sufficient: '충분', over: '⚠️ 상한섭취량 초과!', none: '부족 · 미기록', guide: '📏 가이드 전용' };
 
   function computeNutrients(entries) {
     var totals = {};
@@ -729,40 +730,82 @@
     return totals;
   }
 
+  // v1.4: 기준(KR/US)에 따라 UL 전환 + 성별 UL(콜린 등) 지원
+  function ulFor(n) {
+    if (state.ref === 'us' && n.ulUs != null) return n.ulUs;
+    if (n.ulSex) return n.ulSex[state.sex];
+    return n.ul;
+  }
+
   function statusFor(n, amount) {
+    var ul = ulFor(n);
+    if (n.guideOnly) return { pct: null, status: 'guide', target: null, ul: ul };
     var target = n[state.ref][state.sex];
-    var ul = n.ul;
     var pct = target > 0 ? (amount / target) * 100 : 0;
-    if (amount <= 0) return { pct: 0, status: 'none', target: target };
-    if (pct < 70) return { pct: pct, status: 'under', target: target };
-    if (ul && amount > ul) return { pct: pct, status: 'over', target: target };
-    if (pct <= 100) return { pct: pct, status: 'ok', target: target };
-    return { pct: pct, status: 'sufficient', target: target };
+    if (amount <= 0) return { pct: 0, status: 'none', target: target, ul: ul };
+    if (pct < 70) return { pct: pct, status: 'under', target: target, ul: ul };
+    if (ul && amount > ul) return { pct: pct, status: 'over', target: target, ul: ul };
+    if (pct <= 100) return { pct: pct, status: 'ok', target: target, ul: ul };
+    return { pct: pct, status: 'sufficient', target: target, ul: ul };
+  }
+
+  function ulBadgeHtml(n, ul) {
+    if (ul == null) return '<span class="ul-badge none">UL 미설정</span>';
+    if (n.ulIsReference) return '<span class="ul-badge ref">참고 경고선 ' + amountText(ul, n) + '</span>';
+    return '<span class="ul-badge set">🛑 UL ' + amountText(ul, n) + '</span>';
+  }
+
+  function nutGuideDetailsHtml(n) {
+    return '<details class="nut-guide" data-nut-guide="' + esc(n.id) + '">' +
+      '<summary>📏 부족·과다·형태별 가이드</summary>' +
+      '<div class="ng-list">' +
+      '<div class="ng-row def"><b>부족 시</b><span>' + esc(n.deficiencyShort) + '</span></div>' +
+      '<div class="ng-row exc"><b>초과 시</b><span>' + esc(n.excessShort) + '</span></div>' +
+      '<div class="ng-row frm"><b>형태별</b><span>' + esc(n.formSummary) + '</span></div>' +
+      '</div>' +
+      '<button type="button" class="btn tiny ghost ng-more" data-open-nut="' + esc(n.id) + '">📏 전체 가이드 보기 →</button>' +
+      '</details>';
   }
 
   function nutCardHtml(n, amount) {
     var st = statusFor(n, amount);
-    var target = st.target, ul = n.ul;
+    var ul = st.ul, target = st.target;
+    var ulBadge = ulBadgeHtml(n, ul);
+    if (n.guideOnly) {
+      var gAmt = (n.kr && n.kr.f > 0)
+        ? ('KR ' + n.rda_ai.kr + ' · US ' + n.rda_ai.us)
+        : n.rda_ai.kr;
+      return '<div class="nut-card guide" data-nut="' + esc(n.id) + '">' +
+        '<div class="nut-top"><span class="nut-name">' + esc(n.name) + '</span><span class="nut-pct guide">가이드</span></div>' +
+        '<div class="nut-amt">' + esc(gAmt) + '</div>' +
+        '<div class="nut-status-row"><span class="status-chip guide">📏 가이드 전용</span>' + ulBadge + '<span class="nut-extra">' + esc(n.guideNote || '') + '</span></div>' +
+        nutGuideDetailsHtml(n) +
+        '</div>';
+    }
     var scaleMax = ul ? ul : Math.max(target * 2, amount * 1.05);
     var fillPct = Math.max(0, Math.min(100, (amount / scaleMax) * 100));
     var tickPct = Math.max(0, Math.min(100, (target / scaleMax) * 100));
     var ulPct = ul && amount > 0 ? Math.round((amount / ul) * 100) : null;
+    var ulWord = (ul && n.ulIsReference) ? '참고선' : 'UL';
     var extra = '';
-    if (ul) extra = 'UL의 ' + (ulPct != null ? ulPct + '%' : '0%');
+    if (ul) extra = ulWord + '의 ' + (ulPct != null ? ulPct + '%' : '0%');
     else extra = 'UL 미설정';
 
     var html = '<div class="nut-card ' + st.status + '" data-nut="' + esc(n.id) + '">' +
       '<div class="nut-top"><span class="nut-name">' + esc(n.name) + '</span><span class="nut-pct">' + pctText(st.pct) + '</span></div>' +
-      '<div class="nut-amt">' + amountText(amount, n) + ' / 권장 ' + amountText(target, n) + (ul ? ' · UL ' + amountText(ul, n) : '') + '</div>' +
+      '<div class="nut-amt">' + amountText(amount, n) + ' / 권장 ' + amountText(target, n) + (ul ? ' · ' + ulWord + ' ' + amountText(ul, n) : '') + '</div>' +
       '<div class="bar-wrap" role="img" aria-label="' + esc(n.name) + ' 권장량 대비 ' + Math.round(st.pct) + '%">' +
       '<div class="bar-fill" style="width:' + fillPct.toFixed(2) + '%"></div>' +
       '<div class="bar-tick" style="left:' + tickPct.toFixed(2) + '%" title="권장량 100%"></div>' +
       (ul ? '<div class="bar-ul" title="상한섭취량(UL)"></div>' : '') +
       '</div>' +
-      '<div class="nut-status-row"><span class="status-chip ' + st.status + '">' + STATUS_LABEL[st.status] + '</span><span class="nut-extra">' + (st.status === 'over' ? '목표 대비 ' + pctText(st.pct) + ' · ' + extra : extra) + '</span></div>';
+      '<div class="nut-status-row"><span class="status-chip ' + st.status + '">' + STATUS_LABEL[st.status] + '</span><span class="nut-extra">' + (st.status === 'over' ? '목표 대비 ' + pctText(st.pct) + ' · ' + extra : extra) + '</span>' + ulBadge + '</div>';
 
+    if (n.cardWarning) {
+      html += '<div class="nut-warn">⚠️ ' + esc(n.cardWarning) + '</div>';
+    }
     if (st.status === 'over') {
-      html += '<div class="nut-note" style="color:var(--crit)">⚠️ 상한섭취량(UL)을 ' + num(amount - ul) + ' ' + esc(n.unit) + ' 초과했어요. ' + esc(n.note) + '</div>';
+      html += '<div class="nut-note" style="color:var(--crit)">⚠️ ' + (n.ulIsReference ? '참고 경고선' : '상한섭취량(UL)') + '을 ' + num(amount - ul) + ' ' + esc(n.unit) + ' 초과했어요. ' + esc(n.note) + '</div>';
     } else if (st.status === 'under' || st.status === 'none') {
       html += '<div class="nut-note">' + esc(n.note) + '</div>';
       html += '<div class="nut-suggest"><span class="lbl">보충 후보</span>';
@@ -773,6 +816,7 @@
       });
       html += '</div>';
     }
+    html += nutGuideDetailsHtml(n);
     html += '</div>';
     return html;
   }
@@ -793,14 +837,16 @@
     var met = rows.filter(function (r) { return r.st.status === 'ok' || r.st.status === 'sufficient'; });
     var lacking = rows.filter(function (r) { return r.st.status === 'under' || r.st.status === 'none'; });
     var over = rows.filter(function (r) { return r.st.status === 'over'; });
+    var calcCount = rows.filter(function (r) { return r.st.status !== 'guide'; }).length;
+    var guideCount = rows.filter(function (r) { return r.st.status === 'guide'; }).length;
 
     $('#nut-stats').innerHTML =
-      '<div class="stat tone-teal"><div class="stat-num">' + taken.length + '<span style="font-size:13px;font-weight:700;color:var(--muted)"> / ' + NUT.length + '</span></div><div class="stat-label">📦 섭취 중인 영양소</div></div>' +
+      '<div class="stat tone-teal"><div class="stat-num">' + taken.length + '<span style="font-size:13px;font-weight:700;color:var(--muted)"> / ' + calcCount + '</span></div><div class="stat-label">📦 섭취 중인 영양소 <small>(가이드 ' + guideCount + '종 별도)</small></div></div>' +
       '<div class="stat ok" style="--x:1"><div class="stat-num" style="color:var(--good)">' + met.length + '</div><div class="stat-label">✅ 충족 (권장량 70% 이상)</div></div>' +
       '<div class="stat"><div class="stat-num" style="color:var(--info)">' + lacking.length + '</div><div class="stat-label">📉 부족 · 미기록 (&lt;70%)</div></div>' +
       '<div class="stat critical"><div class="stat-num">' + over.length + '</div><div class="stat-label">⚠️ 상한섭취량(UL) 초과</div></div>';
 
-    $('#nut-basis').textContent = '기준: ' + (state.ref === 'kr' ? '식약처 「2020 한국인 영양소 섭취기준」' : 'NIH ODS Fact Sheets') + ' · 성인 19~49세 ' + (state.sex === 'f' ? '여성' : '남성') + ' 일반 기준 · 막대 눈금은 권장량 100%, 오른쪽 끝선은 UL';
+    $('#nut-basis').textContent = '기준: ' + (state.ref === 'kr' ? '보건복지부 「2025 한국인 영양소 섭취기준」' : 'NIH ODS Fact Sheets') + ' · 성인 19~49세 ' + (state.sex === 'f' ? '여성' : '남성') + ' 일반 기준 · 막대 눈금은 권장량 100%, 오른쪽 끝선은 UL · 카드마다 📏 부족·과다·형태별 가이드 포함';
 
     // 약물·영양소 간섭
     var interf = D.nutrientInterferences.filter(function (ni) {
@@ -813,7 +859,7 @@
 
     // 필터 적용 & 정렬
     var sorted = rows.slice().sort(function (a, b) {
-      var pri = { over: 0, under: 1, none: 2, ok: 3, sufficient: 4 };
+      var pri = { over: 0, under: 1, none: 2, ok: 3, sufficient: 4, guide: 5 };
       return pri[a.st.status] - pri[b.st.status] || a.idx - b.idx;
     });
     var show = sorted.filter(function (r) {
@@ -888,7 +934,7 @@
       var n = ch.n;
       var overCls = ch.sc.status === 'over' ? ' over' : '';
       var deltaNote = ch.sc.status === 'over'
-        ? (ch.newlyOver ? '⚠️ UL 초과 새로 발생! (UL ' + num(n.ul) + ' ' + esc(n.unit) + ')' : '⚠️ UL 초과 유지')
+        ? (ch.newlyOver ? '⚠️ UL 초과 새로 발생! (UL ' + num(ch.sc.ul) + ' ' + esc(n.unit) + ')' : '⚠️ UL 초과 유지')
         : (ch.sc.status === 'sufficient' || ch.sc.status === 'ok' ? '권장 충족' : ch.sc.status === 'under' ? '아직 부족' : '');
       return '<div class="sim-row' + overCls + '" data-sim-nut="' + esc(n.id) + '">' +
         '<span><b>' + esc(n.name) + '</b> ' + amountText(ch.before, n) + ' → ' + amountText(ch.after, n) + '</span>' +
@@ -898,7 +944,7 @@
 
     var overChanges = changes.filter(function (c) { return c.newlyOver; });
     var alerts = overChanges.map(function (c) {
-      return '<div class="sim-alert">⚠️ <b>' + esc(c.n.name) + '</b>: 가상 추가 시 ' + amountText(c.after, c.n) + '로 상한섭취량(UL ' + amountText(c.n.ul, c.n) + ')을 초과해요!</div>';
+      return '<div class="sim-alert">⚠️ <b>' + esc(c.n.name) + '</b>: 가상 추가 시 ' + amountText(c.after, c.n) + '로 상한섭취량(UL ' + amountText(c.sc.ul, c.n) + ')을 초과해요!</div>';
     }).join('');
 
     var hitHtml = newHits.map(function (h) {
@@ -1058,9 +1104,10 @@
     var over = [];
     NUT.forEach(function (n) {
       var amt = proTotals[n.id] || 0;
-      if (n.ul && amt > n.ul) {
-        var wasOver = (beforeTotals[n.id] || 0) > n.ul;
-        over.push({ nutrient: n, amount: amt, newly: !wasOver, pct: Math.round((amt / n.ul) * 100) });
+      var ul = ulFor(n);
+      if (ul && amt > ul) {
+        var wasOver = (beforeTotals[n.id] || 0) > ul;
+        over.push({ nutrient: n, amount: amt, newly: !wasOver, pct: Math.round((amt / ul) * 100), ul: ul });
       }
     });
     var proHits = computeInteractions(proEntries);
@@ -1097,7 +1144,8 @@
     if (r.over.length) {
       html += '<div class="pr-warn over"><b>⚠️ 상한섭취량(UL) 초과 ' + r.over.length + '종</b> — ' +
         r.over.map(function (o) {
-          return esc(o.nutrient.name) + ' ' + fmtAmount(o.amount) + ' ' + esc(o.nutrient.unit) + ' (UL ' + fmtAmount(o.nutrient.ul) + esc(o.nutrient.unit) + '의 ' + o.pct + '%' + (o.newly ? ', 신규 초과' : ', 이미 초과') + ')';
+          var oUl = o.ul != null ? o.ul : o.nutrient.ul;
+          return esc(o.nutrient.name) + ' ' + fmtAmount(o.amount) + ' ' + esc(o.nutrient.unit) + ' (' + (o.nutrient.ulIsReference ? '참고 ' : 'UL ') + fmtAmount(oUl) + esc(o.nutrient.unit) + '의 ' + o.pct + '%' + (o.newly ? ', 신규 초과' : ', 이미 초과') + ')';
         }).join(' · ') + '</div>';
     } else if (r.addedCount > 0 || r.itemsCount > 0) {
       html += '<div class="pr-ok">✅ 현재 루틴과 합쳐도 상한섭취량(UL)을 초과하는 영양소가 없어요.</div>';
@@ -1348,6 +1396,33 @@
       '</article>';
   }
 
+  // v1.4: 진짜 효과 있을까? 실시간 검색
+  var _fcHay = {};
+  function fcHaystack(fc) {
+    if (_fcHay[fc.id]) return _fcHay[fc.id];
+    var ing = ING_BY_ID[fc.ingredientId];
+    var parts = [fc.title, fc.shortTitle, fc.verdict, fc.levelLabel, fc.levelDesc];
+    if (ing) parts.push(ing.name, ing.nameEn, (ing.aliases || []).join(' '), ing.summary);
+    if (fc.absorption) {
+      parts.push(fc.absorption.text);
+      (fc.absorption.metrics || []).forEach(function (m) { parts.push(m.label, m.value); });
+    }
+    (fc.formulations || []).forEach(function (f) { parts.push(f.name, f.absorption, f.evidence); });
+    (fc.claims || []).forEach(function (c) { parts.push(c.quote, c.verdict, c.analysis); });
+    (fc.keyPoints || []).forEach(function (k) { parts.push(k); });
+    (fc.cautions || []).forEach(function (k) { parts.push(k); });
+    var hay = parts.join(' ').toLowerCase().replace(/[“”"']/g, '');
+    _fcHay[fc.id] = hay;
+    return hay;
+  }
+  function fcMatchesQuery(fc, q) {
+    var s = String(q || '').trim().toLowerCase();
+    if (!s) return true;
+    var tokens = s.replace(/[“”"']/g, '').split(/\s+/).filter(Boolean);
+    var hay = fcHaystack(fc);
+    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+  }
+
   function renderFactCheck() {
     var hero = $('#fc-hero');
     if (hero && !hero.innerHTML) {
@@ -1356,21 +1431,31 @@
         '<div class="fc-levels">' + Object.keys(EVIDENCE).map(function (k) { return '<span class="fc-badge lv-' + esc(k) + '">' + esc(EVIDENCE[k].icon) + ' ' + esc(EVIDENCE[k].label) + ' <small>' + esc(EVIDENCE[k].desc) + '</small></span>'; }).join('') + '</div>' +
         '<p class="fc-hero-note">' + esc((D.meta && D.meta.factcheckNote) || '') + '</p></div>';
     }
+    var q = state.fcQuery || '';
+    var byQuery = FACTCHECKS.filter(function (f) { return fcMatchesQuery(f, q); });
     var counts = {};
-    FACTCHECKS.forEach(function (f) { counts[f.level] = (counts[f.level] || 0) + 1; });
+    byQuery.forEach(function (f) { counts[f.level] = (counts[f.level] || 0) + 1; });
     var filter = $('#fc-filter');
     if (filter) {
-      filter.innerHTML = '<button type="button" class="chip' + (state.fcFilter === 'all' ? ' active' : '') + '" data-fc-filter="all">전체<span class="n">' + FACTCHECKS.length + '</span></button>' +
+      filter.innerHTML = '<button type="button" class="chip' + (state.fcFilter === 'all' ? ' active' : '') + '" data-fc-filter="all">전체<span class="n">' + byQuery.length + '</span></button>' +
         Object.keys(EVIDENCE).map(function (k) {
           return '<button type="button" class="chip' + (state.fcFilter === k ? ' active' : '') + '" data-fc-filter="' + esc(k) + '">' + esc(EVIDENCE[k].icon) + ' ' + esc(EVIDENCE[k].label) + '<span class="n">' + (counts[k] || 0) + '</span></button>';
-        }).join('');
+        }).join('') +
+        '<button type="button" class="chip mini fc-reset-chip' + ((q || state.fcFilter !== 'all') ? ' on' : '') + '" data-fc-reset="1" id="fc-reset">↺ 필터 초기화</button>';
     }
-    var list = FACTCHECKS.filter(function (f) { return state.fcFilter === 'all' || f.level === state.fcFilter; });
+    var list = byQuery.filter(function (f) { return state.fcFilter === 'all' || f.level === state.fcFilter; });
     list = list.slice().sort(function (a, b) { return a.num - b.num; });
+    var live = $('#fc-live-count');
+    if (live) live.textContent = list.length + '건 표시';
+    var clearBtn = $('#fc-search-clear');
+    if (clearBtn) clearBtn.hidden = !q;
     var count = $('#fc-count');
-    if (count) count.textContent = '심층 팩트체크 ' + FACTCHECKS.length + '종 · ' + list.length + '종 표시 · 전 성분 모달에 근거 배지 표시';
+    if (count) count.textContent = '심층 팩트체크 ' + FACTCHECKS.length + '종 · ' + list.length + '건 표시' + (q ? ' · 검색 “' + q + '”' : '') + ' · 전 성분 모달에 근거 배지 표시';
     var grid = $('#fc-grid');
-    if (grid) grid.innerHTML = list.length ? list.map(fcCardHtml).join('') : '<div class="empty-state">이 근거 수준에 해당하는 팩트체크가 없어요.</div>';
+    if (grid) {
+      grid.innerHTML = list.length ? list.map(fcCardHtml).join('') : '<div class="empty-state">' + (q ? '“' + esc(q) + '” 검색 결과가 없어요. 다른 검색어를 입력하거나 ' : '이 근거 수준에 해당하는 팩트체크가 없어요. ') +
+        '<button type="button" class="chip mini" data-fc-reset="1">↺ 검색·필터 초기화</button></div>';
+    }
   }
 
   // ───────────────────────── 렌더: 성분 백과 ─────────────────────────
@@ -1483,10 +1568,12 @@
       var crossShorts = i.categories.filter(function (c) { return c !== main; }).map(function (c) { return MAJOR_SHORT[c]; });
       var showType = TYPE_LABEL[i.type] !== MAJOR_SHORT[main] && crossShorts.indexOf(TYPE_LABEL[i.type]) < 0;
       var subs = (i.subCategories || []).slice(0, 2).map(function (s) { return SUB_LABEL[s] || ''; }).filter(Boolean).join(' · ');
+      var iNut = (i.nutrients && i.nutrients.length) ? NUT_BY_ID[i.nutrients[0].nutrient] : null;
+      var miniBadges = iNut ? ((ulFor(iNut) != null ? '<span class="mini-badge ul">UL 있음</span>' : '') + ((iNut.form_conversion || []).length > 1 ? '<span class="mini-badge form">형태별 환산</span>' : '')) : '';
       return '<button type="button" class="enc-card" data-open-ing="' + esc(i.id) + '" data-main-cat="' + esc(main) + '">' +
         '<div class="enc-top"><span class="cat-badge major ' + esc(main) + '">' + esc(MAJOR_SHORT[main] || '') + '</span>' +
         cross.map(function (c) { return '<span class="cat-badge cross">↔ ' + esc(MAJOR_SHORT[c] || '') + '</span>'; }).join('') +
-        (showType ? '<span class="enc-tag">' + esc(TYPE_LABEL[i.type]) + '</span>' : '') + '</div>' +
+        (showType ? '<span class="enc-tag">' + esc(TYPE_LABEL[i.type]) + '</span>' : '') + miniBadges + '</div>' +
         '<div class="enc-name">' + esc(i.name) + '</div>' +
         '<div class="enc-en">' + esc(i.nameEn) + '</div>' +
         (subs ? '<div class="enc-subline">' + esc(subs) + '</div>' : '') +
@@ -1760,6 +1847,75 @@
     return html;
   }
 
+  // ───────────────────────── v1.4: 영양소 안전 가이드 박스 ─────────────────────────
+  function nutrientSafetyHtml(n) {
+    var ulBlock;
+    if (n.ul == null) {
+      ulBlock = '<div class="safety-ul-main none">UL 미설정</div>' +
+        '<div class="safety-sub">' + esc(n.ulReason || '') + '</div>';
+    } else if (n.ulIsReference) {
+      ulBlock = '<div class="safety-ul-main ref">참고 경고선 ' + amountText(n.ul, n) + ' <span class="ul-tag ref">공식 UL 아님</span></div>' +
+        '<div class="safety-sub">' + esc(n.ulReason || '') + '</div>' +
+        '<div class="safety-sub"><b>적용 기준</b> ' + esc(n.ulBasis || '') + '</div>';
+    } else {
+      var main = n.ulSex ? ('남 ' + amountText(n.ulSex.m, n) + ' · 여 ' + amountText(n.ulSex.f, n)) : amountText(n.ul, n);
+      var refNote = n.ulUs != null ? ('NIH ODS 기준 ' + amountText(n.ulUs, n)) : 'NIH ODS 동일';
+      ulBlock = '<div class="safety-ul-main">' + main + ' <span class="ul-tag">🛑 상한 주의</span></div>' +
+        '<div class="safety-sub"><b>KDRIs 2025</b> 기준 · ' + esc(refNote) + '</div>' +
+        '<div class="safety-sub"><b>적용 대상</b> ' + esc(n.ulBasis || '') + '</div>';
+    }
+    var forms = (n.form_conversion || []).map(function (f) {
+      return '<tr><td class="name">' + esc(f.form) + '</td><td>' + esc(f.conversion) + '</td><td>' + esc(f.note) + '</td></tr>';
+    }).join('');
+    var headBadge;
+    if (n.ul == null) headBadge = '<span class="ul-badge none">UL 미설정</span>';
+    else if (n.ulIsReference) headBadge = '<span class="ul-badge ref">공식 UL 없음 · 참고 경고선</span>';
+    else headBadge = '<span class="ul-badge set">🛑 UL 있음</span>';
+    return '<div class="safety-box" data-safety-nut="' + esc(n.id) + '">' +
+      '<div class="safety-head"><span class="safety-title">📏 일일 권장량 · 상한선(UL) · 부족/과다 가이드</span>' + headBadge + '</div>' +
+      '<div class="safety-grid">' +
+        '<div class="safety-cell rda"><div class="safety-lbl">🥗 일일 권장량 (RDA/AI)</div>' +
+          '<div class="safety-line"><b>🇰🇷 KR</b> ' + esc(n.rda_ai.kr) + '</div>' +
+          '<div class="safety-line"><b>🇺🇸 US</b> ' + esc(n.rda_ai.us) + '</div>' +
+          '<div class="safety-line preg"><b>🤰 임신·수유</b> ' + esc(n.rda_ai.pregnancy) + '</div>' +
+        '</div>' +
+        '<div class="safety-cell ul"><div class="safety-lbl">🛑 상한섭취량 (UL)</div>' + ulBlock + '</div>' +
+        '<div class="safety-cell def"><div class="safety-lbl">📉 부족하면?</div><p>' + esc(n.deficiency) + '</p></div>' +
+        '<div class="safety-cell exc"><div class="safety-lbl">☠️ 상한 넘으면? · 과다 복용 시</div><p>' + esc(n.excess_toxicity) + '</p></div>' +
+      '</div>' +
+      '<div class="safety-forms"><div class="safety-lbl">🧪 형태별 환산 · 차이</div>' +
+        '<div class="table-scroll"><table class="safety-table"><thead><tr><th>형태</th><th>환산 · 기준</th><th>주의 · 메모</th></tr></thead><tbody>' + forms + '</tbody></table></div>' +
+      '</div>' +
+      '<div class="safety-foot"><div class="safety-src"><b>공식 출처</b> ' + srcLinks(n.sources) + '</div>' +
+      (n.id === 'vitamin_a' ? '<button type="button" class="btn tiny ghost" data-open-nut="beta_carotene">🥕 베타카로틴 가이드 보기 →</button>' : '') +
+      '</div>' +
+      '</div>';
+  }
+
+  function openNutrientModal(id) {
+    var n = NUT_BY_ID[id];
+    if (!n) return;
+    var html = '<div class="m-top"><span class="cat-badge major supp">📏 영양소 기준 가이드</span>' +
+      (n.guideOnly ? '<span class="mini-badge guide">가이드 전용</span>' : '') +
+      (ulFor(n) != null ? '<span class="mini-badge ul">UL 있음</span>' : '') +
+      ((n.form_conversion || []).length > 1 ? '<span class="mini-badge form">형태별 환산</span>' : '') + '</div>' +
+      '<h3 class="m-name" id="modal-title">' + esc(n.name) + '</h3>' +
+      '<div class="m-en">단위: ' + esc(n.unit) + (n.iuFactor ? ' · 1 ' + esc(n.unit) + ' = ' + n.iuFactor + ' IU' : '') + ' · 기준: 2025 KDRIs · NIH ODS · EFSA</div>' +
+      (n.cardWarning ? '<p class="m-summary nut-warn-inline">⚠️ ' + esc(n.cardWarning) + '</p>' : '') +
+      nutrientSafetyHtml(n) +
+      '<div class="m-block"><h4>🥗 대표 식품</h4><div class="m-chips">' + (n.foods || []).map(function (f) { return '<span class="m-chip">' + esc(f) + '</span>'; }).join('') + '</div></div>' +
+      (n.supplementIds && n.supplementIds.length ? '<div class="m-block"><h4>💊 관련 보충제 성분</h4><div class="m-chips">' + n.supplementIds.map(function (sid) {
+        var si = ING_BY_ID[sid];
+        return si ? '<button type="button" class="supp-link" data-open-ing="' + esc(sid) + '">💊 ' + esc(si.name) + ' 상세 모달 →</button>' : '';
+      }).join('') + '</div></div>' : '') +
+      '<div class="m-reviewed">최종 검토일 ' + esc(D.meta.reviewed) + ' · 공식 자료(KDRIs 2025 · NIH ODS · EFSA) 기반 정리이며 진단·처방을 대체하지 않습니다.</div>';
+    $('#modal-body').innerHTML = html;
+    var modal = $('#modal');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-panel').scrollTop = 0;
+  }
+
   function openModal(id) {
     var ing = ING_BY_ID[id];
     if (!ing) return;
@@ -1774,13 +1930,18 @@
     var tagBadges = ing.tags.map(function (t) { return '<span class="enc-tag ' + tagClass(t) + '">' + esc(t) + '</span>'; }).join('');
     var ingCrossShorts = ing.categories.filter(function (c) { return c !== ing.mainCategory; }).map(function (c) { return MAJOR_SHORT[c]; });
     var ingShowType = TYPE_LABEL[ing.type] !== MAJOR_SHORT[ing.mainCategory] && ingCrossShorts.indexOf(TYPE_LABEL[ing.type]) < 0;
-    var html = '<div class="m-top">' + catBadges + subBadges + (ingShowType ? '<span class="enc-tag">' + esc(TYPE_LABEL[ing.type]) + '</span>' : '') + tagBadges + '</div>' +
+    var ingNut = (ing.nutrients && ing.nutrients.length) ? NUT_BY_ID[ing.nutrients[0].nutrient] : null;
+    var safetyBadges = ingNut ? ((ulFor(ingNut) != null ? '<span class="mini-badge ul">UL 있음</span>' : '') + ((ingNut.form_conversion || []).length > 1 ? '<span class="mini-badge form">형태별 환산</span>' : '')) : '';
+    var html = '<div class="m-top">' + catBadges + subBadges + (ingShowType ? '<span class="enc-tag">' + esc(TYPE_LABEL[ing.type]) + '</span>' : '') + tagBadges + safetyBadges + '</div>' +
       '<h3 class="m-name" id="modal-title">' + esc(ing.name) + '</h3>' +
       '<div class="m-en">' + esc(ing.nameEn) + '</div>' +
       (ing.aliases && ing.aliases.length ? '<div class="m-aliases">다른 이름: ' + esc(ing.aliases.join(' · ')) + '</div>' : '') +
       '<p class="m-summary">' + esc(ing.summary) + '</p>';
 
     html += fcBlockHtml(ing);
+    if (ingNut) {
+      html += '<div class="m-block m-safety" id="modal-safety">' + nutrientSafetyHtml(ingNut) + '</div>';
+    }
     html += debateBlockHtml(ing);
 
     if (ing.retinoidInfo) {
@@ -2083,6 +2244,7 @@
       state.nutFilter = b.getAttribute('data-filter'); renderNutrition();
     });
     $('#nutrient-bars').addEventListener('click', function (e) {
+      var bn = e.target.closest('[data-open-nut]'); if (bn) { openNutrientModal(bn.getAttribute('data-open-nut')); return; }
       var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
     });
     $('#wishlist-sim').addEventListener('change', function (e) {
@@ -2132,11 +2294,31 @@
     });
 
     // v1.3 진짜 효과 있을까? — 필터에 항목이 있는 근거 수준만 표시
+    // v1.4 실시간 검색 + 근거 필터 + 초기화
+    var fcSearchEl = $('#fc-search');
+    if (fcSearchEl) fcSearchEl.addEventListener('input', function (e) { state.fcQuery = e.target.value; renderFactCheck(); });
+    var fcClearEl = $('#fc-search-clear');
+    if (fcClearEl) fcClearEl.addEventListener('click', function () {
+      state.fcQuery = ''; if (fcSearchEl) { fcSearchEl.value = ''; fcSearchEl.focus(); }
+      renderFactCheck();
+    });
     $('#fc-filter').addEventListener('click', function (e) {
+      var rs = e.target.closest('[data-fc-reset]');
+      if (rs) {
+        state.fcQuery = ''; state.fcFilter = 'all';
+        if (fcSearchEl) fcSearchEl.value = '';
+        renderFactCheck(); return;
+      }
       var b = e.target.closest('[data-fc-filter]'); if (!b) return;
       state.fcFilter = b.getAttribute('data-fc-filter'); renderFactCheck();
     });
     $('#fc-grid').addEventListener('click', function (e) {
+      var rs = e.target.closest('[data-fc-reset]');
+      if (rs) {
+        state.fcQuery = ''; state.fcFilter = 'all';
+        if (fcSearchEl) fcSearchEl.value = '';
+        renderFactCheck(); return;
+      }
       var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
     });
 
@@ -2240,6 +2422,10 @@
     // 모달
     $('#modal').addEventListener('click', function (e) {
       if (e.target.closest('[data-modal-close]')) { closeModal(); return; }
+      var onut = e.target.closest('[data-open-nut]');
+      if (onut) { openNutrientModal(onut.getAttribute('data-open-nut')); return; }
+      var oing = e.target.closest('[data-open-ing]');
+      if (oing) { openModal(oing.getAttribute('data-open-ing')); return; }
       var gfc = e.target.closest('[data-goto-fc]');
       if (gfc) {
         var fcid = gfc.getAttribute('data-goto-fc');

@@ -3,13 +3,14 @@
   "appName": "라벨 랩",
   "appNameEn": "LABEL LAB",
   "tagline": "약 · 영양제 · 스킨케어를 한눈에 정리하는 나만의 라벨 실험실",
-  "version": "1.3.0-prototype",
+  "version": "1.4.0-prototype",
   "reviewed": "2026-12-20",
   "disclaimer": "본 도구는 식약처·NIH ODS·FDA 등 공식 근거 기반의 교육·정리 참고용이며 의학적 진단·처방을 대체하지 않습니다. 실제 복용/중단/용량 변경은 반드시 의사·약사와 상담하세요.",
   "disclaimerShort": "본 도구는 공식 근거 기반의 교육·정리 참고용이며, 의학적 진단·처방을 대체하지 않습니다. 실제 복용·중단·용량 변경은 반드시 의사·약사와 상담하세요.",
   "privacy": "모든 기록은 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장됩니다.",
   "referenceNote": "영양소 기준은 성인 19~49세 일반 기준입니다. 임신·수유·질환·약물 복용 중인 경우 개인별 필요량이 다릅니다.",
   "factcheckNote": "근거 수준 배지는 공식 기관·동료심사 문헌을 바탕으로 한 편집상 요약이며 개인별 진단이 아닙니다. 광고 문구의 진위는 제품·용량·시험 조건에 따라 달라질 수 있습니다.",
+  "safetyNote": "일일 권장량·상한섭취량(UL)·형태별 환산은 보건복지부 「2025 한국인 영양소 섭취기준」, NIH ODS Fact Sheets, EFSA 상한섭취량 의견을 대조해 정리한 성인 19~49세 일반 기준입니다. KR·US 기준이 다른 영양소는 기준 전환 시 UL도 함께 바뀝니다. 임신·수유·질환·약물 복용 중인 경우 개인별 판단이 다르므로 의사·약사와 상담하세요.",
   "productNote": "제품 프리셋은 공개된 공식·제조사·식약처·NIH DSLD 라벨 값을 웹 검색으로 확인해 수록했습니다. 제품 리뉴얼 시 실제 포장 라벨을 우선 확인하세요.",
   "formulationNote": "제형 기술 백과의 ‘실제 전달 개선 여부’ 근거 수준은 공식 기관 가이던스·동료심사 리뷰를 바탕으로 한 편집상 요약이며, 같은 제형이라도 성분·제조 품질에 따라 결과가 달라집니다.",
   "debateNote": "9단계 과학 논쟁은 공식 기관 문서와 동료심사 문헌을 정리한 교육용 요약입니다. 인체 임상 결과는 연구 설계·인원·기간에 따라 달라질 수 있으며 개인별 진단·처방을 대체하지 않습니다.",
@@ -251,9 +252,41 @@
     "m": 900,
     "f": 700
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +70 · 수유 +490 µg RAE(부가량 → 임신 720 · 수유 1,140) / US 임신 770 · 수유 1,300 µg RAE. UL은 임신·수유부도 총량 3,000 µg RAE.",
    "ul": 3000,
+   "ulBasis": "동물성 식품·보충제 유래 '미리 형성된(preformed) 비타민 A(레티놀·레티닐 에스터)'에만 적용. 식물성 베타카로틴 등 프로비타민 A는 UL 제외 — 복합비타민은 레티놀 비율만 계산.",
    "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL은 동물성 식품·보충제 유래 '미리 형성된(preformed) 비타민 A' 기준입니다. 식물성 베타카로틴에는 적용되지 않습니다. 임신 중 고함량 섭취는 태아 기형 위험으로 금기입니다.",
+   "note": "UL 3,000 µg RAE(≈10,000 IU)는 동물성 식품·보충제 유래 '미리 형성된 비타민 A' 기준입니다. 베타카로틴에는 적용되지 않습니다. 임신 중 고함량은 태아 기형 위험으로 금기입니다.",
+   "deficiency": "야맹증·안구건조증(비타민 A 결핍증, xerophthalmia), 점막 각화·상피 손상, 감염 저항 저하. 고위험군: 편식·빈곤 지역 식사, 지방흡수장애(췌장·간·담도 질환, 셀리악병), 낭포성섬유증. 선진국에서는 드뭅니다.",
+   "excess_toxicity": "급성(권장량의 100배 이상, 수일~수주): 심한 두통·시력 흐림·오심·현기증·근육통, 뇌압 상승(졸음→혼수, 드물게 사망). 만성: 피부 건조·근골격 통증·피로·우울·간 독성(간섬유화). 임신 초기 3,000 µg RAE/일 초과 시 태아 안면·두개·심장·폐 기형 유발 — 금기. 이소트레티노인·아시트레틴 복용 중 중복 금지.",
+   "form_conversion": [
+    {
+     "form": "미리 형성된 비타민 A (레티놀·레티닐 에스터·레티닐아세테이트)",
+     "conversion": "1 µg = 1 µg RAE · 1 IU = 0.3 µg RAE (1 µg RAE ≈ 3.33 IU)",
+     "note": "UL 3,000 µg RAE(≈10,000 IU) 적용 대상. 임신부 고용량 기형 유발 — 금기."
+    },
+    {
+     "form": "베타카로틴 — 식품",
+     "conversion": "12 µg = 1 µg RAE · 1 IU = 0.05 µg RAE",
+     "note": "UL 미적용(식품 유래)."
+    },
+    {
+     "form": "베타카로틴 — 보충제",
+     "conversion": "2 µg = 1 µg RAE · 1 IU = 0.3 µg RAE",
+     "note": "UL 미적용이나, 흡연자(현재·과거)·석면 노출자가 20~30 mg/일 고용량을 장기 복용하면 폐암 발생·사망 위험 증가(ATBC·CARET) — 피할 것."
+    },
+    {
+     "form": "알파카로틴·베타크립토잔틴 (식품)",
+     "conversion": "24 µg = 1 µg RAE · 1 IU = 0.025 µg RAE",
+     "note": "프로비타민 A 카로티노이드, UL 미적용."
+    }
+   ],
+   "formSummary": "1 µg RAE = 1 µg 레티놀 = 2 µg 보충제 베타카로틴 = 12 µg 식품 베타카로틴 · UL은 레티놀 전용",
+   "cardWarning": "UL 3,000 µg RAE는 동물성·보충제 유래 레티놀(미리 형성된 비타민 A)에만 적용 — 베타카로틴은 UL 제외. 단, 흡연자는 고용량 베타카로틴 보충제(20~30 mg/일)를 피하세요.",
+   "deficiencyShort": "야맹증·안구건조·감염 저항 저하 (지방흡수장애·편식)",
+   "excessShort": "간 독성·뇌압 상승·기형 — 임신부 고함량 금기, 흡연자 고용량 베타카로틴 보충제 위험",
    "foods": [
     "당근",
     "고구마",
@@ -270,10 +303,287 @@
      "url": "https://ods.od.nih.gov/factsheets/VitaminA-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 800 · 여 650 µg RAE (RNI)",
+    "us": "남 900 · 여 700 µg RAE (RDA)",
+    "pregnancy": "KR 임신 +70 · 수유 +490 µg RAE(부가량 → 임신 720 · 수유 1,140) / US 임신 770 · 수유 1,300 µg RAE. UL은 임신·수유부도 총량 3,000 µg RAE."
+   }
+  },
+  {
+   "id": "beta_carotene",
+   "name": "베타카로틴 (프로비타민 A)",
+   "unit": "µg RAE",
+   "guideOnly": true,
+   "kr": {
+    "m": 0,
+    "f": 0
+   },
+   "us": {
+    "m": 0,
+    "f": 0
+   },
+   "rda_ai": {
+    "kr": "별도 권장량 없음 — 비타민 A(µg RAE)에 환산 합산 (식품 12 µg = 1 µg RAE · 보충제 2 µg = 1 µg RAE)",
+    "us": "별도 RDA 없음 — 비타민 A RDA를 µg RAE로 표시",
+    "pregnancy": "비타민 A 권장량에 합산. 임신부는 보충제보다 식품(당근·시금치 등) 위주로 섭취. 베타카로틴은 기형 유발과 관련 없음."
+   },
+   "ul": null,
+   "ulReason": "식이 베타카로틴에는 UL을 설정하지 않았습니다. 비타민 A UL(3,000 µg RAE)은 미리 형성된 레티놀에만 적용됩니다. 다만 보충제 고용량(20~30 mg/일)은 흡연자에서 폐암 위험을 높여 별도 경고합니다.",
+   "basis": "별도 기준 없음 — 비타민 A(µg RAE)로 환산",
+   "note": "프로비타민 A 카로티노이드. 식품 12 µg = 1 µg RAE, 보충제 2 µg = 1 µg RAE로 비타민 A에 합산. UL 미설정(레티놀 UL 제외)이나 흡연자 고용량 보충제는 폐암 위험.",
+   "deficiency": "단독 결핍보다 비타민 A 총섭취 부족의 일부로 나타납니다(야맹증·안구건조 등). 지방이 거의 없는 식사만 반복하면 흡수율이 떨어집니다.",
+   "excess_toxicity": "식품 유래는 과잉 시 피부가 노랗게 변하는 카로틴혈증이 생기지만 무해하고 중단하면 회복됩니다. 그러나 흡연자·석면 노출자가 20~30 mg/일 보충제를 4~8년 복용하면 폐암·사망 위험 증가(ATBC·CARET). EFSA는 흡연자에서 안전 섭취 수준을 설정하지 못했습니다.",
+   "form_conversion": [
+    {
+     "form": "식품 베타카로틴",
+     "conversion": "12 µg = 1 µg RAE · 1 IU = 0.05 µg RAE",
+     "note": "조리·열처리로 흡수율 증가. UL 미적용."
+    },
+    {
+     "form": "보충제 베타카로틴",
+     "conversion": "2 µg = 1 µg RAE · 1 IU = 0.3 µg RAE",
+     "note": "흡연자 고용량(20~30 mg/일) 폐암 위험 경고. UL 미적용."
+    },
+    {
+     "form": "알파카로틴·베타크립토잔틴 (식품)",
+     "conversion": "24 µg = 1 µg RAE · 1 IU = 0.025 µg RAE",
+     "note": "프로비타민 A. 별도 UL 없음."
+    }
+   ],
+   "formSummary": "식품 12 µg = 1 µg RAE · 보충제 2 µg = 1 µg RAE · 흡연자는 고용량 보충제 금지",
+   "deficiencyShort": "비타민 A 부족의 일부(야맹증·안구건조) — 저지방 식사 시 흡수↓",
+   "excessShort": "피부 황변(무해) — 단 흡연자 고용량 보충제는 폐암 위험↑",
+   "guideNote": "별도 일일 권장량 없음 — 비타민 A(µg RAE)로 합산 환산 · UL 미설정",
+   "foods": [
+    "당근",
+    "고구마",
+    "시금치",
+    "단호박",
+    "파프리카"
+   ],
+   "supplementIds": [],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – VitaminA",
+     "url": "https://ods.od.nih.gov/factsheets/VitaminA-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
    ]
+  },
+  {
+   "id": "vitamin_d",
+   "name": "비타민 D",
+   "unit": "µg",
+   "iuFactor": 40,
+   "kr": {
+    "m": 10,
+    "f": 10
+   },
+   "us": {
+    "m": 15,
+    "f": 15
+   },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신·수유부 10 µg(부가량 없음) / US 15 µg. UL 100 µg(4,000 IU)은 임신·수유부도 총량.",
+   "ul": 100,
+   "ulBasis": "식품+보충제+햇빛 합성 포함 총 섭취량. 19세 이상 성인 100 µg(4,000 IU)/일 — KR·US 동일.",
+   "basis": "권장섭취량 (10 µg = 400 IU, 15 µg = 600 IU)",
+   "note": "KR은 19~64세 10 µg(400 IU), NIH는 19~70세 15 µg(600 IU)을 권장합니다. UL 100 µg = 4,000 IU. 초과 시 고칼슘혈증·신결석 위험.",
+   "deficiency": "소아 구루병, 성인 골연화증·골다공증, 근육 약화·낙상 위험 증가. 고위험군: 햇빛 노출 적음, 어두운 피부, 비만, 지방흡수장애, 고령, 우유 알레르기·유당불내증, 위 우회술 후.",
+   "excess_toxicity": "고칼슘혈증(오심·구토·근육 약화·정신 증상·갈증·다뇨·신결석), 고칼슘뇨증. 극단적 과량에서 신부전, 연조직 석회화(심혈관·심장판막), 부정맥, 사망. 거의 항상 보충제 과잉에서 발생하며, 칼슘 보충제와 함께 쓰면 위험↑.",
+   "form_conversion": [
+    {
+     "form": "비타민 D3 (콜레칼시페롤)",
+     "conversion": "1 µg = 40 IU (0.025 µg = 1 IU)",
+     "note": "동물성 식품·피부 합성형. 같은 IU 기준이지만 25(OH)D 상승·유지에 D2보다 약간 더 효력(고용량 반복 시 차이)."
+    },
+    {
+     "form": "비타민 D2 (에르고칼시페롤)",
+     "conversion": "1 µg = 40 IU",
+     "note": "균류·UV 조사 버섯 유래. IU 기준 동일, 25(OH)D 유지 기간이 짧을 수 있음."
+    },
+    {
+     "form": "활성형 비타민 D (칼시트리올·알파칼시돌)",
+     "conversion": "—",
+     "note": "신부전·부갑상선기능저하 등 의약품 영역 — 일반 보충제와 구분."
+    }
+   ],
+   "formSummary": "D2·D3 모두 1 µg = 40 IU · 25(OH)D 유지엔 D3가 약간 유리 · UL 100 µg(4,000 IU)",
+   "deficiencyShort": "구루병·골연화증·골다공증·근력 저하 (햇빛 부족·고령·비만·흡수장애)",
+   "excessShort": "고칼슘혈증·신결석·신부전·부정맥 (보충제 과잉에서 주로 발생)",
+   "foods": [
+    "연어",
+    "고등어",
+    "달걀 노른자",
+    "강화 우유",
+    "햇빛(피부 합성)"
+   ],
+   "supplementIds": [
+    "vit_d3"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – VitaminD",
+     "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 10 · 여 10 µg (RNI)",
+    "us": "남 15 · 여 15 µg (RDA)",
+    "pregnancy": "KR 임신·수유부 10 µg(부가량 없음) / US 15 µg. UL 100 µg(4,000 IU)은 임신·수유부도 총량."
+   }
+  },
+  {
+   "id": "vitamin_e",
+   "name": "비타민 E",
+   "unit": "mg α-TE",
+   "kr": {
+    "m": 12,
+    "f": 12
+   },
+   "us": {
+    "m": 15,
+    "f": 15
+   },
+   "krBasis": "AI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +0 · 수유 +3 mg α-TE / US 임신·수유 15·19 mg α-TE. UL은 총량.",
+   "ul": 540,
+   "ulUs": 1000,
+   "ulBasis": "보충제 유래 α-토코페롤에만 적용(식품 유래는 UL 없음). KR 540 mg α-TE/일 · US 1,000 mg/일(천연·합성 α-토코페롤 기준).",
+   "basis": "충분섭취량(AI, KR) / 권장섭취량(RDA, US)",
+   "note": "KR UL은 540 mg α-TE(α-토코페롤 기준), NIH UL은 1,000 mg입니다. 고용량은 항응고제 작용을 높여 출혈 위험이 커질 수 있습니다.",
+   "deficiency": "용혈성 빈혈, 말초신경병증, 운동실조, 골격근병증, 망막병증, 면역 저하. 고위험군: 지방흡수장애(담도폐쇄·췌장염·셀리악병), 무β지질단백혈증, 미숙아(매우 드묾).",
+   "excess_toxicity": "보충제 고용량에서 출혈성 뇌졸중 위험 증가(핀란드 흡연자 50 mg/일 시험, 미국 의사 400 IU 격일 시험), 항응고제·항혈소판제 병용 시 출혈 경향. 400 IU/일 이상 메타분석에서 총 사망률이 소폭 증가했다는 보고. US UL 1,000 mg/일 초과는 피할 것.",
+   "form_conversion": [
+    {
+     "form": "천연 d-α-토코페롤 (RRR-α-토코페롤)",
+     "conversion": "1 mg = 1.49 IU · 1 IU = 0.67 mg α-토코페롤",
+     "note": "천연형('d-' 또는 'RRR'). 라벨의 mg α-TE와 IU 환산 시 기준."
+    },
+    {
+     "form": "합성 dl-α-토코페롤 (all-rac-α-토코페롤)",
+     "conversion": "1 mg = 2.22 IU · 1 IU = 0.45 mg α-토코페롤",
+     "note": "합성형('dl-'). 같은 mg이라도 IU 표시가 약 1.49배 높게 나옴."
+    },
+    {
+     "form": "α-토코페롤 아세테이트·석시네이트",
+     "conversion": "mg α-TE 기준 동일",
+     "note": "에스터형. UL은 α-토코페롤(에스터 포함) 기준."
+    },
+    {
+     "form": "γ·δ-토코페롤 · 토코트리에놀",
+     "conversion": "α-TE 환산: γ 0.1 · δ 0.01 · α-토코트리에놀 0.3",
+     "note": "비타민 E 활성 환산(KDRI). 보충제 라벨은 mg α-TE 확인."
+    }
+   ],
+   "formSummary": "천연 d-α 1 mg = 1.49 IU vs 합성 dl-α 1 mg = 2.22 IU · 보충제 UL KR 540 / US 1,000 mg",
+   "deficiencyShort": "용혈성 빈혈·말초신경병증·운동실조 (지방흡수장애·무β지질단백혈증)",
+   "excessShort": "출혈성 뇌졸중·출혈 경향↑ (항응고제 병용 주의, 고용량 보충제)",
+   "foods": [
+    "해바라기씨",
+    "아몬드",
+    "시금치",
+    "식물성 기름",
+    "아보카도"
+   ],
+   "supplementIds": [
+    "vit_e"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – VitaminE",
+     "url": "https://ods.od.nih.gov/factsheets/VitaminE-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 12 · 여 12 mg α-TE (AI)",
+    "us": "남 15 · 여 15 mg α-TE (RDA)",
+    "pregnancy": "KR 임신 +0 · 수유 +3 mg α-TE / US 임신·수유 15·19 mg α-TE. UL은 총량."
+   }
+  },
+  {
+   "id": "vitamin_k",
+   "name": "비타민 K",
+   "unit": "µg",
+   "kr": {
+    "m": 75,
+    "f": 65
+   },
+   "us": {
+    "m": 120,
+    "f": 90
+   },
+   "krBasis": "AI",
+   "usBasis": "AI",
+   "pregnancy": "KR 임신·수유 부가량 없음 / US 임신·수유 90 µg.",
+   "ul": null,
+   "ulReason": "독성 가능성이 낮아 KDRIs·NIH 모두 UL을 설정하지 않았습니다(식품·보충제 모두 유해 사례 보고 없음). 단, 와파린 복용 시 섭취량 변동이 INR을 흔듭니다.",
+   "basis": "충분섭취량(AI)",
+   "note": "상한섭취량(UL)은 설정되어 있지 않습니다. 와파린 복용 시 섭취량 변동 시 INR이 흔들리므로 의사·약사와 상의하세요.",
+   "deficiency": "출혈 경향·혈액 응고 저하(프로트롬빈 시간 연장), 골 광화 감소·골다공증 기여. 고위험군: 신생아(예방적 K 주사 미투여), 지방흡수장애, 위 우회술 후, 장기 광범위 항생제 복용, 와파린 복용자.",
+   "excess_toxicity": "UL이 없을 정도로 독성이 낮습니다. 다만 와파린(비타민 K 길항제) 복용 중 시금치·케일·낫토·보충제로 섭취량을 갑자기 늘리거나 줄이면 INR이 흔들려 출혈·혈전 위험 — 일정량을 유지하고 의사와 상의하세요.",
+   "form_conversion": [
+    {
+     "form": "비타민 K1 (필로퀴논)",
+     "conversion": "1 µg = 1 µg",
+     "note": "식물성(시금치·케일·브로콜리). 합성 K1은 신생아 출혈 예방 의약품."
+    },
+    {
+     "form": "비타민 K2 (메나퀴논 MK-4·MK-7)",
+     "conversion": "1 µg = 1 µg (라벨 µg 합산)",
+     "note": "낫토·발효식품 유래. MK-7은 반감기가 길어 혈중 유지에 유리."
+    },
+    {
+     "form": "와파린 ↔ 비타민 K",
+     "conversion": "—",
+     "note": "식사·보충제로 K 섭취가 급변하면 INR 변동 — 일정량 유지·의사 상담."
+    }
+   ],
+   "formSummary": "K1·K2 모두 µg 합산 · UL 미설정(독성 낮음) · 와파린 복용 시 섭취 일정 유지",
+   "deficiencyShort": "출혈·응고 저하·골 광화↓ (신생아·지방흡수장애·와파린)",
+   "excessShort": "UL 미설정(독성 낮음) — 단 와파린 복용 시 INR 변동 주의",
+   "foods": [
+    "시금치",
+    "케일",
+    "브로콜리",
+    "상추",
+    "낫토"
+   ],
+   "supplementIds": [
+    "vit_k"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – VitaminK",
+     "url": "https://ods.od.nih.gov/factsheets/VitaminK-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 75 · 여 65 µg (AI)",
+    "us": "남 120 · 여 90 µg (AI)",
+    "pregnancy": "KR 임신·수유 부가량 없음 / US 임신·수유 90 µg."
+   }
   },
   {
    "id": "vitamin_c",
@@ -287,9 +597,40 @@
     "m": 90,
     "f": 75
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +10 · 수유 +40 mg / US 임신 85 · 수유 120 mg. 흡연자는 US 기준 35 mg 추가.",
    "ul": 2000,
+   "ulBasis": "식품+보충제 총량. 19세 이상 2,000 mg/일 (KR·US 동일).",
    "basis": "권장섭취량(RNI/RDA)",
    "note": "UL 초과 시 설사·복통 등 위장관 불편이 흔합니다. 흡연자는 NIH 기준 하루 35 mg 추가 권장.",
+   "deficiency": "괴혈병: 피로·잇몸 출혈·치아 동요·점상 출혈·상처 회복 지연·모발 나선형, 우울. 비타민 C <10 mg/일이 1개월 지속되면 증상. 고위험군: 흡연·간접흡연, 제한적 식사, 흡수장애·만성질환.",
+   "excess_toxicity": "흔히 설사·오심·복부 경련·복통(미흡수 비타민 C의 삼투 효과). 건강한 사람에서 독성은 낮으나 신결석 병력, 혈색소침착증·철 과잉, 신기능 저하자는 주의. 2,000 mg/일 초과는 피할 것.",
+   "form_conversion": [
+    {
+     "form": "L-아스코빅애씨드 (아스코르브산)",
+     "conversion": "1 mg = 1 mg 비타민 C",
+     "note": "가장 직접적인 형태. 산성으로 위 불편·속쓰림이 생길 수 있음."
+    },
+    {
+     "form": "아스코르브산나트륨·칼슘 (중성형·버퍼형)",
+     "conversion": "비타민 C 활성 기준 동일 — 라벨의 '비타민 C' mg 확인",
+     "note": "산도를 낮춘 형태. 위 민감자에게 유리. 나트륨 함량 확인."
+    },
+    {
+     "form": "리포좀 비타민 C",
+     "conversion": "라벨의 '비타민 C 함량' 기준 동일",
+     "note": "흡수율·혈중 농도 증가를 주장하나 임상 이점 근거는 제한적. 고용량 시 위장 불편."
+    },
+    {
+     "form": "에스터-C · 아스코빌팔미테이트",
+     "conversion": "제품 라벨의 비타민 C mg 기준",
+     "note": "지용성 유도체. 체내에서 아스코르브산으로 전환."
+    }
+   ],
+   "formSummary": "아스코르브산·중성형·리포좀 모두 '비타민 C mg' 기준 · UL 2,000 mg (설사·신결석 주의군)",
+   "deficiencyShort": "괴혈병(잇몸 출혈·점상 출혈·상처 회복 지연) — 흡연자·제한 식사",
+   "excessShort": "설사·복부 경련·오심, 신결석 위험군·철 과잉자 주의",
    "foods": [
     "고추",
     "키위",
@@ -307,119 +648,15 @@
      "url": "https://ods.od.nih.gov/factsheets/VitaminC-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
-  },
-  {
-   "id": "vitamin_d",
-   "name": "비타민 D",
-   "unit": "µg",
-   "iuFactor": 40,
-   "kr": {
-    "m": 10,
-    "f": 10
-   },
-   "us": {
-    "m": 15,
-    "f": 15
-   },
-   "ul": 100,
-   "basis": "권장/충분섭취량 (10 µg = 400 IU, 15 µg = 600 IU)",
-   "note": "KR은 19~64세 10 µg(400 IU), NIH는 19~70세 15 µg(600 IU)을 권장합니다. UL 100 µg = 4,000 IU. 초과 시 고칼슘혈증·신결석 위험.",
-   "foods": [
-    "연어",
-    "고등어",
-    "달걀 노른자",
-    "강화 우유",
-    "햇빛(피부 합성)"
    ],
-   "supplementIds": [
-    "vit_d3"
-   ],
-   "sources": [
-    {
-     "label": "NIH ODS Fact Sheet – VitaminD",
-     "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/"
-    },
-    {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
-    }
-   ]
-  },
-  {
-   "id": "vitamin_e",
-   "name": "비타민 E",
-   "unit": "mg α-TE",
-   "kr": {
-    "m": 12,
-    "f": 12
-   },
-   "us": {
-    "m": 15,
-    "f": 15
-   },
-   "ul": 540,
-   "basis": "권장섭취량(RNI/RDA)",
-   "note": "KR UL은 540 mg α-TE(α-토코페롤 기준), NIH UL은 1,000 mg입니다. 고용량은 항응고제 작용을 높여 출혈 위험이 커질 수 있습니다.",
-   "foods": [
-    "해바라기씨",
-    "아몬드",
-    "시금치",
-    "식물성 기름",
-    "아보카도"
-   ],
-   "supplementIds": [
-    "vit_e"
-   ],
-   "sources": [
-    {
-     "label": "NIH ODS Fact Sheet – VitaminE",
-     "url": "https://ods.od.nih.gov/factsheets/VitaminE-Consumer/"
-    },
-    {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
-    }
-   ]
-  },
-  {
-   "id": "vitamin_k",
-   "name": "비타민 K",
-   "unit": "µg",
-   "kr": {
-    "m": 70,
-    "f": 65
-   },
-   "us": {
-    "m": 120,
-    "f": 90
-   },
-   "ul": null,
-   "basis": "충분섭취량(AI)",
-   "note": "상한섭취량(UL)은 설정되어 있지 않습니다. 와파린 복용 시 섭취량 변동 시 INR이 흔들리므로 의사·약사와 상의하세요.",
-   "foods": [
-    "시금치",
-    "케일",
-    "브로콜리",
-    "상추",
-    "낫토"
-   ],
-   "supplementIds": [
-    "vit_k"
-   ],
-   "sources": [
-    {
-     "label": "NIH ODS Fact Sheet – VitaminK",
-     "url": "https://ods.od.nih.gov/factsheets/VitaminK-Consumer/"
-    },
-    {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
-    }
-   ]
+   "rda_ai": {
+    "kr": "남 100 · 여 100 mg (RNI)",
+    "us": "남 90 · 여 75 mg (RDA)",
+    "pregnancy": "KR 임신 +10 · 수유 +40 mg / US 임신 85 · 수유 120 mg. 흡연자는 US 기준 35 mg 추가."
+   }
   },
   {
    "id": "vitamin_b1",
@@ -433,9 +670,35 @@
     "m": 1.2,
     "f": 1.1
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +0.4 · 수유 +0.4 mg / US 임신 1.4 · 수유 1.4 mg.",
    "ul": null,
+   "ulReason": "독성 사례가 보고되지 않아 UL을 설정하지 않았습니다. 과량은 소변으로 배설되며 5 mg 이상에서는 흡수율이 급감합니다.",
    "basis": "권장섭취량(RNI/RDA)",
    "note": "상한섭취량(UL)은 설정되어 있지 않습니다. 과량은 소변으로 배설됩니다.",
+   "deficiency": "각기병(말초신경병증·근력 저하·부종·심부전), 베르니케-코르사코프 증후군(만성 알코올), 체중 감소·식욕 부진·혼동·단기기억 저하. 고위험군: 알코올 의존, HIV/AIDS, 흡수장애, 이뇨제 장기 복용.",
+   "excess_toxicity": "경구 과량은 대부분 소변으로 배설되어 독성이 낮습니다. 드물게 정맥 주사 후 아나필락시스 사례. 고용량 보충제에서 냄새·위장 불편 정도.",
+   "form_conversion": [
+    {
+     "form": "티아민염산염 (thiamine HCl)",
+     "conversion": "1 mg = 1 mg 티아민",
+     "note": "가장 흔한 보충제 형태."
+    },
+    {
+     "form": "벤포티아민 (지용성 유도체)",
+     "conversion": "1 mg = 1 mg 티아민",
+     "note": "흡수 후 티아민으로 전환. 국내 의약품·보충제에 많음."
+    },
+    {
+     "form": "푸르설티아민 (지용성 유도체)",
+     "conversion": "1 mg = 1 mg 티아민",
+     "note": "소장·림프 흡수 후 전환."
+    }
+   ],
+   "formSummary": "티아민염산염·벤포티아민·푸르설티아민 모두 1 mg = 1 mg 티아민 · UL 미설정",
+   "deficiencyShort": "각기병(신경·심장)·베르니케-코르사코프 (알코올·흡수장애·이뇨제)",
+   "excessShort": "UL 미설정 — 과량은 소변 배설, 독성 낮음",
    "foods": [
     "돼지고기",
     "통곡물",
@@ -452,10 +715,15 @@
      "url": "https://ods.od.nih.gov/factsheets/Thiamin-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 1.2 · 여 1.1 mg (RNI)",
+    "us": "남 1.2 · 여 1.1 mg (RDA)",
+    "pregnancy": "KR 임신 +0.4 · 수유 +0.4 mg / US 임신 1.4 · 수유 1.4 mg."
+   }
   },
   {
    "id": "vitamin_b2",
@@ -469,9 +737,35 @@
     "m": 1.3,
     "f": 1.1
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +0.4 · 수유 +0.5 mg / US 임신 1.4 · 수유 1.6 mg.",
    "ul": null,
+   "ulReason": "식품·보충제 400 mg/일(3개월 이상)까지 유해 사례 보고가 없어 UL을 설정하지 않았습니다.",
    "basis": "권장섭취량(RNI/RDA)",
    "note": "상한섭취량(UL)은 설정되어 있지 않습니다. 과량 복용 시 소변이 노랗게 보일 수 있습니다.",
+   "deficiency": "구내염·구각염(입가 갈라짐)·설염, 지루성 피부염, 안구 충혈·가려움, 탈모, 빈혈, 백내장(장기 결핍). 고위험군: 알코올 의존, 갑상선 기능 저하, 흡수장애.",
+   "excess_toxicity": "독성이 낮습니다. 고용량 복용 시 소변이 노랗게 변하지만(리보플라빈 색소) 무해합니다.",
+   "form_conversion": [
+    {
+     "form": "리보플라빈",
+     "conversion": "1 mg = 1 mg 리보플라빈",
+     "note": "표준 형태."
+    },
+    {
+     "form": "리보플라빈 5'-인산염 (R5P)",
+     "conversion": "1 mg = 1 mg 리보플라빈 기준",
+     "note": "활성 조효소형. 위장 흡수가 빠름."
+    },
+    {
+     "form": "리보플라빈 부티레이트",
+     "conversion": "1 mg = 1 mg 리보플라빈 기준",
+     "note": "지용성 유도체."
+    }
+   ],
+   "formSummary": "리보플라빈·R5P·부티레이트 모두 리보플라빈 mg 기준 · UL 미설정 · 소변 황변은 무해",
+   "deficiencyShort": "구내염·구각염·설염·지루성 피부염·안구 충혈 (알코올·흡수장애)",
+   "excessShort": "UL 미설정 — 소변이 노랗게 변하는 것은 무해",
    "foods": [
     "우유",
     "달걀",
@@ -488,26 +782,62 @@
      "url": "https://ods.od.nih.gov/factsheets/Riboflavin-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 1.5 · 여 1.2 mg (RNI)",
+    "us": "남 1.3 · 여 1.1 mg (RDA)",
+    "pregnancy": "KR 임신 +0.4 · 수유 +0.5 mg / US 임신 1.4 · 수유 1.6 mg."
+   }
   },
   {
    "id": "niacin",
    "name": "나이아신 (비타민 B3)",
    "unit": "mg NE",
    "kr": {
-    "m": 15,
-    "f": 12
+    "m": 14,
+    "f": 13
    },
    "us": {
     "m": 16,
     "f": 14
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +4 · 수유 +3 mg NE / US 임신 18 · 수유 17 mg NE.",
    "ul": 35,
+   "ulBasis": "보충제·의약품 유래 '니코틴산' 기준(식품 자연형은 UL 제외). KR 2025: 니코틴산 35 mg/일 · 니코틴아미드 850 mg/일로 분리. US: 합성 니코틴산·니코틴아미드 모두 35 mg/일(홍조 기준).",
    "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL은 보충제·의약품 유래 나이아신(니코틴산 기준)에 적용되며, 식품의 자연 나이아신에는 적용되지 않습니다. 초과 시 홍조·가려움·간 손상 우려.",
+   "note": "UL은 보충제·의약품 유래 니코틴산에 적용되며(니코틴아미드는 KR 850 mg), 식품의 자연 나이아신에는 적용되지 않습니다. 초과 시 홍조·가려움·간 손상 우려.",
+   "deficiency": "펠라그라: 햇빛 노출 부위 피부염·갈색 착색, 설사·변비, 우울·불안·혼동·환각·기억 저하, 빨간 혀·구내염. 고위험군: 옥수수 위주 식사, 알코올 의존, 흡수장애, 이소니아지드·피라진아미드 복용.",
+   "excess_toxicity": "니코틴산 30~50 mg 이상: 홍조(얼굴·팔·가슴 붉어짐, 작열감·가려움, 30분 내 발생), 두통·어지럼·혈압 저하. 약리 용량 1,000~3,000 mg/일: 간 독성·간부전, 고혈당(인슐린 저항), 고요산혈증·통풍, 시력 황변·황반병증. 니코틴아미드: 홍조는 적지만 500~1,500 mg/일에서 설사·혈소판 감소.",
+   "form_conversion": [
+    {
+     "form": "니코틴산 (nicotinic acid)",
+     "conversion": "1 mg = 1 mg NE",
+     "note": "홍조 유발 — UL 35 mg/일(KR·US). 30~50 mg부터 홍조."
+    },
+    {
+     "form": "니코틴아마이드 (nicotinamide)",
+     "conversion": "1 mg = 1 mg NE",
+     "note": "홍조 없음. KR 2025 UL 850 mg/일 · US는 홍조 기준 UL 35 mg/일을 두 형태 모두에 적용."
+    },
+    {
+     "form": "이노시톨 헥사니코티네이트 (플러시 프리)",
+     "conversion": "1 mg = 1 mg NE (제품 표기 확인)",
+     "note": "홍조가 적은 형태. 간독성 사례 보고 있음."
+    },
+    {
+     "form": "니코틴아미드 리보사이드 (NR)",
+     "conversion": "— (NAD+ 전구체)",
+     "note": "일반 니아신 기준(UL 35 mg) 미적용 — 별도 안전성 자료 필요."
+    }
+   ],
+   "formSummary": "니코틴산: 홍조·UL 35 mg/일 vs 니코틴아미드: 홍조 적음·UL KR 850 mg/일 · 1 mg NE = 60 mg 트립토판",
+   "deficiencyShort": "펠라그라(피부염·설사·신경정신 증상) — 옥수수 위주 식사·알코올·이소니아지드",
+   "excessShort": "니코틴산 홍조·간 독성·혈당↑·통풍 · 니코틴아미드 고용량 설사·혈소판↓",
    "foods": [
     "닭가슴살",
     "참치",
@@ -524,10 +854,82 @@
      "url": "https://ods.od.nih.gov/factsheets/Niacin-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 14 · 여 13 mg NE (RNI)",
+    "us": "남 16 · 여 14 mg NE (RDA)",
+    "pregnancy": "KR 임신 +4 · 수유 +3 mg NE / US 임신 18 · 수유 17 mg NE."
+   }
+  },
+  {
+   "id": "pantothenic_acid",
+   "name": "판토텐산 (비타민 B5)",
+   "unit": "mg",
+   "kr": {
+    "m": 5.0,
+    "f": 5.0
+   },
+   "us": {
+    "m": 5.0,
+    "f": 5.0
+   },
+   "krBasis": "AI",
+   "usBasis": "AI",
+   "pregnancy": "KR 임신 +1.0 · 수유 +2.0 mg / US 임신 6 · 수유 7 mg.",
+   "ul": null,
+   "ulReason": "인체 독성 보고가 없어 UL을 설정하지 않았습니다. 드물게 10 g/일에서 경미한 설사·위장 불편.",
+   "basis": "충분섭취량(AI)",
+   "note": "상한섭취량(UL)은 설정되어 있지 않습니다. 고용량(수 g 이상)에서 설사·위장 불편이 생길 수 있습니다.",
+   "deficiency": "드묾(거의 모든 식품에 함유). 실험적 결핍: 손발 저림·화끈거림, 두통, 피로, 과민, 수면 장애, 식욕 부진·위장 장애.",
+   "excess_toxicity": "독성이 낮습니다. 고용량(예: 10 g/일)에서 경미한 설사·위장 불편 보고.",
+   "form_conversion": [
+    {
+     "form": "판토텐산칼슘",
+     "conversion": "1 mg = 1 mg 판토텐산 기준",
+     "note": "보충제 표준형."
+    },
+    {
+     "form": "D-판토텐산 (자유산)",
+     "conversion": "1 mg = 1 mg 판토텐산",
+     "note": "칼슘염보다 원소 판토텐산 함량이 높음."
+    },
+    {
+     "form": "판테놀 · 판토테닌",
+     "conversion": "—",
+     "note": "판테놀(프로비타민 B5)은 주로 국소용."
+    }
+   ],
+   "formSummary": "판토텐산칼슘·D-판토텐산 모두 '판토텐산 mg' 기준 · UL 미설정",
+   "deficiencyShort": "드묾 — 손발 저림·피로·수면 장애·식욕 부진 (실험적 결핍)",
+   "excessShort": "UL 미설정 — 수 g 이상에서 설사·위장 불편",
+   "foods": [
+    "닭고기",
+    "간",
+    "통곡물",
+    "달걀",
+    "아보카도"
+   ],
+   "supplementIds": [
+    "pantothenic_acid"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – PantothenicAcid",
+     "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 5 · 여 5 mg (AI)",
+    "us": "남 5 · 여 5 mg (AI)",
+    "pregnancy": "KR 임신 +1.0 · 수유 +2.0 mg / US 임신 6 · 수유 7 mg."
+   }
   },
   {
    "id": "vitamin_b6",
@@ -541,9 +943,36 @@
     "m": 1.3,
     "f": 1.3
    },
-   "ul": 100,
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +0.8 · 수유 +0.8 mg / US 임신 1.9 · 수유 2.0 mg. UL은 총량.",
+   "ul": 50,
+   "ulUs": 100,
+   "ulBasis": "식품+보충제 총량. KR 2025 상한섭취량 50 mg/일(2020년 100 mg에서 하향) · US 100 mg/일 · EFSA 12 mg/일(2023, 말초신경병증 기준).",
    "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL은 100 mg입니다. 장기간 고용량 보충 시 말초신경병증(저림·감각 이상) 우려가 있습니다.",
+   "note": "UL은 KR 50 mg(2025 개정)·US 100 mg·EFSA 12 mg입니다. 장기간 고용량 보충 시 말초신경병증(저림·감각 이상) 우려가 있습니다.",
+   "deficiency": "소구성 빈혈, 피부염·구각염·설염, 우울·혼동, 면역 저하, 뇌파 이상. 고위험군: 알코올 의존, 신장질환·투석, 흡수장애(셀리악·크론), 항전간제 복용.",
+   "excess_toxicity": "장기간 1~6 g/일 피리독신(12~40개월): 심한 감각성 신경병증(운동실조·저림). EFSA는 12 mg/일 이상에서도 말초신경병증 위험을 근거로 UL을 12 mg으로 낮췄습니다. 고용량에서 피부 병변·광민감·오심. 신경 증상은 용량 의존적이며 중단 시 회복.",
+   "form_conversion": [
+    {
+     "form": "피리독신염산염 (pyridoxine HCl)",
+     "conversion": "1 mg = 1 mg 비타민 B6",
+     "note": "가장 흔한 형태. UL 적용 기준."
+    },
+    {
+     "form": "피리독살-5-인산 (P5P, 활성형)",
+     "conversion": "1 mg = 1 mg 비타민 B6",
+     "note": "활성 조효소형. 흡수 후 작용."
+    },
+    {
+     "form": "피리독사민 · 피리독살",
+     "conversion": "1 mg = 1 mg 비타민 B6",
+     "note": "식품·보충제 형태."
+    }
+   ],
+   "formSummary": "피리독신염산염·P5P 모두 1 mg = 1 mg B6 · UL KR 50 / US 100 / EFSA 12 mg (말초신경병증)",
+   "deficiencyShort": "소구성 빈혈·구각염·설염·우울·면역↓ (알코올·신장질환·흡수장애)",
+   "excessShort": "말초신경병증(저림·운동실조) — 장기 고용량. EFSA 12 · KR 50 · US 100 mg",
    "foods": [
     "닭고기",
     "생선",
@@ -560,14 +989,166 @@
      "url": "https://ods.od.nih.gov/factsheets/VitaminB6-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    },
+    {
+     "label": "EFSA – Vitamin B6 상한섭취량 의견 (2023, 12 mg/일 · EFSA Journal)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10189633/"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 1.5 · 여 1.4 mg (RNI)",
+    "us": "남 1.3 · 여 1.3 mg (RDA)",
+    "pregnancy": "KR 임신 +0.8 · 수유 +0.8 mg / US 임신 1.9 · 수유 2.0 mg. UL은 총량."
+   }
+  },
+  {
+   "id": "biotin",
+   "name": "비오틴 (비타민 B7)",
+   "unit": "µg",
+   "kr": {
+    "m": 30,
+    "f": 30
+   },
+   "us": {
+    "m": 30,
+    "f": 30
+   },
+   "krBasis": "AI",
+   "usBasis": "AI",
+   "pregnancy": "KR 임신 +0 · 수유 +5 µg / US 임신 30 · 수유 35 µg.",
+   "ul": null,
+   "ulReason": "인체 독성 근거가 없어 UL을 설정하지 않았습니다(10~50 mg/일까지 무해, 비오티니다아제 결핍증 200 mg/일도 무증상). 단, 고용량 보충제는 갑상선·트로포닌 혈액검사를 왜곡합니다(FDA 경고).",
+   "basis": "충분섭취량(AI)",
+   "note": "상한섭취량(UL)은 없습니다. 다만 고함량 보충제(수 mg~수십 mg)는 갑상선·심근트로포닌 등 일부 혈액검사를 왜곡할 수 있어 검사 전 복용 사실을 알려야 합니다.",
+   "deficiency": "드묾(정상 식사에서 중증 결핍 보고 없음). 탈모, 눈·코·입 주변 붉은 비늘 피부염, 결막염, 손톱 부서짐, 우울·무기력·사지 감각 이상. 고위험군: 비오티니다아제 결핍증, 장기 항간질제, 장기 TPN, 생달걀 흰자 대량 섭취.",
+   "excess_toxicity": "인체 독성 보고 없음. 최대 200 mg/일도 무증상. 그러나 FDA는 고용량 비오틴이 트로포닌·갑상선 호르몬 검사를 거짓 정상 또는 거짓 이상으로 왜곡할 수 있다고 경고 — 검사 전 복용 사실을 알려야 합니다.",
+   "form_conversion": [
+    {
+     "form": "D-비오틴",
+     "conversion": "1 mg = 1,000 µg",
+     "note": "표준 형태."
+    },
+    {
+     "form": "바이오틴 (라벨 표기)",
+     "conversion": "1 mg = 1,000 µg",
+     "note": "고용량 제품은 mg 단위(5 mg = 5,000 µg)."
+    },
+    {
+     "form": "비오티닐 · 비오틴 콤플렉스",
+     "conversion": "—",
+     "note": "효능 근거 제한적."
+    }
+   ],
+   "formSummary": "1 mg = 1,000 µg · UL 미설정(10~50 mg/일 무해) · 고용량은 혈액검사 왜곡(FDA 경고)",
+   "deficiencyShort": "드묾 — 탈모·눈코입 비늘 피부염·손톱 부서짐",
+   "excessShort": "UL 미설정 — 단 5 mg 이상 보충제는 갑상선·트로포닌 검사 왜곡",
+   "foods": [
+    "달걀 노른자",
+    "견과류",
+    "연어",
+    "간",
+    "고구마"
+   ],
+   "supplementIds": [
+    "biotin"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Biotin",
+     "url": "https://ods.od.nih.gov/factsheets/Biotin-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    },
+    {
+     "label": "FDA – Biotin May Interfere with Lab Tests",
+     "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 30 · 여 30 µg (AI)",
+    "us": "남 30 · 여 30 µg (AI)",
+    "pregnancy": "KR 임신 +0 · 수유 +5 µg / US 임신 30 · 수유 35 µg."
+   }
+  },
+  {
+   "id": "folate",
+   "name": "엽산 (비타민 B9)",
+   "unit": "µg DFE",
+   "kr": {
+    "m": 400,
+    "f": 400
+   },
+   "us": {
+    "m": 400,
+    "f": 400
+   },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +220(620)·수유 +150(550) µg DFE / US 임신 600·수유 500 µg DFE. 가임기 여성: 임신 최소 1개월 전부터 400 µg/일 합성 엽산 권장.",
+   "ul": 1000,
+   "ulBasis": "합성 엽산(보충제·강화식품)만 적용 — 식품 자연 엽산에는 UL 없음. 19세 이상 1,000 µg/일(KR·US 동일).",
+   "basis": "권장섭취량(RNI/RDA)",
+   "note": "UL은 합성 엽산(보충제·강화식품) 기준입니다. 고용량 엽산은 비타민 B12 결핍의 빈혈을 가릴 수 있습니다.",
+   "deficiency": "거대적아구성 빈혈(무기력·피로·집중력 저하·심계항진), 설염·구내염, 고호모시스테인혈증. 임신 초기 결핍은 태아 신경관 결손(이분척추·무뇌증) 위험. 고위험군: 가임기·임신부, 알코올 의존, 흡수장애, 메토트렉세이트·항경련제 복용.",
+   "excess_toxicity": "합성 엽산 1,000 µg/일 초과: 비타민 B12 결핍의 거대적아구성 빈혈을 가려 신경학적 손상 발견을 늦출 수 있음. 고용량 엽산이 전암성 병변 진행·대장암 위험을 높일 가능성 논의. 미대사 엽산(UMFA) 축적.",
+   "form_conversion": [
+    {
+     "form": "식품 엽산 (food folate)",
+     "conversion": "1 µg = 1 µg DFE",
+     "note": "시금치·아스파라거스·렌틸콩. UL 미적용."
+    },
+    {
+     "form": "합성 엽산 — 음식과 함께",
+     "conversion": "1 µg = 1.7 µg DFE (0.6 µg = 1 µg DFE)",
+     "note": "강화식품·식후 보충제. UL 1,000 µg 적용."
+    },
+    {
+     "form": "합성 엽산 — 공복에",
+     "conversion": "1 µg = 2.0 µg DFE (0.5 µg = 1 µg DFE)",
+     "note": "빈속 보충제. UL 1,000 µg 적용."
+    },
+    {
+     "form": "5-MTHF (활성형 메틸엽산)",
+     "conversion": "DFE 환산 계수는 아직 공식 미확립",
+     "note": "체내 활성형. 라벨의 µg 표기 기준으로 확인."
+    }
+   ],
+   "formSummary": "식품 엽산 1 µg = 1 µg DFE vs 합성 엽산 1 µg = 1.7(식후)·2.0(공복) µg DFE · UL 1,000 µg은 합성 엽산 전용",
+   "deficiencyShort": "거대적아구성 빈혈·설염, 임신 초기 신경관 결손 (가임기·임신부·알코올)",
+   "excessShort": "비타민 B12 결핍 빈혈 가림·신경 손상 지연 (합성 엽산 >1,000 µg)",
+   "foods": [
+    "시금치",
+    "아스파라거스",
+    "렌틸콩",
+    "아보카도",
+    "강화 시리얼"
+   ],
+   "supplementIds": [
+    "folate"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Folate",
+     "url": "https://ods.od.nih.gov/factsheets/Folate-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 400 · 여 400 µg DFE (RNI)",
+    "us": "남 400 · 여 400 µg DFE (RDA)",
+    "pregnancy": "KR 임신 +220(620)·수유 +150(550) µg DFE / US 임신 600·수유 500 µg DFE. 가임기 여성: 임신 최소 1개월 전부터 400 µg/일 합성 엽산 권장."
+   }
   },
   {
    "id": "vitamin_b12",
-   "name": "비타민 B12",
+   "name": "비타민 B12 (코발라민)",
    "unit": "µg",
    "kr": {
     "m": 2.4,
@@ -577,9 +1158,40 @@
     "m": 2.4,
     "f": 2.4
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +0.2 · 수유 +0.4 µg / US 임신 2.6 · 수유 2.8 µg.",
    "ul": null,
+   "ulReason": "독성 가능성이 낮아 UL을 설정하지 않았습니다(과량도 일반적으로 안전, 체내 저장량이 적음).",
    "basis": "권장섭취량(RNI/RDA)",
    "note": "상한섭취량(UL)은 설정되어 있지 않습니다. 메트포민 장기 복용·PPI 복용·채식은 결핍 위험을 높입니다.",
+   "deficiency": "거대적아구성 빈혈, 피로, 설염, 손발 저림·보행 장애 등 신경학적 손상(비가역적일 수 있음), 인지 변화. 고위험군: 비건·채식, 60세 이상, 악성빈혈·내인자 결핍, 위·장 수술, 메트포민·PPI 장기 복용.",
+   "excess_toxicity": "독성이 낮고 UL이 없습니다. 드물게 여드름 유사 발진, 홍조, 불안, 두근거림.",
+   "form_conversion": [
+    {
+     "form": "시아노코발라민",
+     "conversion": "1 µg = 1 µg B12",
+     "note": "가장 안정적이고 흔한 형태."
+    },
+    {
+     "form": "메틸코발라민 · 아데노실코발라민",
+     "conversion": "1 µg = 1 µg B12",
+     "note": "활성형 조효소. 고용량 제품에 많음."
+    },
+    {
+     "form": "하이드록소코발라민",
+     "conversion": "1 µg = 1 µg B12",
+     "note": "주로 주사용."
+    },
+    {
+     "form": "고용량 경구 vs 설하",
+     "conversion": "1 µg = 1 µg B12 (흡수 경로 차이)",
+     "note": "내인자 포화 용량 초과분은 수동 확산으로 약 1% 흡수 — 고용량일수록 설하·일반정 차이 작음."
+    }
+   ],
+   "formSummary": "시아노·메틸·아데노실·하이드록소코발라민 모두 1 µg = 1 µg B12 · UL 미설정 · 고용량은 수동 확산 흡수",
+   "deficiencyShort": "거대적아구성 빈혈·피로·손발 저림·신경 손상 (채식·60세+·메트포민·PPI)",
+   "excessShort": "UL 미설정 — 일반적으로 안전",
    "foods": [
     "조개류",
     "간",
@@ -597,82 +1209,92 @@
      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 2.4 · 여 2.4 µg (RNI)",
+    "us": "남 2.4 · 여 2.4 µg (RDA)",
+    "pregnancy": "KR 임신 +0.2 · 수유 +0.4 µg / US 임신 2.6 · 수유 2.8 µg."
+   }
   },
   {
-   "id": "folate",
-   "name": "엽산 (비타민 B9)",
-   "unit": "µg DFE",
+   "id": "choline",
+   "name": "콜린",
+   "unit": "mg",
+   "guideOnly": true,
    "kr": {
-    "m": 400,
-    "f": 400
+    "m": 480,
+    "f": 390
    },
    "us": {
-    "m": 400,
-    "f": 400
+    "m": 550,
+    "f": 425
    },
-   "ul": 1000,
-   "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL은 합성 엽산(보충제·강화식품) 기준입니다. 고용량 엽산은 비타민 B12 결핍의 빈혈을 가릴 수 있습니다.",
-   "foods": [
-    "시금치",
-    "아스파라거스",
-    "렌틸콩",
-    "아보카도",
-    "강화 시리얼"
-   ],
-   "supplementIds": [
-    "folate"
-   ],
-   "sources": [
+   "krBasis": "AI",
+   "usBasis": "AI",
+   "pregnancy": "KR 임신 +80 · 수유 +110 mg / US 임신 450 · 수유 550 mg. UL은 총량.",
+   "ul": 3000,
+   "ulSex": {
+    "m": 3000,
+    "f": 2500
+   },
+   "ulUs": 3500,
+   "ulBasis": "식품+보충제 총량. KR 2025 신설: 남 3,000 · 여 2,500 mg/일 · US 3,500 mg/일(생선 냄새·저혈압 기준).",
+   "basis": "충분섭취량(AI, 2025 신설)",
+   "note": "KR 2025에 신설된 비타민 유사 영양소. UL은 KR 남 3,000 · 여 2,500 mg, NIH 3,500 mg입니다. 초과 시 생선 비린내 체취·저혈압·간 독성 우려.",
+   "deficiency": "근육 손상, 간 손상, 비알코올성 지방간(NAFLD·간 지방증). 임신 중 결핍은 태아 신경관 폐쇄·인지 발달 이상과 관련. 고위험군: 임신부, 알코올 의존, 장기 TPN.",
+   "excess_toxicity": "생선 비린내 체취, 구토, 과도한 땀·침 분비, 저혈압, 간 독성. TMAO(심혈관 위험 관련 물질) 생성 증가. UL 초과 시 특히 체취·저혈압 호소가 흔합니다.",
+   "form_conversion": [
     {
-     "label": "NIH ODS Fact Sheet – Folate",
-     "url": "https://ods.od.nih.gov/factsheets/Folate-Consumer/"
+     "form": "콜린 (유리형 · 염화콜린)",
+     "conversion": "1 mg = 1 mg 콜린",
+     "note": "보충제 표준형."
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "form": "포스파티딜콜린 (레시틴)",
+     "conversion": "레시틴 약 10~20%가 콜린 — 제품의 콜린 mg 확인",
+     "note": "난황·대두 유래. 콜린 함량으로 환산해 확인."
+    },
+    {
+     "form": "알파-GPC (L-알파-글리세릴포스포릴콜린)",
+     "conversion": "콜린 약 40% 함유 (500 mg ≈ 200 mg 콜린)",
+     "note": "뇌 기능 목적 제품. 콜린 기준 환산 필요."
+    },
+    {
+     "form": "타르타르산콜린 (choline bitartrate)",
+     "conversion": "콜린 약 41% 함유 (1,000 mg ≈ 410 mg 콜린)",
+     "note": "흔한 보충제 염. 라벨의 콜린 mg 확인."
     }
-   ]
-  },
-  {
-   "id": "biotin",
-   "name": "비오틴 (비타민 B7)",
-   "unit": "µg",
-   "kr": {
-    "m": 30,
-    "f": 30
-   },
-   "us": {
-    "m": 30,
-    "f": 30
-   },
-   "ul": null,
-   "basis": "충분섭취량(AI)",
-   "note": "상한섭취량(UL)은 없습니다. 다만 고함량 보충제(수 mg~수십 mg)는 갑상선·심근트로포닌 등 일부 혈액검사를 왜곡할 수 있어 검사 전 복용 사실을 알려야 합니다.",
+   ],
+   "formSummary": "염화콜린 = 1 mg 콜린 vs 타르타르산콜린(~41%)·알파-GPC(~40%)·레시틴은 콜린 함량 환산 · UL KR 남 3,000·여 2,500 / US 3,500 mg",
+   "deficiencyShort": "근육·간 손상, 지방간, 태아 신경관 이상 (임신부·알코올·장기 TPN)",
+   "excessShort": "생선 비린내 체취·저혈압·간 독성·TMAO↑",
+   "guideNote": "DB에 대응 보충제 성분이 없어 가이드 전용 (계산 대상 제외)",
    "foods": [
     "달걀 노른자",
-    "견과류",
-    "연어",
     "간",
-    "고구마"
+    "소고기",
+    "대두",
+    "브로콜리"
    ],
-   "supplementIds": [
-    "biotin"
-   ],
+   "supplementIds": [],
    "sources": [
     {
-     "label": "NIH ODS Fact Sheet – Biotin",
-     "url": "https://ods.od.nih.gov/factsheets/Biotin-Consumer/"
+     "label": "NIH ODS Fact Sheet – Choline",
+     "url": "https://ods.od.nih.gov/factsheets/Choline-Consumer/"
     },
     {
-     "label": "FDA – Biotin May Interfere with Lab Tests",
-     "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 480 · 여 390 mg (AI)",
+    "us": "남 550 · 여 425 mg (AI)",
+    "pregnancy": "KR 임신 +80 · 수유 +110 mg / US 임신 450 · 수유 550 mg. UL은 총량."
+   }
   },
   {
    "id": "calcium",
@@ -680,15 +1302,41 @@
    "unit": "mg",
    "kr": {
     "m": 800,
-    "f": 700
+    "f": 650
    },
    "us": {
     "m": 1000,
     "f": 1000
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신·수유 부가량 없음 / US 임신·수유 1,000 mg. UL은 총량(해당 연령 여성 기준).",
    "ul": 2500,
+   "ulBasis": "식품+보충제 총량. KR 2025: 남 19~29세 3,000 · 남 30~49세/여 19~29세 2,500 · 여 30~49세 2,000 mg/일(연령·성별 차등) · US 19~50세 2,500 mg/일. 본 도구는 2,500을 기본 경고선으로 사용합니다.",
    "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL 2,500 mg(19~49세). 초과 시 신결석·고칼슘혈증 위험. 철분·갑상선약·일부 항생제 흡수를 방해하므로 2시간 이상 간격을 두세요.",
+   "note": "KR 2025 여성 650 mg(30~49세)·남성 800 mg. UL은 KR 2,000~3,000 mg(연령·성별 차등), US 2,500 mg. 초과 시 신결석·고칼슘혈증. 철분·갑상선약·일부 항생제와 2시간 이상 간격.",
+   "deficiency": "골다공증·골밀도 저하·골절 위험↑, 어린이 구루병, 성인 골연화증, 저칼슘혈증(근경련·저림·경련·부정맥). 고위험군: 폐경 후 여성, 유제품 제한(비건·유당불내증).",
+   "excess_toxicity": "고칼슘혈증·고칼슘뇨증(근긴장 저하·신부전·변비·구역·부정맥·다뇨), 신결석 위험↑(특히 보충제 유래), milk-alkali 증후군. 보충제 고용량은 심혈관 위험 논란·전립선암 연관성 보고도 있습니다.",
+   "form_conversion": [
+    {
+     "form": "탄산칼슘",
+     "conversion": "원소 칼슘 약 40% (1,000 mg 염 ≈ 400 mg 원소 칼슘)",
+     "note": "위산이 필요해 식사 직후 복용. 변비·복부 팽만."
+    },
+    {
+     "form": "구연산칼슘",
+     "conversion": "원소 칼슘 약 21% (1,000 mg 염 ≈ 210 mg 원소 칼슘)",
+     "note": "공복·제산제 복용자도 흡수. 위장 내성 좋음."
+    },
+    {
+     "form": "구연산말레산칼슘·락테이트·글루콘산칼슘",
+     "conversion": "제품 표기 '원소 칼슘(elementary calcium)' 기준",
+     "note": "염마다 원소 칼슘 비율이 다름 — 라벨의 원소 칼슘 mg 확인."
+    }
+   ],
+   "formSummary": "탄산칼슘(원소 Ca 40%·식후) vs 구연산칼슘(21%·식후/공복) — 라벨 '원소 칼슘' 기준 · UL 2,000~3,000(연령·성별)",
+   "deficiencyShort": "골다공증·골절↑·골연화증·저칼슘 경련 (폐경 후·유제품 제한)",
+   "excessShort": "고칼슘혈증·신결석·변비 (특히 보충제 유래 고용량)",
    "foods": [
     "우유",
     "요거트",
@@ -706,26 +1354,276 @@
      "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 800 · 여 650 mg (RNI)",
+    "us": "남 1,000 · 여 1,000 mg (RDA)",
+    "pregnancy": "KR 임신·수유 부가량 없음 / US 임신·수유 1,000 mg. UL은 총량(해당 연령 여성 기준)."
+   }
+  },
+  {
+   "id": "phosphorus",
+   "name": "인 (인산염)",
+   "unit": "mg",
+   "guideOnly": true,
+   "kr": {
+    "m": 650,
+    "f": 650
+   },
+   "us": {
+    "m": 700,
+    "f": 700
+   },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신·수유 부가량 없음 / US 700 mg. US UL은 임신 3,500 · 수유 4,000 mg.",
+   "ul": 3500,
+   "ulUs": 4000,
+   "ulBasis": "식품+보충제 총량(건강한 성인). KR 2025 3,500 mg/일(임신·수유 3,000) · US 19~50세 4,000 mg/일(임신 3,500). 의사 감독하의 인산염 보충에는 적용되지 않음.",
+   "basis": "권장섭취량(RNI/RDA)",
+   "note": "KR 2025 650 mg, NIH 700 mg. UL은 KR 3,500 · US 4,000 mg. 만성 신장병에서는 고인산혈증으로 혈관 석회화·골 이상 위험이 커 인산염 첨가물을 주의합니다.",
+   "deficiency": "저인산혈증(드묾): 식욕 부진·빈혈·근육 약화·골 통증·구루병·골연화증·감염 위험↑·말초 감각 이상·혼동. 대개 질환(부갑상선기능항진·신세뇨관 이상·당뇨병성 케톤산증)으로 발생.",
+   "excess_toxicity": "건강한 사람에선 드묾. 고인산혈증은 만성 신장병에서 중요 — 칼슘·비타민 D 대사 교란, 혈관 석회화·골 대사 이상. 고가공식품·탄산음료의 인산염 첨가물은 흡수율이 높아 주의.",
+   "form_conversion": [
+    {
+     "form": "식품 유래 인 (유기 인산염)",
+     "conversion": "—",
+     "note": "흡수율 40~60%."
+    },
+    {
+     "form": "인산염 첨가물 (인산·인산염)",
+     "conversion": "—",
+     "note": "가공식품·탄산음료. 흡수율 90% 이상."
+    },
+    {
+     "form": "인산칼륨·인산나트륨 (보충제·의약품)",
+     "conversion": "원소 인 기준 표기 확인",
+     "note": "신장병 환자에서 고인산혈증 위험."
+    }
+   ],
+   "formSummary": "식품 인 흡수 40~60% vs 인산염 첨가물 >90% · UL KR 3,500 / US 4,000 mg",
+   "deficiencyShort": "저인산혈증: 근육 약화·골 통증·구루병·혼동 (질환성)",
+   "excessShort": "고인산혈증 — 신장병에서 혈관 석회화·골 이상, 인산염 첨가물 주의",
+   "guideNote": "DB에 대응 보충제 성분이 없어 가이드 전용 (계산 대상 제외)",
+   "foods": [
+    "우유",
+    "치즈",
+    "고기",
+    "생선",
+    "달걀",
+    "견과류"
+   ],
+   "supplementIds": [],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Phosphorus",
+     "url": "https://ods.od.nih.gov/factsheets/Phosphorus-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 650 · 여 650 mg (RNI)",
+    "us": "남 700 · 여 700 mg (RDA)",
+    "pregnancy": "KR 임신·수유 부가량 없음 / US 700 mg. US UL은 임신 3,500 · 수유 4,000 mg."
+   }
+  },
+  {
+   "id": "magnesium",
+   "name": "마그네슘",
+   "unit": "mg",
+   "kr": {
+    "m": 360,
+    "f": 280
+   },
+   "us": {
+    "m": 400,
+    "f": 310
+   },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +40 mg(부가량, 2025) · 수유 부가량 없음 / US 임신 350~360 · 수유 310~320 mg. UL은 총량.",
+   "ul": 350,
+   "ulBasis": "식품 외 급원(보충제·의약품) 유래 마그네슘에만 적용 — 식품 유래는 UL 없음(건강한 신장이 과량 배설). 성인 350 mg/일(KR·US 동일).",
+   "basis": "권장섭취량(RNI/RDA)",
+   "note": "UL 350 mg은 '식품 외 급원(보충제)' 기준입니다. 초과 시 설사·복통, 신장 기능 저하 시 고마그네슘혈증 위험. KR 2025 남 360(19~29)·380(30~49) · 여 280 · US 남 400(19~30)·420(31~50) · 여 310/320 mg.",
+   "deficiency": "식욕 부진·오심·구토·피로·약화, 진행 시 저림·근경련·경련·부정맥·관상동맥 연축, 저칼슘혈증·저칼륨혈증. 고위험군: 위장질환, 2형 당뇨, 알코올 의존, 고령, PPI·이뇨제 장기 복용.",
+   "excess_toxicity": "보충제·의약품 과량: 설사·구역·복부 경련(탄산·염화·글루콘산·산화마그네슘이 흔함). 매우 고용량: 저혈압·구토·호흡곤란·부정맥·심정지(치명적 고마그네슘혈증). 신부전자 위험.",
+   "form_conversion": [
+    {
+     "form": "산화마그네슘",
+     "conversion": "원소 마그네슘 약 60%",
+     "note": "흡수율이 낮고 설사 유발 — 제산제·변비약에도 많음."
+    },
+    {
+     "form": "구연산마그네슘",
+     "conversion": "원소 약 16%",
+     "note": "흡수 양호, 설사 유발 가능."
+    },
+    {
+     "form": "글리시네이트·말레이트·타우레이트 (킬레이트)",
+     "conversion": "원소 약 10~15%",
+     "note": "위장 내성 좋음, 흡수 양호."
+    },
+    {
+     "form": "L-트레오네이트",
+     "conversion": "원소 약 8%",
+     "note": "뇌 투과 목적으로 마케팅 — 임상 근거 제한적."
+    },
+    {
+     "form": "황산마그네슘 (주사·경구)",
+     "conversion": "원소 약 10%",
+     "note": "의약품(자간증·부정맥) — 보충제와 구분."
+    }
+   ],
+   "formSummary": "산화Mg(원소 60%·저흡수·설사) vs 구연산(16%)·글리시네이트(10~15%) — '원소 마그네슘 mg' 환산 · 보충제 UL 350 mg",
+   "deficiencyShort": "식욕↓·피로·근경련·부정맥·저칼슘 (위장질환·당뇨·알코올·고령)",
+   "excessShort": "설사·복부 경련, 매우 고용량 시 저혈압·부정맥 (신부전자 위험)",
+   "foods": [
+    "견과류",
+    "시금치",
+    "통곡물",
+    "두부",
+    "다크초콜릿"
+   ],
+   "supplementIds": [
+    "magnesium"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Magnesium",
+     "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 360 · 여 280 mg (RNI)",
+    "us": "남 400 · 여 310 mg (RDA)",
+    "pregnancy": "KR 임신 +40 mg(부가량, 2025) · 수유 부가량 없음 / US 임신 350~360 · 수유 310~320 mg. UL은 총량."
+   }
+  },
+  {
+   "id": "potassium",
+   "name": "칼륨 (포타슘)",
+   "unit": "mg",
+   "kr": {
+    "m": 3500,
+    "f": 3500
+   },
+   "us": {
+    "m": 3400,
+    "f": 2600
+   },
+   "krBasis": "AI",
+   "usBasis": "AI",
+   "pregnancy": "KR 임신 부가량 없음 · 수유 +400 mg / US 임신 2,900 · 수유 2,800 mg.",
+   "ul": null,
+   "ulReason": "건강한 신장 기능에서는 식품 칼륨의 과잉 위험이 없어 UL을 설정하지 않았습니다. 단, 신장병·ACE억제제·ARB·칼륨저류 이뇨제 복용 시 고칼륨혈증 위험이 커 의사 상담이 필요합니다.",
+   "basis": "충분섭취량(AI)",
+   "note": "KDRIs 2025 · NIH ODS 모두 AI 3,500·3,400·2,600 mg 기준이며 UL은 미설정입니다. 신장질환이 있거나 ACE억제제·ARB(로사르탄)·칼륨저류 이뇨제(스피로노락톤)를 쓰면 고칼륨혈증 위험이 커집니다.",
+   "deficiency": "저칼륨혈증: 변비·피로·근무력감·부정맥(심질환 시 치명적), 혈압↑·신결석 위험↑·골 회전↑. 고위험군: 이뇨제 복용, 구토·설사, 제한적 식사.",
+   "excess_toxicity": "식품 유래는 신장이 배설해 위험 낮음. 보충제 대량 복용 시 심장 이상·사망 사례. 고칼륨혈증: 근무력감·심계항진·부정맥 — 신장질환, ACE억제제/ARB(로사르탄), 스피로노락톤 복용자 특히 위험.",
+   "form_conversion": [
+    {
+     "form": "염화칼륨 (KCl)",
+     "conversion": "원소 칼륨 약 52% (1 g KCl ≈ 524 mg K)",
+     "note": "보충제·저염소금."
+    },
+    {
+     "form": "구연산칼륨 (K-citrate)",
+     "conversion": "원소 칼륨 약 36%",
+     "note": "요산·신결석 목적으로도 사용."
+    },
+    {
+     "form": "식품 유래 칼륨 (과일·채소)",
+     "conversion": "—",
+     "note": "흡수율 약 85~90%."
+    }
+   ],
+   "formSummary": "염화칼륨(원소 52%)·구연산칼륨(36%) — '원소 칼륨 mg' · UL 미설정 · 신장병·ARB/스피로노락톤 복용자 주의",
+   "deficiencyShort": "변비·피로·근무력감·부정맥·혈압↑ (이뇨제·구토·설사)",
+   "excessShort": "고칼륨혈증(부정맥) — 신장병·ACE/ARB·칼륨저류 이뇨제",
+   "foods": [
+    "감자",
+    "바나나",
+    "시금치",
+    "토마토",
+    "아보카도",
+    "콩류"
+   ],
+   "supplementIds": [
+    "potassium"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Potassium",
+     "url": "https://ods.od.nih.gov/factsheets/Potassium-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 3,500 · 여 3,500 mg (AI)",
+    "us": "남 3,400 · 여 2,600 mg (AI)",
+    "pregnancy": "KR 임신 부가량 없음 · 수유 +400 mg / US 임신 2,900 · 수유 2,800 mg."
+   }
   },
   {
    "id": "iron",
    "name": "철분",
    "unit": "mg",
    "kr": {
-    "m": 10,
-    "f": 14
+    "m": 8,
+    "f": 12
    },
    "us": {
     "m": 8,
     "f": 18
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +9 mg(RNI 21 mg) · 수유 부가량 없음 / US 임신 27 · 수유 9 mg. UL은 총량 45 mg.",
    "ul": 45,
+   "ulBasis": "식품+보충제 총량. 14세 이상 45 mg/일(KR·US 동일).",
    "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL 45 mg. 초과 시 위장관 불편·변비와 함께 드물게 철분 과잉(장기 손상) 위험이 있습니다. 철분 결핍 진단 없이 고용량을 장기 복용하지 마세요.",
+   "note": "KR 2025 남 8 · 여 12 mg(2020년 10·14에서 하향), US 남 8 · 여 18 mg. UL 45 mg. 초과 시 위장관 불편·변비·장 점막 미란, 드물게 장기 손상. 철분 결핍 진단 없이 고용량을 장기 복용하지 마세요.",
+   "deficiency": "철결핍성 빈혈(무기력·피로·집중력 저하·두근거림·숨참), 인지·면역 기능 저하, 체온 조절 이상. 고위험군: 가임기 여성(월경)·임신부, 영유아, 잦은 헌혈, 위장질환·PPI 복용.",
+   "excess_toxicity": "위장관 독성: 위 불편·변비·오심·복통·설사(식후 복용으로 완화). 고용량: 장 점막 미란·궤양·출혈. 어린이 급성 중독은 치명적. 25 mg 이상은 아연 흡수를 저하. 만성 과잉: 철분 과잉증(간 손상·심부전·당뇨 — 유전성 혈색소침착증).",
+   "form_conversion": [
+    {
+     "form": "헴철 (heme iron)",
+     "conversion": "흡수율 약 15~35% (식이·동물성)",
+     "note": "붉은 고기·간·조개. 흡수 억제 성분의 영향이 적음."
+    },
+    {
+     "form": "비헴철 (황산제일철·푸마르산제일철·글루콘산제일철)",
+     "conversion": "흡수율 약 2~20% (형태·위산·비타민 C 영향)",
+     "note": "보충제 표준. 비타민 C와 함께 흡수↑, 차·커피·칼슘·제산제는 흡수↓."
+    },
+    {
+     "form": "킬레이트 철 (비스글리시네이트)",
+     "conversion": "원소 철 기준 mg",
+     "note": "위장 내성 양호. 철분 함량 확인."
+    },
+    {
+     "form": "카보닐 철 · 서방형 철",
+     "conversion": "원소 철 기준 mg",
+     "note": "서방형은 흡수율이 다를 수 있음."
+    }
+   ],
+   "formSummary": "헴철 흡수 15~35% vs 비헴철 2~20%(비타민C↑·차/커피/칼슘↓) · RDA 남 8·여 12(KR)/여 18(US)·임신 +9 · UL 45 mg",
+   "deficiencyShort": "철결핍성 빈혈(피로·집중력↓·숨참) — 가임기 여성·임신부·영유아",
+   "excessShort": "위장관 독성(변비·미란)·아연 흡수↓·혈색소침착증(간 손상·심부전)",
    "foods": [
     "붉은 고기",
     "간",
@@ -743,46 +1641,15 @@
      "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
-  },
-  {
-   "id": "magnesium",
-   "name": "마그네슘",
-   "unit": "mg",
-   "kr": {
-    "m": 370,
-    "f": 280
-   },
-   "us": {
-    "m": 400,
-    "f": 310
-   },
-   "ul": 350,
-   "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL 350 mg은 '식품 외 급원(보충제)' 기준입니다. 초과 시 설사·복통, 신장 기능 저하 시 고마그네슘혈증 위험.",
-   "foods": [
-    "견과류",
-    "시금치",
-    "통곡물",
-    "두부",
-    "다크초콜릿"
    ],
-   "supplementIds": [
-    "magnesium"
-   ],
-   "sources": [
-    {
-     "label": "NIH ODS Fact Sheet – Magnesium",
-     "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/"
-    },
-    {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
-    }
-   ]
+   "rda_ai": {
+    "kr": "남 8 · 여 12 mg (RNI)",
+    "us": "남 8 · 여 18 mg (RDA)",
+    "pregnancy": "KR 임신 +9 mg(RNI 21 mg) · 수유 부가량 없음 / US 임신 27 · 수유 9 mg. UL은 총량 45 mg."
+   }
   },
   {
    "id": "zinc",
@@ -796,9 +1663,41 @@
     "m": 11,
     "f": 8
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +2.5 · 수유 +5.0 mg / US 임신 11 · 수유 12 mg. UL은 총량.",
    "ul": 35,
+   "ulUs": 40,
+   "ulBasis": "식품+보충제 총량. KR 2025 35 mg/일 · US 40 mg/일.",
    "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL 35 mg. 장기간 초과 시 구리 결핍·면역 저하·구토 우려. 철분·칼슘·항생제와 2시간 이상 간격을 두세요.",
+   "note": "UL 35 mg(KR) · 40 mg(US). 장기간 초과 시 구리 결핍·면역 저하·구토 우려. 철분·칼슘·항생제와 2시간 이상 간격을 두세요.",
+   "deficiency": "성장 지연·설사·탈모(소아), 식욕 부진, 감염 빈발, 상처 회복 지연, 미각 저하, 생식 기능 이상. 고위험군: 채식·비건, 위장질환·위 우회술, 임신·수유, 알코올 의존.",
+   "excess_toxicity": "오심·현기증·두통·위장 불편·구토·식욕 부진. 수 주간 50 mg/일 이상: 구리 흡수 저해→구리 결핍(빈혈·백혈구↓), 면역 기능 저하, HDL↓. 142 mg/일은 마그네슘 균형 교란. 아연-구리 불균형 주의.",
+   "form_conversion": [
+    {
+     "form": "황산아연·글루콘산아연·아세트산아연",
+     "conversion": "원소 아연 기준 mg (황산아연 약 23% Zn)",
+     "note": "흔한 보충제 형태. 공복 복용 시 위 메스꺼움."
+    },
+    {
+     "form": "피콜린산아연",
+     "conversion": "원소 아연 약 21%",
+     "note": "흡수 양호."
+    },
+    {
+     "form": "킬레이트 아연 (비스글리시네이트)",
+     "conversion": "원소 아연 기준 mg",
+     "note": "위장 내성 양호."
+    },
+    {
+     "form": "산화아연",
+     "conversion": "원소 아연 약 80%",
+     "note": "가격 낮지만 흡수율 낮음. 외용(무기자차)과 구분."
+    }
+   ],
+   "formSummary": "황산아연(원소 23%)·피콜린산(21%)·글리시네이트 — '원소 아연 mg' 기준 · UL KR 35 / US 40 mg · 50 mg↑ 구리 결핍",
+   "deficiencyShort": "성장 지연·설사·탈모·감염↑·미각↓ (채식·위장질환·임신·알코올)",
+   "excessShort": "오심·구토, 50 mg↑ 장기 시 구리 결핍·면역↓·HDL↓",
    "foods": [
     "굴",
     "붉은 고기",
@@ -815,26 +1714,192 @@
      "url": "https://ods.od.nih.gov/factsheets/Zinc-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 10 · 여 8 mg (RNI)",
+    "us": "남 11 · 여 8 mg (RDA)",
+    "pregnancy": "KR 임신 +2.5 · 수유 +5.0 mg / US 임신 11 · 수유 12 mg. UL은 총량."
+   }
+  },
+  {
+   "id": "copper",
+   "name": "구리",
+   "unit": "mg",
+   "kr": {
+    "m": 0.85,
+    "f": 0.65
+   },
+   "us": {
+    "m": 0.9,
+    "f": 0.9
+   },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +0.13 · 수유 +0.48 mg / US 임신 1.0 · 수유 1.3 mg. UL은 총량.",
+   "ul": 10,
+   "ulBasis": "식품+보충제 총량. 19세 이상 10 mg(10,000 µg)/일(KR·US 동일).",
+   "basis": "권장섭취량(RNI/RDA)",
+   "note": "KR 2025 남 850 · 여 650 µg, NIH 900 µg. UL 10 mg(10,000 µg). 결핍은 드물고 과잉은 간 독성이 있어 고용량을 피합니다. 아연 고용량 장기 복용 시 구리 결핍.",
+   "deficiency": "빈혈, 저색소증, 고콜레스테롤혈증, 결합조직 이상·골다공증, 운동실조, 감염 위험↑. 고위험군: 아연 고용량 장기 복용, 위 우회술, 흡수장애, 윌슨병(축적).",
+   "excess_toxicity": "급성: 복통·경련·구역·설사·구토. 만성: 간 손상. 윌슨병 환자는 치명적 간·신경 손상. 구리 파이프 물 고농도 노출도 위험.",
+   "form_conversion": [
+    {
+     "form": "글루콘산구리 · 황산구리",
+     "conversion": "원소 구리 환산율 확인 (황산구리 약 25% Cu, 글루콘산구리 약 14% Cu)",
+     "note": "원소 구리 기준 mg."
+    },
+    {
+     "form": "구리 킬레이트 (비스글리시네이트)",
+     "conversion": "원소 구리 기준 mg",
+     "note": "흡수 양호."
+    },
+    {
+     "form": "구리 펩타이드 (GHK-Cu, 구리트리펩타이드-1)",
+     "conversion": "— (화장품·국소)",
+     "note": "경구 영양 기준과 다름."
+    }
+   ],
+   "formSummary": "황산구리(25%)·글루콘산(14%)·킬레이트 — '원소 구리 mg' 확인 · UL 10 mg(10,000 µg)",
+   "deficiencyShort": "빈혈·저색소증·골 이상·운동실조 (아연 고용량·배쇄술)",
+   "excessShort": "복통·구토·간 손상 (윌슨병 환자 치명적)",
+   "foods": [
+    "조개류",
+    "견과류",
+    "간",
+    "통곡물",
+    "다크초콜릿"
+   ],
+   "supplementIds": [
+    "copper"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Copper",
+     "url": "https://ods.od.nih.gov/factsheets/Copper-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 0.85 · 여 0.65 mg (RNI)",
+    "us": "남 0.9 · 여 0.9 mg (RDA)",
+    "pregnancy": "KR 임신 +0.13 · 수유 +0.48 mg / US 임신 1.0 · 수유 1.3 mg. UL은 총량."
+   }
+  },
+  {
+   "id": "iodine",
+   "name": "요오드 (아이오딘)",
+   "unit": "µg",
+   "kr": {
+    "m": 150,
+    "f": 150
+   },
+   "us": {
+    "m": 150,
+    "f": 150
+   },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +90(240) · 수유 +190(340) µg / US 임신 220 · 수유 290 µg. KR은 임신·수유부 UL을 근거 부족으로 미설정(US 1,100 µg).",
+   "ul": 2400,
+   "ulUs": 1100,
+   "ulBasis": "식품+보충제 총량. KR 2025 2,400 µg/일 · US 1,100 µg/일. 임신·수유부는 KR에서 UL 미설정(근거 부족), US는 1,100 µg.",
+   "basis": "권장섭취량(RNI/RDA)",
+   "note": "UL은 KR 2025 2,400 µg · US 1,100 µg/일(식품·보충제 합계)입니다. 결핍·과잉 모두 갑상선 문제를 일으키며, 갑상선질환·갑상선약 복용 시 판단이 다릅니다.",
+   "deficiency": "갑상선종(가장 흔한 초기 징후), 갑상선 기능 저하, 임신·영유아기 결핍 시 정신 발달 장애(크레틴병), 유산·사산. 고위험군: 해조류 섭취가 적은 산간 지역, 요오드 결핍 지역, 임신·수유부.",
+   "excess_toxicity": "급성: 입·목·위 작열감, 발열, 복통, 구토·설사, 맥박 약화. 만성: 갑상선종·TSH↑·갑상선 기능 저하 또는 항진(요오드 유발), 갑상선염, 유두 갑상선암. 자가면역 갑상선질환자는 소량에도 민감 — 해조류(김·미역·다시마) 고섭취 주의.",
+   "form_conversion": [
+    {
+     "form": "요오드화칼륨 (KI) · 요오드화나트륨",
+     "conversion": "원소 요오드 기준 (KI 약 76% I)",
+     "note": "보충제·소금·의약품. 방사선 비상용은 고용량."
+    },
+    {
+     "form": "켈프 · 다시마 추출물",
+     "conversion": "제품별 함량 편차가 매우 큼",
+     "note": "라벨 µg 확인 필수 — 1일 상한 초과가 흔함."
+    },
+    {
+     "form": "요오드첨가 소금",
+     "conversion": "1 tsp 약 2,300~2,400 µg I (국가별 첨가량 상이)",
+     "note": "과다 시 UL 근접."
+    }
+   ],
+   "formSummary": "KI 원소 I 약 76% · 해조류 편차 큼 — 라벨 µg 확인 · UL KR 2,400 / US 1,100 µg",
+   "deficiencyShort": "갑상선종·갑상선 저하·임신 시 태아 뇌 발달 장애",
+   "excessShort": "갑상선종·갑상선 기능 이상(항진/저하)·갑상선염 (자가면역질환자 민감)",
+   "foods": [
+    "김",
+    "미역",
+    "다시마",
+    "요오드첨가 소금",
+    "해산물"
+   ],
+   "supplementIds": [
+    "iodine"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Iodine",
+     "url": "https://ods.od.nih.gov/factsheets/Iodine-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 150 · 여 150 µg (RNI)",
+    "us": "남 150 · 여 150 µg (RDA)",
+    "pregnancy": "KR 임신 +90(240) · 수유 +190(340) µg / US 임신 220 · 수유 290 µg. KR은 임신·수유부 UL을 근거 부족으로 미설정(US 1,100 µg)."
+   }
   },
   {
    "id": "selenium",
    "name": "셀레늄",
    "unit": "µg",
    "kr": {
-    "m": 55,
-    "f": 55
+    "m": 60,
+    "f": 60
    },
    "us": {
     "m": 55,
     "f": 55
    },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신 +4 · 수유 +10 µg / US 임신 60 · 수유 70 µg. UL은 총량.",
    "ul": 400,
+   "ulBasis": "식품+보충제 총량. KR·US 400 µg/일 · EFSA 255 µg/일(2023, 탈모 기준).",
    "basis": "권장섭취량(RNI/RDA)",
-   "note": "UL 400 µg. 초과 시 탈모·손발톱 변형·구취·신경학적 이상(셀레노시스) 우려.",
+   "note": "KR 2025 60 µg(2020년 55에서 상향) · US 55 µg. UL 400 µg(KR·US), EFSA 255 µg. 초과 시 탈모·손발톱 변형·구취·신경학적 이상(셀레노시스) 우려.",
+   "deficiency": "크샨병(주로 중국 셀레늄 결핍 지역의 심근병증), 카신-벡병(뼈·관절 질환), 갑상선 기능 저하 악화. 고위험군: 셀레늄 결핍 지역, 신장 투석, HIV.",
+   "excess_toxicity": "셀레노시스(만성): 탈모·손톱 부서짐/빠짐(가장 흔한 징후), 마늘 냄새 호흡, 입안 금속 맛, 피부 발진, 오심·설사·피로·과민·신경 이상. 브라질너트 1개 68~91 µg로 과다 가능. 급성 중독: 오조제 보충제 사례(오심·구토·탈모·신경 손상).",
+   "form_conversion": [
+    {
+     "form": "셀레노메티오닌",
+     "conversion": "1 µg = 1 µg 셀레늄",
+     "note": "효모·브라질너트 유래 유기형."
+    },
+    {
+     "form": "셀렌산나트륨 · 아셀렌산나트륨",
+     "conversion": "1 µg = 1 µg 셀레늄",
+     "note": "무기형 — 보충제·강화제."
+    },
+    {
+     "form": "셀레늄 효모",
+     "conversion": "제품별 셀레늄 µg 확인",
+     "note": "효모 함량 편차 — 라벨 기준."
+    }
+   ],
+   "formSummary": "셀레노메티오닌·셀렌산염 모두 1 µg = 1 µg Se · UL 400 µg(KR·US) / EFSA 255 µg",
+   "deficiencyShort": "크샨병(심근병)·카신-벡병 (결핍 지역·투석·HIV)",
+   "excessShort": "셀레노시스: 탈모·손톱 변형·마늘 냄새·신경 이상",
    "foods": [
     "브라질너트",
     "참치",
@@ -851,26 +1916,268 @@
      "url": "https://ods.od.nih.gov/factsheets/Selenium-Consumer/"
     },
     {
-     "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    },
+    {
+     "label": "EFSA – Selenium 상한섭취량 의견 (2023, 255 µg/일 · EFSA Journal)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9854220/"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 60 · 여 60 µg (RNI)",
+    "us": "남 55 · 여 55 µg (RDA)",
+    "pregnancy": "KR 임신 +4 · 수유 +10 µg / US 임신 60 · 수유 70 µg. UL은 총량."
+   }
+  },
+  {
+   "id": "manganese",
+   "name": "망간",
+   "unit": "mg",
+   "guideOnly": true,
+   "kr": {
+    "m": 4.0,
+    "f": 3.5
+   },
+   "us": {
+    "m": 2.3,
+    "f": 1.8
+   },
+   "krBasis": "AI",
+   "usBasis": "AI",
+   "pregnancy": "KR 임신·수유 부가량 없음 / US 임신 2.0 · 수유 2.6 mg. UL은 총량 11 mg.",
+   "ul": 11,
+   "ulBasis": "식품+보충제 총량. 19세 이상 11 mg/일(KR·US 동일).",
+   "basis": "충분섭취량(AI)",
+   "note": "KR 2025 AI 남 4.0 · 여 3.5 mg(2020년 4.0·3.0에서 여성 상향) · US 남 2.3 · 여 1.8 mg. UL 11 mg. 직업적 흡입·오염수 고농도 노출에서 중추신경 독성이 보고됩니다.",
+   "deficiency": "인체 결핍은 매우 드묾(명확한 증상 미확립). 제한적 증거: 골 무기질 저하·성장 지연, 피부 발진, 모발 색소 탈실, 혈청 콜레스테롤↓.",
+   "excess_toxicity": "식품 과다로는 독성 없음. 직업적 흡입·고농도 물(28 mg/L): 중추신경 독성 — 떨림·근경련·이명·청력 손실·균형 이상·파킨슨 유사 징후, 메스꺼움·불면·우울. 철 결핍 시 흡수↑, 만성 간질환자는 배설 저하.",
+   "form_conversion": [
+    {
+     "form": "글루콘산망간 · 황산망간",
+     "conversion": "원소 망간 환산율 확인 (황산망간 약 32% Mn)",
+     "note": "보충제·의약품."
+    },
+    {
+     "form": "킬레이트 망간 (아미노산 유도체)",
+     "conversion": "원소 망간 기준 mg",
+     "note": "흡수 양호."
+    }
+   ],
+   "formSummary": "황산망간(약 32% Mn)·글루콘산·킬레이트 — '원소 망간 mg' · UL 11 mg",
+   "deficiencyShort": "드묾 — 골 무기질↓·성장 지연·모발 색소↓ (증상 미확립)",
+   "excessShort": "중추신경 독성(떨림·경련·이명·파킨슨 유사) — 흡입·오염수",
+   "guideNote": "DB에 대응 보충제 성분이 없어 가이드 전용 (계산 대상 제외)",
+   "foods": [
+    "통곡물",
+    "조개류",
+    "견과류",
+    "콩류",
+    "차",
+    "시금치"
+   ],
+   "supplementIds": [],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Manganese",
+     "url": "https://ods.od.nih.gov/factsheets/Manganese-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 4 · 여 3.5 mg (AI)",
+    "us": "남 2.3 · 여 1.8 mg (AI)",
+    "pregnancy": "KR 임신·수유 부가량 없음 / US 임신 2.0 · 수유 2.6 mg. UL은 총량 11 mg."
+   }
+  },
+  {
+   "id": "chromium",
+   "name": "크롬 (3가 크롬)",
+   "unit": "µg",
+   "kr": {
+    "m": 30,
+    "f": 20
+   },
+   "us": {
+    "m": 35,
+    "f": 25
+   },
+   "krBasis": "AI",
+   "usBasis": "AI",
+   "pregnancy": "KR 임신 +5 µg / US 임신 30 · 수유 45 µg.",
+   "ul": null,
+   "ulReason": "식품·보충제 과량에서 일관된 유해 사례가 없어 UL을 설정하지 않았습니다. 단, 고용량 보충제는 드물게 신장·간 손상·저혈당 사례가 보고됩니다.",
+   "basis": "충분섭취량(AI)",
+   "note": "KR 2025 AI 남 30 · 여 20 µg · US 남 35 · 여 25 µg. UL 미설정 — 단 고용량 보충제에서 드물게 신장·간 손상, 저혈당 사례 보고.",
+   "deficiency": "건강한 사람에서 결핍 보고 없음(확립된 증상 없음). 장기 TPN 환자의 고혈당·신경병증 사례는 결핍으로 확립되지 않았습니다.",
+   "excess_toxicity": "FDA UL 없음. 드물게 보충제 관련 사례: 체중 감소, 빈혈, 혈소판 감소, 간 기능 이상, 신부전, 횡문근융해, 피부염, 저혈당. 신장·간질환자는 고용량을 피하세요.",
+   "form_conversion": [
+    {
+     "form": "피콜린산크롬",
+     "conversion": "1 µg = 1 µg 크롬(3가)",
+     "note": "보충제 표준. 흡수율이 산화크롬보다 높음."
+    },
+    {
+     "form": "염화크롬 (3가)",
+     "conversion": "1 µg = 1 µg 크롬",
+     "note": "흔한 형태."
+    },
+    {
+     "form": "6가 크롬",
+     "conversion": "—",
+     "note": "산업용·독성(발암성) — 보충제는 3가 크롬만."
+    }
+   ],
+   "formSummary": "3가 크롬 — 피콜린산·염화크롬 모두 1 µg = 1 µg · UL 미설정",
+   "deficiencyShort": "건강한 사람 결핍 보고 없음 (확립된 증상 없음)",
+   "excessShort": "UL 미설정 — 드물게 신장·간 손상·저혈당 사례",
+   "foods": [
+    "브로콜리",
+    "통곡물",
+    "견과류",
+    "콩류",
+    "고기"
+   ],
+   "supplementIds": [
+    "chromium"
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Chromium",
+     "url": "https://ods.od.nih.gov/factsheets/Chromium-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 30 · 여 20 µg (AI)",
+    "us": "남 35 · 여 25 µg (AI)",
+    "pregnancy": "KR 임신 +5 µg / US 임신 30 · 수유 45 µg."
+   }
+  },
+  {
+   "id": "molybdenum",
+   "name": "몰리브덴",
+   "unit": "µg",
+   "guideOnly": true,
+   "kr": {
+    "m": 30,
+    "f": 25
+   },
+   "us": {
+    "m": 45,
+    "f": 45
+   },
+   "krBasis": "RNI",
+   "usBasis": "RDA",
+   "pregnancy": "KR 임신·수유 부가량 없음 / US 임신·수유 50 µg. UL은 총량.",
+   "ul": 600,
+   "ulSex": {
+    "m": 600,
+    "f": 500
+   },
+   "ulUs": 2000,
+   "ulBasis": "성인 상한섭취량 — KR 2025: 남 600(19~29세 650) · 여 500 µg/일 · US 2,000 µg/일(동물 생식·태아 발달 장애 기반).",
+   "basis": "권장섭취량(RNI/RDA)",
+   "note": "KR 2025 남 30 · 여 25 µg, US 45 µg. UL은 KR 남 600·여 500 µg, US 2,000 µg. 건강한 사람의 결핍은 거의 보고되지 않습니다.",
+   "deficiency": "건강한 사람에서 보고가 거의 없음. 선천적 몰리브덴 코팩터 결핍증(경련·뇌병증), 장기 TPN 사례(빈맥·야맹증·혼수).",
+   "excess_toxicity": "급성 중독은 드묾. 고몰리브덴 토양 지역(10~15 mg/일): 관절 통증·통풍 유사 증상·요산↑. US UL은 동물의 생식·태아 발달 장애에 기반(인체 자료 제한).",
+   "form_conversion": [
+    {
+     "form": "몰리브덴산나트륨 · 몰리브덴산암모늄",
+     "conversion": "원소 몰리브덴 기준 (몰리브덴산나트륨 약 40% Mo)",
+     "note": "보충제·TPN."
+    },
+    {
+     "form": "킬레이트 몰리브덴",
+     "conversion": "원소 몰리브덴 기준",
+     "note": "아미노산 킬레이트형."
+    }
+   ],
+   "formSummary": "몰리브덴산염(약 40% Mo)·킬레이트 — '원소 몰리브덴 µg' · UL KR 남 600·여 500 / US 2,000 µg",
+   "deficiencyShort": "거의 없음 — 선천성 코팩터 결핍·장기 TPN",
+   "excessShort": "관절 통증·통풍 유사 증상·요산↑ (고몰리브덴 지역)",
+   "guideNote": "DB에 대응 보충제 성분이 없어 가이드 전용 (계산 대상 제외)",
+   "foods": [
+    "콩류",
+    "통곡물",
+    "견과류",
+    "소 간",
+    "우유"
+   ],
+   "supplementIds": [],
+   "sources": [
+    {
+     "label": "NIH ODS Fact Sheet – Molybdenum",
+     "url": "https://ods.od.nih.gov/factsheets/Molybdenum-Consumer/"
+    },
+    {
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
+    }
+   ],
+   "rda_ai": {
+    "kr": "남 30 · 여 25 µg (RNI)",
+    "us": "남 45 · 여 45 µg (RDA)",
+    "pregnancy": "KR 임신·수유 부가량 없음 / US 임신·수유 50 µg. UL은 총량."
+   }
   },
   {
    "id": "omega3",
    "name": "오메가-3 (EPA+DHA)",
    "unit": "mg",
    "kr": {
-    "m": 500,
-    "f": 500
+    "m": 250,
+    "f": 250
    },
    "us": {
     "m": 500,
     "f": 500
    },
+   "krBasis": "AI",
+   "usBasis": "참고치",
+   "krRefText": "남 250 · 여 250 mg EPA+DHA (AI, 2025 신설)",
+   "usRefText": "별도 EPA/DHA AI 없음(NIH: ALA AI 남 1.6 · 여 1.1 g) — WHO/EFSA 참고 250~500 mg",
+   "pregnancy": "KR 임신·수유 300 mg(EPA+DHA, DHA 200 mg) — 2025 신설 / US 참고 500 mg. 공식 UL 없음.",
    "ul": 3000,
-   "basis": "참고 기준 (KDRIs에 EPA+DHA 권장량 없음 · WHO/EFSA 250~500 mg 참고)",
-   "note": "공식 RDA는 없으며, 일반적 권장 참고치 500 mg(EPA+DHA)로 계산합니다. UL은 보수적 참고치(3,000 mg)로, FDA·EFSA는 최대 5 g/일까지 안전 범위로 보나 3 g/일 이상은 의사 상담이 권장됩니다.",
+   "ulIsReference": true,
+   "ulReason": "공식 UL 미설정 — IOM은 EPA·DHA UL을 정하지 않았고, EFSA는 EPA+DHA 합산 약 5 g/일까지 안전으로 평가, FDA는 3 g/일 초과 시 의사 상담을 권고합니다. 본 도구는 보수적 참고 경고선 3,000 mg을 사용합니다.",
+   "ulBasis": "공식 UL이 아닌 보수적 참고 경고선 3,000 mg(EPA+DHA 합산). EFSA 안전 상한 약 5 g/일 · FDA 3 g/일 초과 시 의사 상담.",
+   "basis": "충분섭취량(AI, KR 2025 EPA+DHA 250 mg) / US 참고 500 mg",
+   "note": "KR 2025 EPA+DHA AI 250 mg(신설). NIH는 EPA·DHA AI가 없어 참고 500 mg으로 계산합니다. 공식 UL은 없으며 보수적 참고 경고선 3,000 mg(EFSA 5 g·FDA 3 g 의사 상담)을 사용합니다.",
+   "deficiency": "필수지방산 결핍: 거친 비늘 피부·피부염, DHA 조직 농도 감소. 현대 식사에서 고전적 결핍은 드묾. 고위험군: 지방 제한·흡수장애, 장기 TPN(현재 TPN에는 포함).",
+   "excess_toxicity": "공식 UL 없음. 고용량(DHA 900 + EPA 600 mg 이상 수주): 면역 반응 저하 가능, 2~15 g/일: 출혈 시간 연장(혈소판 응집↓). 항응고제·항혈소판제 복용자 고용량 주의. 생선 기름 제품의 구역·설사·비린내.",
+   "form_conversion": [
+    {
+     "form": "EPA+DHA (생선 기름·어유)",
+     "conversion": "EPA+DHA 합산 mg 기준",
+     "note": "EPA는 중성지방↓·항염, DHA는 망막·뇌."
+    },
+    {
+     "form": "ALA (식물성: 아마씨·호두·치아씨드)",
+     "conversion": "ALA → EPA 전환율 약 5~8%, DHA 전환은 더 낮음",
+     "note": "ALA mg ≠ EPA+DHA mg. ALA AI 남 1.6 · 여 1.1 g(US)."
+    },
+    {
+     "form": "rTG형 · EE형 · TG형 오메가3",
+     "conversion": "EPA+DHA 기준 mg (제형별 흡수 차이)",
+     "note": "rTG형이 흡수 다소 우수(연구 엇갈림). EE형은 지방 식사와 함께."
+    },
+    {
+     "form": "크릴오일 (인지질형)",
+     "conversion": "EPA+DHA 함량이 적음 — 라벨 확인",
+     "note": "인지질형 흡수 주장 — 근거 제한적."
+    }
+   ],
+   "formSummary": "EPA+DHA 합산 mg 기준 · ALA→EPA 전환 5~8% · rTG/EE/TG형 · 공식 UL 없음(참고 경고선 3,000 mg)",
+   "cardWarning": "공식 UL은 없습니다(IOM 미설정). UL 3,000 mg은 EFSA(5 g/일 안전)·FDA(3 g/일 초과 시 의사 상담)를 반영한 보수적 참고 경고선입니다.",
+   "deficiencyShort": "고전적 결핍 드묾 — 거친 비늘 피부·DHA↓ (지방흡수장애·TPN)",
+   "excessShort": "출혈 시간 연장(2~15 g/일)·면역 저하 가능 — 항응고제 병용 주의",
    "foods": [
     "고등어",
     "연어",
@@ -888,10 +2195,15 @@
      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-Consumer/"
     },
     {
-     "label": "NIH ODS – Omega-3 Fatty Acids Fact Sheet",
-     "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+     "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+     "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
     }
-   ]
+   ],
+   "rda_ai": {
+    "kr": "남 250 · 여 250 mg EPA+DHA (AI, 2025 신설)",
+    "us": "별도 EPA/DHA AI 없음(NIH: ALA AI 남 1.6 · 여 1.1 g) — WHO/EFSA 참고 250~500 mg",
+    "pregnancy": "KR 임신·수유 300 mg(EPA+DHA, DHA 200 mg) — 2025 신설 / US 참고 500 mg. 공식 UL 없음."
+   }
   }
  ],
  "nutrientInterferences": [
@@ -8052,6 +9364,31 @@
    "id": "chromium",
    "name": "크롬 (3가 크롬)",
    "nameEn": "Chromium (Trivalent)",
+   "nutrients": [
+    {
+     "nutrient": "chromium",
+     "label": "크롬",
+     "default": 50,
+     "options": [
+      {
+       "value": 25,
+       "label": "25 µg"
+      },
+      {
+       "value": 50,
+       "label": "50 µg"
+      },
+      {
+       "value": 100,
+       "label": "100 µg"
+      },
+      {
+       "value": 200,
+       "label": "200 µg"
+      }
+     ]
+    }
+   ],
    "schedule": {
     "defaultSlot": "breakfast_fat",
     "form": "oral",
@@ -8116,6 +9453,31 @@
    "id": "copper",
    "name": "구리",
    "nameEn": "Copper",
+   "nutrients": [
+    {
+     "nutrient": "copper",
+     "label": "구리",
+     "default": 1,
+     "options": [
+      {
+       "value": 0.5,
+       "label": "0.5 mg"
+      },
+      {
+       "value": 0.9,
+       "label": "0.9 mg"
+      },
+      {
+       "value": 1,
+       "label": "1 mg"
+      },
+      {
+       "value": 2,
+       "label": "2 mg"
+      }
+     ]
+    }
+   ],
    "schedule": {
     "defaultSlot": "breakfast_fat",
     "form": "oral",
@@ -8148,7 +9510,7 @@
     "supp"
    ],
    "tags": [],
-   "summary": "갑상선 호르몬 합성에 필수인 미네랄. 결핍과 과잉 모두 갑상선 문제를 일으킵니다. 성인 상한섭취량은 1,100 µg/일(식품·보충제 합계)이며, 갑상선질환·갑상선약 복용 시 판단이 다릅니다.",
+   "summary": "갑상선 호르몬 합성에 필수인 미네랄. 결핍과 과잉 모두 갑상선 문제를 일으킵니다. 상한섭취량은 KR 2025 기준 2,400 µg/일, NIH 기준 1,100 µg/일(식품·보충제 합계)이며, 갑상선질환·갑상선약 복용 시 판단이 다릅니다.",
    "benefits": [
     "갑상선 호르몬 합성 원료",
     "임신·수유기 적정 요오드 섭취 보조(의사 상담)"
@@ -8179,6 +9541,27 @@
    "id": "iodine",
    "name": "요오드 (아이오딘)",
    "nameEn": "Iodine",
+   "nutrients": [
+    {
+     "nutrient": "iodine",
+     "label": "요오드",
+     "default": 150,
+     "options": [
+      {
+       "value": 75,
+       "label": "75 µg"
+      },
+      {
+       "value": 150,
+       "label": "150 µg"
+      },
+      {
+       "value": 300,
+       "label": "300 µg"
+      }
+     ]
+    }
+   ],
    "schedule": {
     "defaultSlot": "breakfast_fat",
     "form": "oral",
@@ -8241,6 +9624,31 @@
    "id": "potassium",
    "name": "칼륨 (포타슘)",
    "nameEn": "Potassium",
+   "nutrients": [
+    {
+     "nutrient": "potassium",
+     "label": "칼륨",
+     "default": 99,
+     "options": [
+      {
+       "value": 99,
+       "label": "99 mg"
+      },
+      {
+       "value": 300,
+       "label": "300 mg"
+      },
+      {
+       "value": 500,
+       "label": "500 mg"
+      },
+      {
+       "value": 1000,
+       "label": "1,000 mg"
+      }
+     ]
+    }
+   ],
    "schedule": {
     "defaultSlot": "breakfast_fat",
     "form": "oral",
@@ -8379,6 +9787,31 @@
    "id": "pantothenic_acid",
    "name": "판토텐산 (비타민 B5)",
    "nameEn": "Pantothenic Acid (Vitamin B5)",
+   "nutrients": [
+    {
+     "nutrient": "pantothenic_acid",
+     "label": "판토텐산",
+     "default": 25,
+     "options": [
+      {
+       "value": 10,
+       "label": "10 mg"
+      },
+      {
+       "value": 25,
+       "label": "25 mg"
+      },
+      {
+       "value": 50,
+       "label": "50 mg"
+      },
+      {
+       "value": 100,
+       "label": "100 mg"
+      }
+     ]
+    }
+   ],
    "schedule": {
     "defaultSlot": "breakfast_fat",
     "form": "oral",
@@ -19343,7 +20776,7 @@
   }
  ],
  "sourcesKdris": {
-  "label": "보건복지부 「2020 한국인 영양소 섭취기준」",
-  "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=362385&mid=a10411010200"
+  "label": "보건복지부 「2025 한국인 영양소 섭취기준」",
+  "url": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200"
  }
 }
