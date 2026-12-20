@@ -2010,7 +2010,7 @@
 
   // ───────────────────────── 탭 전환 ─────────────────────────
   function setTab(name, updateHash) {
-    if (['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal'].indexOf(name) < 0) name = 'schedule';
+    if (['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal', 'official'].indexOf(name) < 0) name = 'schedule';
     state.tab = name;
     $$('.tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
@@ -2022,6 +2022,7 @@
       try { history.replaceState(null, '', '#' + name); } catch (e) { /* noop */ }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    if (name === 'official') onOfficialTabEnter();
   }
 
   // ───────────────────────── 예시·백업·초기화 ─────────────────────────
@@ -2460,6 +2461,983 @@
     });
   }
 
+  // ═══════════════════════════════════════════════════════════════
+  // v2.0 — 📚 공식 전체 사전 (식약처 화장품 원료 ~22,000건 + 사용제한 원료
+  //        + 식품안전나라 건강기능식품 원료) · 🧴 전성분 복붙 파서
+  //        · 🌍 Open Beauty Facts 제품명 검색
+  //        ※ 공식 JSON 은 이 탭/파서를 열 때만 fetch() 로 1회 로드(메모리 캐시)
+  // ═══════════════════════════════════════════════════════════════
+  var OFF = {
+    cos: null, res: null, hf: null,
+    loading: null, error: null,
+    cosHay: null, cosDeep: null, cosRes: null, cosKeyMap: null,
+    resByKo: null, resByEn: null, resByCas: null,
+    hfHay: null, hfDeep: null,
+    deepKeyMap: null
+  };
+  var OFF_SUB = 'cosmetics';
+  var OFF_COS_PAGE_SIZE = 48;
+  var OFF_HF_PAGE_SIZE = 24;
+  var offState = {
+    cosQuery: '', cosRestrict: false, cosPage: 1,
+    hfQuery: '', hfPage: 1,
+    obfQuery: '', obfPage: 1, obfCount: 0, obfPageCount: 1, obfResults: null,
+    obfLoading: false, obfError: null, obfLive: null,
+    parsed: null, parsedProduct: '', parsedText: ''
+  };
+  var OFF_OBF_ENDPOINT = 'https://world.openbeautyfacts.org/cgi/search.pl';
+  var OFF_OBF_FIELDS = 'code,product_name,product_name_ko,brands,quantity,image_front_small_url,ingredients_text,ingredients_text_ko';
+
+  // 공식 사전 → 라벨 랩 심층 DB(226종) 수동 보정 별칭 (공식 표준명 기준)
+  var DEEP_EXTRA_ALIASES = {
+    tea_tree_oil: ['티트리잎', '티트리잎오일', '티트리잎수', '티트리추출물', '멜라루카알터니폴리아잎오일', 'Melaleuca Alternifolia Leaf Oil'],
+    hyaluronic_acid: ['소듐하이알루로네이트', '하이드롤라이즈드하이알루로닉애씨드', '하이알루로닉애씨드', '소듐하이알루로네이트크로스폴리머', '하이드록시프로필트라이모늄하이알루로네이트', '소듐아세틸레이티드하이알루로네이트'],
+    ceramide: ['세라마이드엔피', '세라마이드에이피', '세라마이드에이에스', '세라마이드에이지', '세라마이드이오피', '세라마이드엔에스', '세라마이드3', 'Ceramide NP', 'Ceramide AP', 'Ceramide AS', 'Ceramide EOP', 'Ceramide NS', 'Ceramide NG'],
+    argireline: ['아세틸헥사펩타이드-8'],
+    palmitoyl_pentapeptide: ['팔미토일펜타펩타이드-4'],
+    vit_c_ascorbic: ['아스코빅애씨드', '엘아스코빅애씨드'],
+    vit_c_derivative: ['소듐아스코빌포스페이트', '마그네슘아스코빌포스페이트', '소듐아스코빌글루코사이드', '아스코빌글루코사이드', '에칠아스코빌에텔', '3-O-에틸아스코빅애씨드', '테트라헥실데실아스코베이트', '아스코빌팔미테이트', '맥시딜릴테트라데실아스코베이트'],
+    exosome: ['엑소좀', '연어정소엑소좀', '대구정소엑소좀', '우유엑소좀'],
+    centella: ['병풀추출물', '센텔라아시아티카추출물', '병풀잎추출물'],
+    green_tea: ['녹차추출물', '녹차', '카멜리아시넨시스잎추출물'],
+    aloe_vera: ['알로에베라잎즙', '알로에베라잎추출물', '알로에베라잎수'],
+    witch_hazel: ['위치하젤추출물', '위치하젤', '하마멜리스버지니아나추출물'],
+    rosehip_oil: ['로즈힙열매오일', '로즈힙열매추출물', '로즈힙꽃오일'],
+    snail_mucin: ['달팽이점액여과물'],
+    panthenol: ['덱스판테놀', '판테놀', '디판테놀'],
+    glutathione_topical: ['글루타티온'],
+    tretinoin: ['트레티노인', '레티노익애씨드'],
+    adapalene: ['아다팔렌'],
+    tazarotene: ['타자로틴'],
+    azelaic_acid: ['아젤라익애씨드'],
+    benzoyl_peroxide: ['벤조일퍼옥사이드'],
+    hydroquinone: ['하이드로퀴논'],
+    peptides: ['팔미토일트라이펩타이드-1', '팔미토일테트라펩타이드-7'],
+    pdrn: ['피디알엔', '폴리데옥시리보뉴클레오티드'],
+    minoxidil: ['미녹시딜'],
+    retinyl_palmitate: ['레티닐팔미테이트', '레티닐아세테이트', '레티닐리놀리에이트'],
+    hpr: ['하이드록시피나콜론레티노에이트'],
+    bakuchiol: ['바쿠치올'],
+    madecassoside: ['마데카소사이드'],
+    asiaticoside: ['아시아티코사이드'],
+    beta_glucan: ['베타글루칸'],
+    ectoin: ['엑토인'],
+    bisabolol: ['비사보롤'],
+    licorice_root: ['감초추출물', '감초뿌리추출물', '글라브리딘'],
+    houttuynia: ['어성초추출물', '약모밀추출물'],
+    mugwort: ['쑥추출물', '쑥잎추출물'],
+    shea_butter: ['시어버터'],
+    jojoba_oil: ['호호바오일', '호호바씨오일'],
+    cholesterol: ['콜레스테롤'],
+    trehalose: ['트레할로스'],
+    betaine: ['베타인'],
+    glycerin: ['글리세린', '글리세롤'],
+    zinc_oxide: ['징크옥사이드'],
+    titanium_dioxide: ['티타늄디옥사이드'],
+    avobenzone: ['아보벤존', '부틸메톡시다이벤조일메탄'],
+    oxybenzone: ['옥시벤존', '벤조페논-3'],
+    octinoxate: ['에칠헥실메톡시신나메이트', '옥티녹세이트', '옥틸메톡시신나메이트'],
+    tinosorb_s: ['티노소브S', '비스에칠헥실옥시페놀메톡시페닐트리아진'],
+    tinosorb_m: ['티노소브M', '메틸렌비스-벤조트리아졸릴테트라메틸부틸페놀'],
+    uvinal_a_plus: ['유비눌APlus', '디에칠아미노하이드록시벤조일헥실벤조에이트'],
+    sulfur: ['설퍼', '유황'],
+    calamine: ['칼라민'],
+    ferulic_acid: ['페룰릭애씨드'],
+    sodium_pca: ['소듐피씨에이', '소듐피시에이'],
+    polyglutamic_acid: ['폴리글루타믹애씨드'],
+    linoleic_acid: ['리놀레익애씨드'],
+    zinc_pca: ['징크피씨에이'],
+    caffeine_topical: ['카페인'],
+    lactobacillus_ferment: ['락토바실러스발효용해물', '락토바실러스발효물'],
+    phytosphingosine: ['피토스핑고신'],
+    panthenyl_triacetate: ['판테닐트라이아세테이트'],
+    kojic_acid: ['코직애씨드'],
+    urea: ['우레아'],
+    allantoin: ['알란토인'],
+    squalane: ['스쿠알란', '식물성스쿠알란'],
+    adenosine: ['아데노신'],
+    niacinamide: ['나이아신아마이드', '니코틴아마이드'],
+    alpha_arbutin: ['알파-알부틴', '알부틴'],
+    tranexamic_acid: ['트라넥사믹애씨드'],
+    salicylic_acid: ['살리실릭애씨드'],
+    glycolic_acid: ['글라이콜릭애씨드'],
+    lactic_acid: ['락틱애씨드'],
+    mandelic_acid: ['만델릭애씨드'],
+    gluconolactone: ['글루코노락톤'],
+    lactobionic_acid: ['락토바이오닉애씨드'],
+    lha: ['카프릴로일살리실릭애씨드'],
+    retinol: ['레티놀'],
+    retinal: ['레티날'],
+    coq10: ['코엔자임Q10', '유비퀴논', '유비퀴놀']
+  };
+
+  function offNumComma(n) {
+    return String(n == null ? '' : n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function normChem(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { /* 구형 브라우저 */ }
+    s = s.replace(/[（(][^）)]*[）)]/g, ' ').replace(/\[[^\]]*\]/g, ' ');
+    s = s.replace(/[™®]/g, '');
+    s = s.replace(/[\s\-_·ㆍ•∙・.,;:+'"’‘“”/\\|]/g, '');
+    return s;
+  }
+  function splitSynText(s) {
+    if (!s) return [];
+    return String(s).split(/[;,\n]/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; });
+  }
+  function buildDeepKeyMap() {
+    if (OFF.deepKeyMap) return OFF.deepKeyMap;
+    var map = Object.create(null);
+    function add(k, id) {
+      k = normChem(k);
+      if (!k || k.length < 2) return;
+      if (!map[k]) map[k] = [];
+      if (map[k].indexOf(id) < 0) map[k].push(id);
+    }
+    ING.forEach(function (ing) {
+      var keys = [ing.name, ing.nameEn].concat(ing.aliases || [], EXTRA_ALIASES[ing.id] || [], DEEP_EXTRA_ALIASES[ing.id] || []);
+      [ing.name, ing.nameEn].forEach(function (nm) {
+        String(nm).replace(/[（(][^）)]*[）)]/g, ' ').split(/[·/,]/).forEach(function (x) { keys.push(x); });
+        (String(nm).match(/[（(][^）)]*[）)]/g) || []).forEach(function (x) { keys.push(x.replace(/[（）()]/g, '')); });
+      });
+      keys.forEach(function (k) { add(k, ing.id); });
+    });
+    OFF.deepKeyMap = map;
+    return map;
+  }
+  function pickDeep(ids, preferSkin) {
+    if (!ids || !ids.length) return null;
+    if (ids.length === 1) return ids[0];
+    var want = null;
+    ids.forEach(function (id) {
+      if (want) return;
+      var ing = ING_BY_ID[id];
+      if (!ing) return;
+      var cats = ing.categories || [];
+      if (preferSkin === true && cats.indexOf('skin') >= 0) want = id;
+      else if (preferSkin === false && cats.indexOf('supp') >= 0) want = id;
+      else if (preferSkin === null) want = id;
+    });
+    return want || ids[0];
+  }
+  function addToMap(map, k, v) {
+    if (!k) return;
+    if (!map[k]) map[k] = [];
+    if (map[k].indexOf(v) < 0) map[k].push(v);
+  }
+
+  function fetchOfficialJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + url);
+      return r.json();
+    });
+  }
+
+  function buildOfficialIndexes() {
+    var deepMap = buildDeepKeyMap();
+    // 1) 사용제한 원료 인덱스
+    var rKoName = Object.create(null), rEnName = Object.create(null), rCas = Object.create(null), rSyn = Object.create(null);
+    var resItems = OFF.res.items || [];
+    function addNameParts(map, text, idx) {
+      addToMap(map, normChem(text), idx);
+      splitSynText(text).forEach(function (x) { addToMap(map, normChem(x), idx); });
+    }
+    resItems.forEach(function (it, idx) {
+      // 주의: 사용제한 원료의 표준명은 쉼표로 구분된 괄호성 별칭이 아니라 '한 염류의 전체 이름'인 경우가 있어
+      // (예: 'Citric acid, ammonium nickel salt') 쉼표 분할을 하지 않고 전체 문자열로만 매칭한다.
+      addToMap(rKoName, normChem(it[0]), idx);
+      addToMap(rEnName, normChem(it[1]), idx);
+      if (it[2]) addToMap(rCas, normChem(it[2]), idx);
+      splitSynText(it[3]).forEach(function (s) { addToMap(rSyn, normChem(s), idx); });
+    });
+    OFF.resByKo = rKoName; OFF.resByEn = rEnName; OFF.resByCas = rCas; OFF.resBySyn = rSyn;
+
+    // 2) 화장품 원료 사전 인덱스
+    var cosItems = OFF.cos.items || [];
+    var n = cosItems.length;
+    var hay = new Array(n), deep = new Array(n), resHit = new Array(n);
+    var keyMap = Object.create(null);
+    for (var i = 0; i < n; i++) {
+      var it = cosItems[i];
+      var ko = it[0], en = it[1], cas = it[2], orig = it[3], syn = it[4];
+      hay[i] = (ko + ' ' + en + ' ' + cas + ' ' + syn + ' ' + orig).toLowerCase();
+      var dIds = deepMap[normChem(ko)] || deepMap[normChem(en)] || null;
+      if (!dIds && en) {
+        var enParts = splitSynText(en);
+        for (var e = 0; e < enParts.length && !dIds; e++) dIds = deepMap[normChem(enParts[e])] || null;
+      }
+      if (!dIds && syn) {
+        var syns = splitSynText(syn);
+        for (var s = 0; s < syns.length && !dIds; s++) dIds = deepMap[normChem(syns[s])] || null;
+      }
+      deep[i] = dIds ? pickDeep(dIds, true) : null;
+      // 제한/금지 매칭 (이름·CAS 우선 → 없을 때만 이명)
+      var rk = normChem(ko), re = normChem(en), rc = normChem(cas);
+      var rh = rKoName[rk] || rEnName[re] || (rc ? rCas[rc] : null) || rSyn[rk] || rSyn[re] || null;
+      resHit[i] = rh ? rh[0] : -1;
+
+      addNameParts(keyMap, ko, i);
+      addNameParts(keyMap, en, i);
+      if (syn) splitSynText(syn).forEach(function (x) { addToMap(keyMap, normChem(x), i); });
+    }
+    OFF.cosHay = hay; OFF.cosDeep = deep; OFF.cosRes = resHit; OFF.cosKeyMap = keyMap;
+
+    // 3) 건강기능식품 원료 인덱스
+    var hfItems = OFF.hf.items || [];
+    var hHay = new Array(hfItems.length), hDeep = new Array(hfItems.length);
+    var deepKeys = Object.keys(deepMap);
+    for (var j = 0; j < hfItems.length; j++) {
+      var h = hfItems[j];
+      hHay[j] = [h.name, h.recogNo, h.function, h.intake, h.caution, h.date].join(' ').toLowerCase();
+      var hn = normChem(h.name);
+      var hd = deepMap[hn] || null;
+      if (!hd) {
+        // 포함 관계로 보수적 매칭 (긴 키 우선)
+        var best = null;
+        for (var k = 0; k < deepKeys.length; k++) {
+          var dk = deepKeys[k];
+          if (dk.length >= 3 && hn.indexOf(dk) >= 0 && (!best || dk.length > best.length)) best = dk;
+        }
+        if (best) hd = deepMap[best];
+      }
+      hDeep[j] = hd ? pickDeep(hd, false) : null;
+    }
+    OFF.hfHay = hHay; OFF.hfDeep = hDeep;
+  }
+
+  function renderOfficialLoadState() {
+    var loading = $('#official-loading'), errBox = $('#official-error'), count = $('#official-count');
+    if (loading) loading.hidden = !OFF.loading;
+    if (errBox) {
+      if (OFF.error && !OFF.cos) {
+        errBox.hidden = false;
+        errBox.innerHTML = '⚠️ 공식 사전 데이터를 불러오지 못했어요. (' + esc(String(OFF.error.message || OFF.error)) + ')' +
+          '<br><small>네트워크 연결을 확인하거나 잠시 후 다시 시도해 주세요. <code>file://</code> 로 직접 연 경우 로컬 서버(HTTP)로 열어야 데이터를 불러올 수 있습니다.</small>' +
+          '<br><button type="button" class="btn tiny primary" id="official-retry">↻ 다시 시도</button>';
+        var rb = $('#official-retry');
+        if (rb) rb.addEventListener('click', function () { OFF.error = null; ensureOfficialData(); });
+      } else {
+        errBox.hidden = true; errBox.innerHTML = '';
+      }
+    }
+    if (count) {
+      if (OFF.cos && OFF.hf) {
+        count.textContent = '화장품 ' + offNumComma(OFF.cos.items.length) + ' · 제한 ' + offNumComma(OFF.res.items.length) + ' · 건기식 ' + offNumComma(OFF.hf.items.length);
+      } else if (OFF.loading) {
+        count.textContent = '공식 사전 불러오는 중…';
+      } else if (OFF.error) {
+        count.textContent = '불러오기 실패';
+      } else {
+        count.textContent = '불러오기 전';
+      }
+    }
+  }
+
+  function ensureOfficialData() {
+    if (OFF.cos) return Promise.resolve();
+    if (OFF.loading) return OFF.loading;
+    OFF.error = null;
+    OFF.loading = Promise.all([
+      fetchOfficialJson('data/official-cosmetics.json'),
+      fetchOfficialJson('data/official-cosmetic-restrictions.json'),
+      fetchOfficialJson('data/official-health-foods.json')
+    ]).then(function (arr) {
+      OFF.cos = arr[0]; OFF.res = arr[1]; OFF.hf = arr[2];
+      buildOfficialIndexes();
+      OFF.loading = null;
+      renderOfficialLoadState();
+      renderOfficialAll();
+      if (offState.parsedText) runCosParser();
+      return true;
+    }).catch(function (err) {
+      OFF.error = err;
+      OFF.loading = null;
+      renderOfficialLoadState();
+      return false;
+    });
+    renderOfficialLoadState();
+    return OFF.loading;
+  }
+
+  function onOfficialTabEnter() {
+    ensureOfficialData();
+    updateOfficialSubtabs();
+  }
+
+  function updateOfficialSubtabs() {
+    $$('#official-subtabs .pill-tab').forEach(function (b) {
+      var on = b.getAttribute('data-off-tab') === OFF_SUB;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('#tab-official .official-pane').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'off-pane-' + OFF_SUB);
+    });
+  }
+
+  // ── 공통: 제한/금지 원료 디코딩 ──
+  function decodeResRow(row) {
+    return {
+      c: OFF.res.countries[row[0]] || '',
+      t: OFF.res.types[row[1]] || '',
+      p: row[2] >= 0 ? (OFF.res.p[row[2]] || '') : '',
+      l: row[3] >= 0 ? (OFF.res.l[row[3]] || '') : ''
+    };
+  }
+  function resInfo(ridx) {
+    var it = OFF.res.items[ridx];
+    var rows = it[6].map(decodeResRow);
+    var banRows = rows.filter(function (r) { return r.t.indexOf('금지') >= 0; });
+    var limRows = rows.filter(function (r) { return r.t.indexOf('한도') >= 0; });
+    var korea = rows.filter(function (r) { return r.c === '한국'; })[0] || null;
+    return { idx: ridx, nameKo: it[0], nameEn: it[1], cas: it[2], synth: it[3], blocked: !!it[4], rows: rows, banRows: banRows, limRows: limRows, korea: korea };
+  }
+  function resCountryBrief(rows) {
+    var names = [];
+    rows.forEach(function (r) { if (r.c && names.indexOf(r.c) < 0) names.push(r.c); });
+    names.sort(function (a, b) { if (a === '한국') return -1; if (b === '한국') return 1; return 0; });
+    if (!names.length) return '';
+    if (names.length <= 3) return names.join('·');
+    return names.slice(0, 3).join('·') + ' 외 ' + (names.length - 3) + '개국';
+  }
+  function resKoreaDetail(info) {
+    if (info.korea) return (info.korea.l || info.korea.p || '');
+    var withText = info.rows.filter(function (r) { return r.l || r.p; })[0];
+    return withText ? (withText.l || withText.p) : '';
+  }
+  function cosRestrictionIds(idx) {
+    var it = OFF.cos.items[idx];
+    if (!it) return [];
+    var out = [];
+    var ko = normChem(it[0]), en = normChem(it[1]), cas = normChem(it[2]);
+    var sets = [OFF.resByKo[ko], OFF.resByEn[en], it[2] ? OFF.resByCas[cas] : null];
+    sets.forEach(function (hit) {
+      if (hit) hit.forEach(function (ri) { if (out.indexOf(ri) < 0) out.push(ri); });
+    });
+    if (!out.length) {
+      [OFF.resBySyn[ko], OFF.resBySyn[en]].forEach(function (hit) {
+        if (hit) hit.forEach(function (ri) { if (out.indexOf(ri) < 0) out.push(ri); });
+      });
+    }
+    return out;
+  }
+
+  // ── 서브탭 1: 화장품 원료 전체 ──
+  function officialCosFiltered() {
+    var q = offState.cosQuery.trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    var restrict = offState.cosRestrict;
+    var items = OFF.cos.items, hay = OFF.cosHay, res = OFF.cosRes;
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (restrict && res[i] < 0) continue;
+      if (tokens.length) {
+        var h = hay[i], ok = true;
+        for (var t = 0; t < tokens.length; t++) { if (h.indexOf(tokens[t]) < 0) { ok = false; break; } }
+        if (!ok) continue;
+      }
+      out.push(i);
+    }
+    return out;
+  }
+
+  function cosCardHtml(idx) {
+    var it = OFF.cos.items[idx];
+    var ko = it[0], en = it[1], cas = it[2], orig = it[3], syn = it[4];
+    var deepId = OFF.cosDeep[idx];
+    var rids = cosRestrictionIds(idx);
+    var infos = rids.map(resInfo);
+    var hasBan = infos.some(function (x) { return x.banRows.length > 0; });
+    var hasLimit = infos.some(function (x) { return x.limRows.length > 0; });
+    var badges = '';
+    infos.forEach(function (x) {
+      if (x.banRows.length) badges += '<span class="off-badge ban">배합금지 · ' + esc(resCountryBrief(x.banRows)) + '</span>';
+      if (x.limRows.length) badges += '<span class="off-badge limit">배합한도 · ' + esc(resCountryBrief(x.limRows)) + '</span>';
+    });
+    var detailHtml = '';
+    if (infos.length) {
+      var lis = '';
+      infos.forEach(function (x) {
+        var rows = x.rows.slice().sort(function (a, b) {
+          if (a.c === '한국' && b.c !== '한국') return -1;
+          if (b.c === '한국' && a.c !== '한국') return 1;
+          var ab = a.t.indexOf('금지') >= 0 ? 0 : 1, bb = b.t.indexOf('금지') >= 0 ? 0 : 1;
+          return ab - bb;
+        });
+        rows.forEach(function (r) {
+          var txt = (r.l || r.p || '');
+          lis += '<li' + (r.c === '한국' ? ' class="ko"' : '') + '><b>' + esc(r.c || '—') + '</b> · ' + esc(r.t || '—') +
+            (txt ? '<span class="off-rl">' + esc(txt) + '</span>' : '') + '</li>';
+        });
+      });
+      detailHtml = '<details class="off-restrict"><summary>⚠️ 배합제한·금지 상세 — 국가별 단서조항·제한사항 보기 (' + esc(infos.map(function (x) { return x.nameKo; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' / ')) + ')</summary><ul>' + lis + '</ul></details>';
+    }
+    var meta = '';
+    if (cas) meta += '<span>CAS ' + esc(cas) + '</span>';
+    if (syn) meta += '<span>이명 ' + esc(syn.length > 70 ? syn.slice(0, 70) + '…' : syn) + '</span>';
+    return '<article class="off-card' + (hasBan ? ' has-ban' : (hasLimit ? ' has-limit' : '')) + '" data-off-cos-idx="' + idx + '">' +
+      '<div class="off-card-head"><b class="off-name">' + esc(ko) + '</b>' + (en ? '<span class="off-en">' + esc(en) + '</span>' : '') + '</div>' +
+      (meta ? '<div class="off-meta">' + meta + '</div>' : '') +
+      (orig ? '<p class="off-origin">' + esc(orig) + '</p>' : '') +
+      '<div class="off-badges">' +
+      (badges || '<span class="off-badge info">제한·금지 목록 없음</span>') +
+      (deepId ? '<button type="button" class="off-deep-btn" data-open-ing="' + esc(deepId) + '">🔬 심층 분석 보기 →</button>' : '') +
+      '</div>' + detailHtml + '</article>';
+  }
+
+  function renderPager(sel, page, pages, kind) {
+    var box = $(sel);
+    if (!box) return;
+    if (pages <= 1) { box.innerHTML = ''; return; }
+    var nums = [];
+    var start = Math.max(1, page - 2), end = Math.min(pages, page + 2);
+    if (start > 1) { nums.push(1); if (start > 2) nums.push('…'); }
+    for (var p = start; p <= end; p++) nums.push(p);
+    if (end < pages) { if (end < pages - 1) nums.push('…'); nums.push(pages); }
+    var html = '<button type="button" data-pg-kind="' + kind + '" data-pg="' + (page - 1) + '"' + (page <= 1 ? ' disabled' : '') + '>‹ 이전</button>';
+    nums.forEach(function (n) {
+      if (n === '…') html += '<span class="pager-gap">…</span>';
+      else html += '<button type="button" class="' + (n === page ? 'active' : '') + '" data-pg-kind="' + kind + '" data-pg="' + n + '">' + n + '</button>';
+    });
+    html += '<button type="button" data-pg-kind="' + kind + '" data-pg="' + (page + 1) + '"' + (page >= pages ? ' disabled' : '') + '>다음 ›</button>';
+    html += '<span class="pager-info">' + page + ' / ' + pages + '페이지</span>';
+    box.innerHTML = html;
+  }
+
+  function renderOfficialCos() {
+    if (!OFF.cos) return;
+    var list = officialCosFiltered();
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / OFF_COS_PAGE_SIZE));
+    if (offState.cosPage > pages) offState.cosPage = pages;
+    if (offState.cosPage < 1) offState.cosPage = 1;
+    var start = (offState.cosPage - 1) * OFF_COS_PAGE_SIZE;
+    var pageItems = list.slice(start, start + OFF_COS_PAGE_SIZE);
+    var q = offState.cosQuery.trim();
+    var cnt = $('#off-cos-count');
+    if (cnt) {
+      cnt.innerHTML = '공식 화장품 원료 <b>' + offNumComma(OFF.cos.items.length) + '건</b> 중 <b>' + offNumComma(total) + '건</b>' +
+        (q ? ' · 검색 “' + esc(q) + '”' : '') + (offState.cosRestrict ? ' · 배합제한/금지 원료만' : '') +
+        ' · ' + offState.cosPage + '/' + pages + '페이지' +
+        (OFF.cos.meta && OFF.cos.meta.totalCount ? ' <span class="off-hint">(원천 ' + offNumComma(OFF.cos.meta.totalCount) + '행)</span>' : '');
+    }
+    var box = $('#off-cos-list');
+    if (box) {
+      box.innerHTML = pageItems.length ? pageItems.map(cosCardHtml).join('') :
+        '<div class="empty-state off-empty">조건에 맞는 화장품 원료가 없어요. 검색어를 바꾸거나 필터를 초기화해 보세요.<br><button type="button" class="chip mini" id="off-cos-reset2">↺ 검색·필터 초기화</button></div>';
+      var r2 = $('#off-cos-reset2');
+      if (r2) r2.addEventListener('click', resetOfficialCosFilters);
+    }
+    renderPager('#off-cos-pager', offState.cosPage, pages, 'cos');
+  }
+  function resetOfficialCosFilters() {
+    offState.cosQuery = ''; offState.cosRestrict = false; offState.cosPage = 1;
+    var si = $('#off-cos-search'); if (si) si.value = '';
+    var tg = $('#off-cos-restrict-toggle'); if (tg) tg.checked = false;
+    renderOfficialCos();
+  }
+
+  // ── 서브탭 2: 건강기능식품 원료 ──
+  function officialHfFiltered() {
+    var q = offState.hfQuery.trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    var hay = OFF.hfHay, out = [];
+    for (var i = 0; i < hay.length; i++) {
+      if (tokens.length) {
+        var h = hay[i], ok = true;
+        for (var t = 0; t < tokens.length; t++) { if (h.indexOf(tokens[t]) < 0) { ok = false; break; } }
+        if (!ok) continue;
+      }
+      out.push(i);
+    }
+    return out;
+  }
+  function hfDateText(d) {
+    d = String(d || '');
+    return d.length === 8 ? d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8) : d;
+  }
+  function hfCardHtml(i) {
+    var x = OFF.hf.items[i];
+    var deepId = OFF.hfDeep[i];
+    var bounds = '';
+    if (x.min != null && x.max != null) {
+      if (x.min === x.max) bounds = '<span class="off-bound">1일 ' + offNumComma(x.min) + ' ' + esc(x.unit || '') + '</span>';
+      else bounds = '<span class="off-bound">하한 ' + offNumComma(x.min) + ' ' + esc(x.unit || '') + '</span><span class="off-bound">상한 ' + offNumComma(x.max) + ' ' + esc(x.unit || '') + '</span>';
+    }
+    return '<article class="off-card off-hf-card" data-off-hf-idx="' + i + '">' +
+      '<div class="off-card-head"><b class="off-name">' + esc(x.name) + '</b></div>' +
+      '<div class="off-meta"><span>개별인정형</span>' + (x.recogNo ? '<span>인정번호 ' + esc(x.recogNo) + '</span>' : '') + (x.date ? '<span>인정일 ' + esc(hfDateText(x.date)) + '</span>' : '') + '</div>' +
+      (x.function ? '<p class="off-func">🧬 ' + esc(x.function) + '</p>' : '') +
+      '<p class="off-intake"><b>1일 섭취량</b> ' + (x.intake && x.intake !== '.' ? esc(x.intake) : '<small>공식 데이터에 미기재</small>') + (bounds ? '<span class="off-intake-bounds">' + bounds + '</span>' : '') + '</p>' +
+      (x.caution && x.caution !== '-' ? '<p class="off-caution">⚠️ 섭취 시 주의사항: ' + esc(x.caution) + '</p>' : '') +
+      '<div class="off-badges">' + (deepId ? '<button type="button" class="off-deep-btn" data-open-ing="' + esc(deepId) + '">🔬 심층 분석 보기 →</button>' : '') + '</div>' +
+      '</article>';
+  }
+  function renderOfficialHf() {
+    if (!OFF.hf) return;
+    var list = officialHfFiltered();
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / OFF_HF_PAGE_SIZE));
+    if (offState.hfPage > pages) offState.hfPage = pages;
+    if (offState.hfPage < 1) offState.hfPage = 1;
+    var start = (offState.hfPage - 1) * OFF_HF_PAGE_SIZE;
+    var pageItems = list.slice(start, start + OFF_HF_PAGE_SIZE);
+    var q = offState.hfQuery.trim();
+    var cnt = $('#off-hf-count');
+    if (cnt) {
+      cnt.innerHTML = '건강기능식품 기능성 원료(개별인정형) <b>' + offNumComma(OFF.hf.items.length) + '건</b> 중 <b>' + offNumComma(total) + '건</b>' +
+        (q ? ' · 검색 “' + esc(q) + '”' : '') + ' · ' + offState.hfPage + '/' + pages + '페이지' +
+        ' <span class="off-hint">원천 ' + offNumComma((OFF.hf.meta && OFF.hf.meta.totalCount) || OFF.hf.items.length) + '행 · 고시형 원료 API는 활용신청 미승인으로 미수록</span>';
+    }
+    var box = $('#off-hf-list');
+    if (box) {
+      box.innerHTML = pageItems.length ? pageItems.map(hfCardHtml).join('') :
+        '<div class="empty-state off-empty">조건에 맞는 건강기능식품 원료가 없어요. 다른 검색어를 입력하거나 <button type="button" class="chip mini" id="off-hf-reset2">↺ 검색 초기화</button> 해 보세요.</div>';
+      var r2 = $('#off-hf-reset2');
+      if (r2) r2.addEventListener('click', function () { offState.hfQuery = ''; offState.hfPage = 1; var si = $('#off-hf-search'); if (si) si.value = ''; renderOfficialHf(); });
+    }
+    renderPager('#off-hf-pager', offState.hfPage, pages, 'hf');
+  }
+
+  // ── 서브탭 3: Open Beauty Facts 제품명 검색 ──
+  function renderObfStatus() {
+    var st = $('#obf-status');
+    if (!st) return;
+    if (offState.obfLoading) {
+      st.className = 'obf-status loading';
+      st.textContent = '🌍 Open Beauty Facts에서 “' + offState.obfQuery + '” 제품을 찾는 중…';
+      return;
+    }
+    if (offState.obfError) {
+      st.className = 'obf-status error';
+      st.textContent = '⚠️ Open Beauty Facts에 연결하지 못했어요 (' + (offState.obfError.message || offState.obfError) + '). 잠시 후 다시 검색하거나, 제품 뒷면의 전성분을 위 전성분 복붙 파서에 직접 붙여넣어 분석해 주세요.';
+      return;
+    }
+    if (offState.obfResults == null) {
+      st.className = 'obf-status';
+      st.textContent = '브랜드·제품명을 영어/브랜드 표기로 검색해 보세요. 예: La Roche-Posay Cicaplast · CeraVe · The Ordinary';
+      return;
+    }
+    if (!offState.obfResults.length) {
+      st.className = 'obf-status none';
+      st.textContent = '“' + offState.obfQuery + '” 검색 결과가 없어요. Open Beauty Facts는 해외·글로벌 브랜드 위주의 무료 공개 DB라 국내 신제품·중소 브랜드는 없을 수 있어요. 브랜드/영문명으로 다시 검색하거나, 전성분을 위 전성분 복붙 파서에 직접 붙여넣어 주세요.';
+      return;
+    }
+    st.className = 'obf-status';
+    var from = (offState.obfPage - 1) * 24 + 1;
+    var to = Math.min(offState.obfPage * 24, offState.obfCount || offState.obfResults.length);
+    st.textContent = '🌍 Open Beauty Facts · 전체 ' + offNumComma(offState.obfCount) + '개 제품 중 ' + from + '–' + to + ' 표시 · 제품을 고르면 등록된 전성분을 파서로 자동 분석합니다.';
+  }
+  function renderObf() {
+    renderObfStatus();
+    var box = $('#obf-results');
+    if (!box) return;
+    var list = offState.obfResults || [];
+    box.innerHTML = list.map(function (p, idx) {
+      var name = p.product_name || p.product_name_ko || '이름 미상 제품';
+      var img = p.image_front_small_url;
+      var ing = p.ingredients_text || p.ingredients_text_ko || '';
+      return '<article class="obf-card-item" data-obf-idx="' + idx + '">' +
+        '<div class="obf-thumb">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(name) + ' 제품 사진" loading="lazy" referrerpolicy="no-referrer">' : '<span class="obf-noimg">사진 없음</span>') + '</div>' +
+        '<span class="obf-brand">' + esc(p.brands || '브랜드 미상') + '</span>' +
+        '<div class="obf-name">' + esc(name) + '</div>' +
+        (p.quantity ? '<div class="obf-qty">' + esc(p.quantity) + '</div>' : '') +
+        (ing ? '<div class="obf-ing-preview">' + esc(ing) + '</div>' : '<div class="obf-ing-none">등록된 전성분 정보가 없어요 — 클릭 시 상세 API를 다시 확인합니다</div>') +
+        '<button type="button" class="obf-pick" data-obf-pick="' + idx + '">🧴 전성분 파서로 분석 →</button>' +
+        '</article>';
+    }).join('');
+    var more = $('#obf-more');
+    if (more) {
+      more.innerHTML = (offState.obfPage < offState.obfPageCount)
+        ? '<button type="button" class="chip mini" id="obf-more-btn">＋ 더 보기 (' + offState.obfPage + ' / ' + offState.obfPageCount + '페이지)</button>'
+        : '';
+      var mb = $('#obf-more-btn');
+      if (mb) mb.addEventListener('click', function () { obfFetch(offState.obfPage + 1); });
+    }
+    var clear = $('#obf-clear-btn');
+    if (clear) clear.hidden = !offState.obfQuery && offState.obfResults == null;
+  }
+  function obfFetch(page) {
+    var q = offState.obfQuery;
+    if (!q) return;
+    offState.obfLoading = true; offState.obfError = null;
+    renderObf();
+    var url = OFF_OBF_ENDPOINT + '?search_terms=' + encodeURIComponent(q) +
+      '&search_simple=1&action=process&json=1&page_size=24&page=' + encodeURIComponent(page) +
+      '&fields=' + encodeURIComponent(OFF_OBF_FIELDS);
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      offState.obfLoading = false;
+      offState.obfCount = Number(data.count || 0);
+      offState.obfPageCount = Math.max(1, Number(data.page_count || 1));
+      offState.obfPage = Number(data.page || page);
+      offState.obfResults = Array.isArray(data.products) ? data.products : [];
+      renderObf();
+    }).catch(function (err) {
+      offState.obfLoading = false;
+      offState.obfError = err;
+      offState.obfResults = [];
+      renderObf();
+    });
+  }
+  function obfSearch() {
+    var inp = $('#obf-search');
+    var q = inp ? inp.value.trim() : '';
+    if (!q) { toast('검색할 브랜드·제품명을 입력해 주세요'); if (inp) inp.focus(); return; }
+    offState.obfQuery = q; offState.obfPage = 1; offState.obfResults = null; offState.obfCount = 0; offState.obfPageCount = 1;
+    obfFetch(1);
+  }
+  function obfPick(idx) {
+    var p = (offState.obfResults || [])[idx];
+    if (!p) return;
+    var title = (p.brands ? String(p.brands).trim() + ' · ' : '') + String(p.product_name || p.product_name_ko || '제품');
+    var fallback = p.ingredients_text_ko || p.ingredients_text || '';
+    function apply(text, note) {
+      var ta = $('#cos-parser-text');
+      if (!text || !String(text).trim()) {
+        toast('이 제품은 전성분 정보가 등록되어 있지 않아요 — 직접 붙여넣어 주세요');
+        if (ta) { ta.focus(); ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        return;
+      }
+      if (ta) ta.value = text;
+      offState.parsedProduct = '🌍 Open Beauty Facts · ' + title + (note ? ' (' + note + ')' : '');
+      runCosParser();
+      var card = $('#cos-parser-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast('전성분을 파서로 불러왔어요');
+    }
+    if (p.code) {
+      var detailUrl = 'https://world.openbeautyfacts.org/api/v2/product/' + encodeURIComponent(p.code) + '.json?fields=' + encodeURIComponent('code,product_name,product_name_ko,ingredients_text,ingredients_text_en,ingredients_text_ko');
+      fetch(detailUrl).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+        var pr = (j && j.product) || {};
+        if (pr.ingredients_text_ko) return apply(pr.ingredients_text_ko, '한국어 전성분');
+        if (pr.ingredients_text_en) return apply(pr.ingredients_text_en, '영문/INCI 전성분');
+        if (pr.ingredients_text) return apply(pr.ingredients_text, '원문 전성분');
+        apply(fallback, '목록 전성분');
+      }).catch(function () { apply(fallback, '목록 전성분'); });
+    } else {
+      apply(fallback, '목록 전성분');
+    }
+  }
+
+  // ── 🧴 전성분 복붙 파서 ──
+  function splitCosmeticList(text) {
+    var src = String(text || '').replace(/\r/g, '\n');
+    src = src.replace(/(?:전\s*성분|전체\s*성분|원료\s*성분|INGREDIENTS?|INCI)\s*[:：]?/gi, ' ');
+    src = src.replace(/[\u2022\u00B7\u318D\u30FB\u2219\u22C5*]/g, ',');
+    src = src.replace(/[;\n|]/g, ',');
+    var tokens = [], cur = '', depth = 0;
+    for (var i = 0; i < src.length; i++) {
+      var ch = src[i];
+      if (ch === '(' || ch === '[' || ch === '（') depth++;
+      if (ch === ')' || ch === ']' || ch === '）') depth = Math.max(0, depth - 1);
+      var prev = src[i - 1] || '', next = src[i + 1] || '';
+      if (ch === ',' && depth === 0 && !(/\d/.test(prev) && /\d/.test(next))) { tokens.push(cur); cur = ''; continue; }
+      cur += ch;
+    }
+    tokens.push(cur);
+    var out = [];
+    tokens.forEach(function (t) {
+      t = t.replace(/\s+/g, ' ').trim().replace(/^[\-\s]+/, '').replace(/[\s.]+$/, '');
+      t = t.replace(/^\d+[).]\s*/, '');
+      if (!t || t.length < 2) return;
+      if (/^(?:free|from|paraben|sulfate|alcohol|fragrance|dye|phthalate|gluten|oil|silicone)[\s-]*free$/i.test(t)) return;
+      if (/^[+\-*/#·.\d\s%]+$/.test(t)) return;
+      if (/^(and|or|etc\.?|\&)$/i.test(t)) return;
+      if (t.length > 120) t = t.slice(0, 120);
+      out.push(t);
+    });
+    return out;
+  }
+  function cosmeticLookupKeys(token) {
+    var t = String(token || '');
+    var keys = [];
+    function push(s) {
+      var k = normChem(s);
+      if (k && k.length >= 1 && keys.indexOf(k) < 0) keys.push(k);
+    }
+    push(t);
+    if (t.indexOf('/') >= 0) t.split('/').forEach(push);
+    return keys;
+  }
+  function lookupOfficialCos(keys) {
+    if (!OFF.cosKeyMap) return [];
+    for (var i = 0; i < keys.length; i++) {
+      var hit = OFF.cosKeyMap[keys[i]];
+      if (hit && hit.length) return hit;
+    }
+    return [];
+  }
+  function lookupRestrictions(keys) {
+    if (!OFF.resByKo) return [];
+    var out = [];
+    // 1차: 표준명(한/영)·CAS 정확 일치
+    keys.forEach(function (k) {
+      [OFF.resByKo, OFF.resByEn, OFF.resByCas].forEach(function (m) {
+        var hit = m[k];
+        if (hit) hit.forEach(function (idx) { if (out.indexOf(idx) < 0) out.push(idx); });
+      });
+    });
+    if (out.length) return out;
+    // 2차: 이명(동의어)은 표준명 일치가 없을 때만 사용 (예: 'Salicylic Acid' 이명을 가진 다른 염류 오매칭 방지)
+    keys.forEach(function (k) {
+      var hit = OFF.resBySyn[k];
+      if (hit) hit.forEach(function (idx) { if (out.indexOf(idx) < 0) out.push(idx); });
+    });
+    return out;
+  }
+  function analyzeCosToken(token) {
+    var keys = cosmeticLookupKeys(token);
+    var deepMap = buildDeepKeyMap();
+    var deepIds = null;
+    for (var i = 0; i < keys.length && !deepIds; i++) { if (deepMap[keys[i]]) deepIds = deepMap[keys[i]]; }
+    var deepId = deepIds ? pickDeep(deepIds, true) : null;
+    var offIdxs = lookupOfficialCos(keys);
+    var resIdxs = lookupRestrictions(keys);
+    if (!deepId && !offIdxs.length) {
+      var fb = matchParsedIngredient(token);
+      if (fb && fb.id) deepId = fb.id;
+    }
+    var infos = resIdxs.map(resInfo);
+    var hasBan = infos.some(function (x) { return x.banRows.length > 0; });
+    var hasLimit = infos.some(function (x) { return x.limRows.length > 0; });
+    return {
+      raw: token, keys: keys, deepId: deepId, offIdxs: offIdxs, resIdxs: resIdxs,
+      infos: infos, hasBan: hasBan, hasLimit: hasLimit,
+      matched: !!(deepId || offIdxs.length || resIdxs.length)
+    };
+  }
+  function analyzeCosList(tokens) {
+    var rows = tokens.map(analyzeCosToken);
+    var deepIds = [], dupMap = {};
+    rows.forEach(function (r) {
+      if (!r.deepId) return;
+      if (deepIds.indexOf(r.deepId) < 0) deepIds.push(r.deepId);
+      dupMap[r.deepId] = (dupMap[r.deepId] || 0) + 1;
+    });
+    var dups = Object.keys(dupMap).filter(function (k) { return dupMap[k] > 1; });
+    var hits = RULES.filter(function (rule) { return deepIds.indexOf(rule.a) >= 0 && deepIds.indexOf(rule.b) >= 0; });
+    hits.sort(function (a, b) { return SEV[a.severity].order - SEV[b.severity].order || a.id.localeCompare(b.id); });
+    var banNames = [], limNames = [];
+    rows.forEach(function (r) {
+      if (r.hasBan && banNames.indexOf(r.raw) < 0) banNames.push(r.raw);
+      else if (r.hasLimit && !r.hasBan && limNames.indexOf(r.raw) < 0) limNames.push(r.raw);
+    });
+    return {
+      total: rows.length, rows: rows, deepIds: deepIds, dups: dups, hits: hits,
+      deepCount: rows.filter(function (r) { return !!r.deepId; }).length,
+      offCount: rows.filter(function (r) { return r.offIdxs.length > 0; }).length,
+      restrictCount: rows.filter(function (r) { return r.resIdxs.length > 0; }).length,
+      banCount: banNames.length, limitCount: limNames.length,
+      unmatched: rows.filter(function (r) { return !r.matched; }).length,
+      banNames: banNames, limNames: limNames
+    };
+  }
+  function cosResLineHtml(info) {
+    var lines = [];
+    if (info.banRows.length) {
+      var brief = resCountryBrief(info.banRows);
+      var det = resKoreaDetail(info);
+      lines.push('<div class="cos-line ban">🚫 <b>배합금지</b> · ' + esc(brief) + (det ? ' — ' + esc(det) : '') + '</div>');
+    }
+    if (info.limRows.length) {
+      var briefL = resCountryBrief(info.limRows);
+      var detL = resKoreaDetail(info);
+      lines.push('<div class="cos-line limit">⚠️ <b>배합한도</b> · ' + esc(briefL) + (detL ? ' — ' + esc(detL) : '') + '</div>');
+    }
+    return lines.join('');
+  }
+  function cosRowHtml(r) {
+    var tags = '';
+    if (r.deepId) tags += '<span class="cos-tag deep">심층 DB</span>';
+    if (r.offIdxs.length) tags += '<span class="cos-tag off">식약처 사전</span>';
+    if (r.hasBan) tags += '<span class="cos-tag ban">배합금지</span>';
+    else if (r.hasLimit) tags += '<span class="cos-tag limit">배합한도</span>';
+    if (!r.matched) tags += '<span class="cos-tag none">미매칭</span>';
+    var lines = '';
+    if (r.deepId) {
+      var ing = ING_BY_ID[r.deepId];
+      lines += '<div class="cos-line"><b>🔬 라벨 랩 심층 DB</b>: ' + esc(ing ? ing.name : r.deepId) +
+        ' <button type="button" class="btn tiny ghost" data-open-ing="' + esc(r.deepId) + '">심층 분석 보기 →</button></div>';
+    }
+    if (r.offIdxs.length) {
+      var it = OFF.cos.items[r.offIdxs[0]];
+      var more = r.offIdxs.length > 1 ? ' <small>외 ' + (r.offIdxs.length - 1) + '건</small>' : '';
+      lines += '<div class="cos-line"><b>📚 식약처 사전</b>: ' + esc(it[0]) +
+        (it[1] ? ' · ' + esc(it[1]) : '') + (it[2] ? ' · CAS ' + esc(it[2]) : '') + more +
+        (it[3] ? '<br><small>기원·정의: ' + esc(it[3]) + '</small>' : '') + '</div>';
+    }
+    if (r.infos.length) {
+      r.infos.forEach(function (info) {
+        lines += '<div class="cos-restrict-lines">' + cosResLineHtml(info) + '</div>';
+        if (info.rows.length > 1) {
+          var lis = info.rows.slice().sort(function (a, b) {
+            if (a.c === '한국' && b.c !== '한국') return -1;
+            if (b.c === '한국' && a.c !== '한국') return 1;
+            return 0;
+          }).map(function (rr) {
+            var txt = rr.l || rr.p || '';
+            return '<li' + (rr.c === '한국' ? ' class="ko"' : '') + '><b>' + esc(rr.c) + '</b> · ' + esc(rr.t) + (txt ? ' — ' + esc(txt) : '') + '</li>';
+          }).join('');
+          lines += '<details class="cos-detail"><summary>국가별 제한·금지 상세 (' + info.rows.length + '개국)</summary><ul>' + lis + '</ul></details>';
+        }
+      });
+    }
+    return '<div class="cos-row' + (r.hasBan ? ' has-ban' : (r.hasLimit ? ' has-limit' : '')) + '">' +
+      '<div class="cos-row-head"><span class="cos-row-orig">' + esc(r.raw) + '</span>' + tags + '</div>' +
+      (lines ? '<div class="cos-row-lines">' + lines + '</div>' : '') + '</div>';
+  }
+  function renderCosParserResults() {
+    var sumBox = $('#cos-parser-summary'), box = $('#cos-parser-result');
+    if (!sumBox || !box) return;
+    var res = offState.parsed;
+    if (!res) { sumBox.innerHTML = ''; box.innerHTML = ''; return; }
+    if (!res.total) {
+      sumBox.innerHTML = '';
+      box.innerHTML = '<div class="parse-empty">전성분을 찾지 못했어요. 쉼표(,)·줄바꿈·가운뎃점(·)으로 구분된 성분명을 붙여넣어 주세요.</div>';
+      return;
+    }
+    var chips = '<div class="cos-summary-chips">' +
+      '<span class="cos-sum-chip total">총 ' + res.total + '개 성분</span>' +
+      '<span class="cos-sum-chip deep">🔬 심층 DB ' + res.deepCount + '</span>' +
+      '<span class="cos-sum-chip official">📚 식약처 사전 ' + res.offCount + '</span>' +
+      (res.banCount ? '<span class="cos-sum-chip ban">🚫 배합금지 ' + res.banCount + '</span>' : '') +
+      (res.limitCount ? '<span class="cos-sum-chip limit">⚠️ 배합한도 ' + res.limitCount + '</span>' : '') +
+      (res.restrictCount ? '<span class="cos-sum-chip limit">제한·금지 ' + res.restrictCount + '</span>' : '') +
+      (res.unmatched ? '<span class="cos-sum-chip none">미매칭 ' + res.unmatched + '</span>' : '') +
+      '</div>';
+    var productLine = offState.parsedProduct ? '<div class="cos-line" style="margin-bottom:6px"><b>' + esc(offState.parsedProduct) + '</b></div>' : '';
+    var warns = '';
+    if (res.banNames.length) {
+      warns += '<div class="cos-warn-line ban">🚫 배합금지 원료가 포함되어 있어요: ' + esc(res.banNames.join(', ')) + ' — 국가별 규제를 확인하세요.</div>';
+    }
+    if (res.limNames.length) {
+      warns += '<div class="cos-warn-line limit" style="background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);font-weight:700">⚠️ 배합한도 원료 ' + res.limitCount + '종: ' + esc(res.limNames.slice(0, 8).join(', ')) + (res.limNames.length > 8 ? ' 외 ' + (res.limNames.length - 8) + '종' : '') + ' — 제품 유형별 허용 농도를 확인하세요.</div>';
+    }
+    if (res.hits.length) {
+      res.hits.forEach(function (rule) {
+        var a = ING_BY_ID[rule.a], b = ING_BY_ID[rule.b];
+        warns += '<div class="cos-warn-line ' + esc(rule.severity) + '">' + SEV[rule.severity].emoji + ' ' + esc(rule.title || ((a ? a.name : rule.a) + ' × ' + (b ? b.name : rule.b))) +
+          ' — ' + SEV[rule.severity].label + (rule.advice ? ' · ' + esc(rule.advice) : '') + '</div>';
+      });
+    }
+    if (res.dups.length) {
+      warns += '<div class="cos-warn-line dup">♻️ 중복 성분: ' + esc(res.dups.map(function (id) { var i = ING_BY_ID[id]; return i ? i.name : id; }).join(', ')) + ' — 같은 성분이 두 번 이상 표기되어 있어요.</div>';
+    }
+    sumBox.innerHTML = productLine + chips + (warns ? '<div class="cos-warnings">' + warns + '</div>' : '');
+    box.innerHTML = '<div class="cos-rows">' + res.rows.map(cosRowHtml).join('') + '</div>' +
+      '<p class="official-src-note">공식 출처: 식품의약품안전처 (공공데이터포털 data.go.kr · 식품안전나라) — 공개 데이터 기반 참고용이며 진료·처방을 대체하지 않습니다. 모든 분석은 이 브라우저 안에서만 처리됩니다.</p>';
+  }
+  function runCosParser() {
+    var ta = $('#cos-parser-text');
+    var text = ta ? ta.value : '';
+    offState.parsedText = text;
+    if (!OFF.cos) {
+      var box = $('#cos-parser-result'), sumBox = $('#cos-parser-summary');
+      if (sumBox) sumBox.innerHTML = '';
+      if (box) box.innerHTML = '<div class="parse-empty">공식 사전을 불러오는 중… 잠시 후 자동으로 분석 결과가 표시됩니다.</div>';
+      ensureOfficialData();
+      return;
+    }
+    var tokens = splitCosmeticList(text);
+    offState.parsed = analyzeCosList(tokens);
+    renderCosParserResults();
+  }
+
+  // ── 이벤트 바인딩 (v2.0) ──
+  var offSearchTimer = null, offHfTimer = null;
+  function bindOfficialEvents() {
+    var subTabs = $('#official-subtabs');
+    if (subTabs) {
+      subTabs.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-off-tab]');
+        if (!b) return;
+        OFF_SUB = b.getAttribute('data-off-tab');
+        updateOfficialSubtabs();
+        if (OFF_SUB === 'obf') renderObf();
+      });
+    }
+    var sec = $('#tab-official');
+    if (sec) {
+      sec.addEventListener('click', function (e) {
+        var oing = e.target.closest('[data-open-ing]');
+        if (oing) { openModal(oing.getAttribute('data-open-ing')); return; }
+        var pg = e.target.closest('[data-pg-kind]');
+        if (pg) {
+          var kind = pg.getAttribute('data-pg-kind'), n = Number(pg.getAttribute('data-pg'));
+          if (kind === 'cos' && n >= 1) { offState.cosPage = n; renderOfficialCos(); scrollToList('#off-cos-list'); }
+          if (kind === 'hf' && n >= 1) { offState.hfPage = n; renderOfficialHf(); scrollToList('#off-hf-list'); }
+          return;
+        }
+        var pick = e.target.closest('[data-obf-pick]');
+        if (pick) { obfPick(Number(pick.getAttribute('data-obf-pick'))); return; }
+      });
+    }
+    var cosSearch = $('#off-cos-search');
+    if (cosSearch) cosSearch.addEventListener('input', function () {
+      clearTimeout(offSearchTimer);
+      offSearchTimer = setTimeout(function () { offState.cosQuery = cosSearch.value; offState.cosPage = 1; renderOfficialCos(); }, 140);
+    });
+    var cosToggle = $('#off-cos-restrict-toggle');
+    if (cosToggle) cosToggle.addEventListener('change', function () { offState.cosRestrict = !!cosToggle.checked; offState.cosPage = 1; renderOfficialCos(); });
+    var cosReset = $('#off-cos-reset');
+    if (cosReset) cosReset.addEventListener('click', resetOfficialCosFilters);
+
+    var hfSearch = $('#off-hf-search');
+    if (hfSearch) hfSearch.addEventListener('input', function () {
+      clearTimeout(offHfTimer);
+      offHfTimer = setTimeout(function () { offState.hfQuery = hfSearch.value; offState.hfPage = 1; renderOfficialHf(); }, 140);
+    });
+
+    var runBtn = $('#cos-parser-run');
+    if (runBtn) runBtn.addEventListener('click', runCosParser);
+    var sampleBtn = $('#cos-parser-sample');
+    if (sampleBtn) sampleBtn.addEventListener('click', function () {
+      var ta = $('#cos-parser-text');
+      if (ta) ta.value = '정제수, 글리세린, 나이아신아마이드, 판테놀, 레티놀, 글라이콜릭애씨드, 살리실릭애씨드, 소듐하이알루로네이트, 1,3-부타디엔, 향료';
+      offState.parsedProduct = '';
+      runCosParser();
+    });
+    var clearBtn = $('#cos-parser-clear');
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      var ta = $('#cos-parser-text'); if (ta) ta.value = '';
+      offState.parsed = null; offState.parsedText = ''; offState.parsedProduct = '';
+      renderCosParserResults();
+    });
+
+    var obfBtn = $('#obf-search-btn');
+    if (obfBtn) obfBtn.addEventListener('click', obfSearch);
+    var obfInput = $('#obf-search');
+    if (obfInput) obfInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); obfSearch(); } });
+    var obfClear = $('#obf-clear-btn');
+    if (obfClear) obfClear.addEventListener('click', function () {
+      offState.obfQuery = ''; offState.obfResults = null; offState.obfError = null; offState.obfCount = 0; offState.obfLoading = false;
+      if (obfInput) obfInput.value = '';
+      renderObf();
+      if (obfInput) obfInput.focus();
+    });
+  }
+  function scrollToList(sel) {
+    var el = $(sel);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  function renderOfficialAll() {
+    if (!OFF.cos) { renderOfficialLoadState(); return; }
+    var ct = $('#offtab-cos-n'); if (ct) ct.textContent = offNumComma(OFF.cos.items.length);
+    var ht = $('#offtab-hf-n'); if (ht) ht.textContent = offNumComma(OFF.hf.items.length);
+    renderOfficialLoadState();
+    renderOfficialCos();
+    renderOfficialHf();
+    renderObf();
+    updateOfficialSubtabs();
+  }
+
+
   // ───────────────────────── 전체 렌더 & 시작 ─────────────────────────
   function syncStatic() {
     $('#disclaimer-text').textContent = D.meta.disclaimer;
@@ -2488,9 +3466,10 @@
   function init() {
     load();
     bindEvents();
+    bindOfficialEvents();
     renderAll();
     var h = (location.hash || '').replace('#', '');
-    setTab(['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal'].indexOf(h) >= 0 ? h : 'schedule', false);
+    setTab(['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal', 'official'].indexOf(h) >= 0 ? h : 'schedule', false);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

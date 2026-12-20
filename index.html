@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E4E4A">
   <title>라벨 랩 · LABEL LAB — 약·영양제·스킨케어 자동 스케줄 & 상호작용 체크</title>
-  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. v1.5 성분 대백과 226종(신규 105종) 확장·상호작용 룰 303·CYP450/P-gp 132항목, 28종 영양소 일일 권장량·상한선(UL)·형태별 환산 가이드 수록. 모든 기록은 내 브라우저에만 저장됩니다.">
+  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. v2.0 식약처 화장품 원료성분 ~22,000건·사용제한 원료·식품안전나라 건강기능식품 원료 공식 사전과 전성분 복붙 파서·Open Beauty Facts 제품검색 추가. 모든 기록은 내 브라우저에만 저장됩니다.">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -61,6 +61,10 @@
       <button class="tab" role="tab" id="tabbtn-journal" aria-controls="tab-journal" aria-selected="false" data-tab="journal">
         <span class="tab-icon" aria-hidden="true">📰</span>
         <span class="tab-label"><b>검증 저널</b><small>상식·광고 문구 12편</small></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-official" aria-controls="tab-official" aria-selected="false" data-tab="official">
+        <span class="tab-icon" aria-hidden="true">📚</span>
+        <span class="tab-label"><b>공식 전체 사전</b><small>식약처·식품안전나라 원료 전체</small></span>
       </button>
     </nav>
 
@@ -360,11 +364,107 @@
         <div class="journal-grid" id="journal-grid"></div>
         <div id="journal-empty" class="empty-state" hidden>선택한 태그의 글이 없어요. 다른 태그를 선택해 보세요.</div>
       </section>
+
+      <!-- ───────────── 9. 📚 공식 전체 사전 (v2.0) ───────────── -->
+      <section class="tab-panel" id="tab-official" role="tabpanel" aria-labelledby="tabbtn-official">
+        <div class="panel-head">
+          <div>
+            <h2>📚 공식 전체 사전</h2>
+            <p class="panel-sub">식품의약품안전처 화장품 원료성분·사용제한 원료와 식품안전나라 건강기능식품 기능성 원료를 공식 데이터 그대로 검색합니다. 이 탭을 열거나 전성분 파서를 실행할 때만 데이터를 불러옵니다.</p>
+          </div>
+          <div class="enc-count" id="official-count">불러오기 전</div>
+        </div>
+
+        <div class="official-loading" id="official-loading" hidden>
+          <span class="official-spin" aria-hidden="true"></span>
+          <span id="official-loading-text">공식 전체 사전을 불러오는 중…</span>
+        </div>
+        <div class="official-error" id="official-error" hidden role="alert"></div>
+
+        <!-- 전성분 복붙 파서 -->
+        <div class="card cos-parser-card" id="cos-parser-card">
+          <div class="card-head wrap">
+            <div>
+              <h3 class="card-title">🧴 전성분 복붙 파서 <span class="pill-soft">v2.0</span></h3>
+              <p class="panel-sub small">올리브영·화해·쇼핑몰·제품 뒷면의 전성분을 그대로 붙여넣으면 쉼표·줄바꿈·가운뎃점으로 자동 분리해 ① 라벨 랩 심층 DB(226종) ② 식약처 화장품 공식 사전(~22,000건) ③ 배합금지/제한 원료와 대조합니다. 브라우저 안에서만 처리하며 서버에 저장하지 않습니다.</p>
+            </div>
+          </div>
+          <textarea id="cos-parser-text" class="parser-text" rows="5" placeholder="예)&#10;정제수, 글리세린, 나이아신아마이드, 판테놀, 레티놀,&#10;글라이콜릭애씨드, 소듐하이알루로네이트, 향료" aria-label="화장품 전성분 붙여넣기"></textarea>
+          <div class="parser-actions">
+            <button class="btn primary" id="cos-parser-run" type="button">🔍 전성분 분석하기</button>
+            <button class="btn ghost" id="cos-parser-sample" type="button">예시 붙여넣기</button>
+            <button class="btn ghost" id="cos-parser-clear" type="button">지우기</button>
+          </div>
+          <div id="cos-parser-summary" class="cos-parse-summary" aria-live="polite"></div>
+          <div id="cos-parser-result" class="cos-parse-result"></div>
+        </div>
+
+        <div class="pill-tabs official-subtabs" id="official-subtabs" role="tablist" aria-label="공식 사전 구분">
+          <button class="pill-tab active" type="button" role="tab" data-off-tab="cosmetics" id="offtab-cosmetics" aria-selected="true">화장품 원료 전체 <span class="n" id="offtab-cos-n">~22,000</span></button>
+          <button class="pill-tab" type="button" role="tab" data-off-tab="health" id="offtab-health" aria-selected="false">건강기능식품 원료 <span class="n" id="offtab-hf-n"></span></button>
+          <button class="pill-tab" type="button" role="tab" data-off-tab="obf" id="offtab-obf" aria-selected="false">제품명 검색 (Open Beauty Facts)</button>
+        </div>
+
+        <!-- 서브탭 1: 화장품 원료 전체 -->
+        <div class="official-pane active" id="off-pane-cosmetics" role="tabpanel" aria-labelledby="offtab-cosmetics">
+          <div class="card enc-controls">
+            <div class="search-wrap">
+              <input class="search-input" id="off-cos-search" type="search" autocomplete="off" placeholder="한글명·영문명·CAS·기원 실시간 검색 (예: 나이아신아마이드, Niacinamide, 80-26-2)" aria-label="화장품 원료 전체 검색">
+            </div>
+            <div class="chip-row small off-cos-tools">
+              <label class="switch">
+                <input type="checkbox" id="off-cos-restrict-toggle">
+                <span class="switch-ui" aria-hidden="true"></span>
+                <span class="switch-label">배합제한/금지 원료만 보기</span>
+              </label>
+              <button class="chip mini" id="off-cos-reset" type="button">↺ 검색·필터 초기화</button>
+              <span class="off-hint">공식 출처: 식품의약품안전처 (공공데이터포털 data.go.kr)</span>
+            </div>
+          </div>
+          <div id="off-cos-count" class="off-count-line" aria-live="polite"></div>
+          <div id="off-cos-list" class="official-list"></div>
+          <div id="off-cos-pager" class="pager"></div>
+        </div>
+
+        <!-- 서브탭 2: 건강기능식품 원료 -->
+        <div class="official-pane" id="off-pane-health" role="tabpanel" aria-labelledby="offtab-health">
+          <div class="card enc-controls">
+            <div class="search-wrap">
+              <input class="search-input" id="off-hf-search" type="search" autocomplete="off" placeholder="원료명·기능성·섭취량·주의사항 검색 (예: 홍삼, 오메가3, 루테인, 체지방)" aria-label="건강기능식품 원료 검색">
+            </div>
+            <div class="chip-row small off-cos-tools">
+              <span class="off-hint">공식 출처: 식품의약품안전처 건강기능식품 기능성 원료인정현황 (식품안전나라) · 개별인정형 기준</span>
+            </div>
+          </div>
+          <div id="off-hf-count" class="off-count-line" aria-live="polite"></div>
+          <div id="off-hf-list" class="official-list"></div>
+          <div id="off-hf-pager" class="pager"></div>
+        </div>
+
+        <!-- 서브탭 3: 제품명 검색 (Open Beauty Facts) -->
+        <div class="official-pane" id="off-pane-obf" role="tabpanel" aria-labelledby="offtab-obf">
+          <div class="card obf-card">
+            <div class="obf-search-row">
+              <div class="search-wrap obf-search-wrap">
+                <input class="search-input" id="obf-search" type="search" autocomplete="off" placeholder="브랜드·제품명 검색 (예: La Roche-Posay Cicaplast, CeraVe, The Ordinary)" aria-label="Open Beauty Facts 제품명 검색">
+              </div>
+              <button class="btn primary" id="obf-search-btn" type="button">🔍 제품 검색</button>
+              <button class="btn ghost" id="obf-clear-btn" type="button" hidden>✕ 지우기</button>
+            </div>
+            <p class="obf-note">🌍 <b>Open Beauty Facts</b>는 해외·글로벌 유명 브랜드 위주의 무료 공개 제품 DB입니다. <b>국내 신제품·중소 브랜드는 없을 수 있습니다.</b> 제품을 고르면 등록된 전성분을 <b>전성분 복붙 파서</b>로 자동 분석합니다. 검색 결과가 없거나 네트워크 오류가 나면 제품 뒷면 전성분을 위 파서에 직접 붙여넣어 주세요.</p>
+            <div id="obf-status" class="obf-status" aria-live="polite"></div>
+            <div id="obf-results" class="obf-results"></div>
+            <div id="obf-more" class="pager"></div>
+          </div>
+        </div>
+
+        <p class="official-src-note">공식 출처: <b>식품의약품안전처</b> (공공데이터포털 data.go.kr · 식품안전나라) · <b>Open Beauty Facts</b> — 공개 데이터 기반 참고용이며 진단·처방을 대체하지 않습니다.</p>
+      </section>
     </main>
 
     <footer class="footer">
       <p id="footer-disclaimer"></p>
-      <p class="footer-meta">라벨 랩 LABEL LAB · v1.5.0-prototype · 최종 데이터 검토 2026-12-20 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음</p>
+      <p class="footer-meta">라벨 랩 LABEL LAB · v2.0.0 · 최종 데이터 검토 2026-12-20 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음 · 공식 출처: 식품의약품안전처(공공데이터포털 data.go.kr · 식품안전나라) · Open Beauty Facts</p>
     </footer>
   </div>
 
