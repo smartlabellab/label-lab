@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E4E4A">
   <title>라벨 랩 · LABEL LAB — 약·영양제·스킨케어 자동 스케줄 & 상호작용 체크</title>
-  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. 모든 기록은 내 브라우저에만 저장됩니다.">
+  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. v1.3 제형 기술 백과·9단계 과학 논쟁·광고 문구 검증 저널 수록. 모든 기록은 내 브라우저에만 저장됩니다.">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -49,6 +49,18 @@
       <button class="tab" role="tab" id="tabbtn-factcheck" aria-controls="tab-factcheck" aria-selected="false" data-tab="factcheck">
         <span class="tab-icon" aria-hidden="true">🔬</span>
         <span class="tab-label"><b>진짜 효과 있을까?</b><small>근거·흡수율·제형 팩트체크</small></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-formulations" aria-controls="tab-formulations" aria-selected="false" data-tab="formulations">
+        <span class="tab-icon" aria-hidden="true">⚗️</span>
+        <span class="tab-label"><b>제형 기술 백과</b><small>리포좀·나노·서방형 12종</small></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-debates" aria-controls="tab-debates" aria-selected="false" data-tab="debates">
+        <span class="tab-icon" aria-hidden="true">⚖️</span>
+        <span class="tab-label"><b>논쟁 &amp; 검증</b><small>9단계 과학 논쟁 33건</small></span>
+      </button>
+      <button class="tab" role="tab" id="tabbtn-journal" aria-controls="tab-journal" aria-selected="false" data-tab="journal">
+        <span class="tab-icon" aria-hidden="true">📰</span>
+        <span class="tab-label"><b>검증 저널</b><small>상식·광고 문구 12편</small></span>
       </button>
     </nav>
 
@@ -279,11 +291,71 @@
         <div class="fc-filter" id="fc-filter" role="group" aria-label="근거 수준 필터"></div>
         <div class="fc-grid" id="fc-grid"></div>
       </section>
+
+      <!-- ───────────── 6. 제형 기술 백과 (v1.3) ───────────── -->
+      <section class="tab-panel" id="tab-formulations" role="tabpanel" aria-labelledby="tabbtn-formulations">
+        <div class="panel-head">
+          <div>
+            <h2>⚗️ 제형 기술 백과</h2>
+            <p class="panel-sub">리포좀·나노입자·마이크로캡슐화·미셀·피토좀·장용 코팅·서방형·속방형·구강붕해정·설하정·경피 전달시스템·마이크로니들 12종의 작동 원리와 실제 전달 근거를 확인하세요.</p>
+          </div>
+          <div class="enc-count" id="form-count"></div>
+        </div>
+        <div class="card enc-controls">
+          <div class="search-wrap">
+            <input class="search-input" id="form-search" type="search" autocomplete="off" placeholder="제형명·원리 검색 (예: 리포좀, 장용, 서방형, 마이크로니들)" aria-label="제형 기술 검색">
+          </div>
+          <div class="chip-row" id="form-cats" role="group" aria-label="제형 카테고리 필터"></div>
+          <div class="fc-levels" id="form-level-legend" aria-label="근거 수준 배지 안내"></div>
+        </div>
+        <div class="form-grid" id="form-grid"></div>
+        <div id="form-empty" class="empty-state" hidden>검색 결과가 없어요. 다른 검색어나 카테고리를 선택해 다시 찾아보세요.</div>
+      </section>
+
+      <!-- ───────────── 7. 논쟁 & 검증 9단계 (v1.3) ───────────── -->
+      <section class="tab-panel" id="tab-debates" role="tabpanel" aria-labelledby="tabbtn-debates">
+        <div class="panel-head">
+          <div>
+            <h2>⚖️ 논쟁 &amp; 검증</h2>
+            <p class="panel-sub">화장품·영양제 성분을 둘러싼 과학 논쟁을 9단계 표준 포맷으로 정리했습니다. 카드를 펼치면 배경부터 소비자 체크리스트까지 전 단계를 볼 수 있어요.</p>
+          </div>
+          <div class="enc-count" id="debate-count"></div>
+        </div>
+        <div class="card enc-controls">
+          <div class="search-wrap">
+            <input class="search-input" id="debate-search" type="search" autocomplete="off" placeholder="논쟁·성분명 검색 (예: 콜라겐, 레티놀, 멜라토닌, NMN)" aria-label="논쟁 검색">
+          </div>
+          <div class="chip-row" id="debate-fields" role="group" aria-label="분야 필터"></div>
+          <div class="chip-row small">
+            <span class="chip-row-label">근거 수준</span>
+            <div id="debate-levels" class="chip-inline" role="group" aria-label="근거 수준 필터"></div>
+            <button class="chip mini" id="debate-expand-all" type="button">▾ 모두 펼치기</button>
+            <button class="chip mini" id="debate-collapse-all" type="button">▴ 모두 접기</button>
+          </div>
+        </div>
+        <div class="deb-list" id="debate-list"></div>
+        <div id="debate-empty" class="empty-state" hidden>조건에 맞는 논쟁 항목이 없어요. 필터나 검색어를 바꿔 보세요.</div>
+      </section>
+
+      <!-- ───────────── 8. 상식 & 광고 문구 검증 저널 (v1.3) ───────────── -->
+      <section class="tab-panel" id="tab-journal" role="tabpanel" aria-labelledby="tabbtn-journal">
+        <div class="panel-head">
+          <div>
+            <h2>📰 상식 &amp; 광고 문구 검증 저널</h2>
+            <p class="panel-sub">소비자가 자주 속는 상식·광고 문구 12가지를 근거·실험 조건·함정 예시와 체크리스트로 정리한 정적 Evidence Review입니다.</p>
+          </div>
+          <div class="enc-count" id="journal-count"></div>
+        </div>
+        <div class="journal-note" id="journal-note"></div>
+        <div class="journal-filter" id="journal-tags" role="group" aria-label="저널 태그 필터"></div>
+        <div class="journal-grid" id="journal-grid"></div>
+        <div id="journal-empty" class="empty-state" hidden>선택한 태그의 글이 없어요. 다른 태그를 선택해 보세요.</div>
+      </section>
     </main>
 
     <footer class="footer">
       <p id="footer-disclaimer"></p>
-      <p class="footer-meta">라벨 랩 LABEL LAB · v1.2.0-prototype · 최종 데이터 검토 2026-12-20 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음</p>
+      <p class="footer-meta">라벨 랩 LABEL LAB · v1.3.0-prototype · 최종 데이터 검토 2026-12-20 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음</p>
     </footer>
   </div>
 

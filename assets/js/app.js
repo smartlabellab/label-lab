@@ -35,6 +35,16 @@
   var FC_BY_ID = {};
   FACTCHECKS.forEach(function (f) { FC_BY_ID[f.id] = f; });
   var EVIDENCE = D.evidenceLevels || {};
+  // v1.3
+  var FORMULATIONS = D.formulations || [];
+  var FORM_CATS = D.formulationCategories || [];
+  var DEBATES = D.debates || [];
+  var DEBATE_BY_ID = {};
+  DEBATES.forEach(function (d) { DEBATE_BY_ID[d.id] = d; });
+  var DEBATE_LEVELS = D.debateLevels || {};
+  var DEBATE_FIELDS = D.debateFields || {};
+  var DEBATE_STEPS = D.debateSteps || [];
+  var JOURNAL = D.journal_articles || [];
 
   var SEV = {
     critical: { emoji: '🔴', label: '병용 금기 · 심각', order: 0 },
@@ -78,7 +88,15 @@
     fcFilter: 'all',
     productQuery: '',
     parsed: null,
-    cyp: 'CYP3A4'
+    cyp: 'CYP3A4',
+    // v1.3
+    formQuery: '',
+    formCat: 'all',
+    debateQuery: '',
+    debateField: 'all',
+    debateLevel: 'all',
+    debateOpen: {},
+    journalTag: 'all'
   };
 
   // ───────────────────────── 유틸 ─────────────────────────
@@ -1479,6 +1497,235 @@
     }).join('');
   }
 
+  // ───────────────────────── v1.3: 제형 기술 백과 · 9단계 논쟁 · 검증 저널 ─────────────────────────
+  function levelBadgeHtml(level) {
+    var lv = DEBATE_LEVELS[level] || EVIDENCE[level] || { label: level, icon: '', desc: '' };
+    return '<span class="fc-badge lv-' + esc(level) + '" title="' + esc(lv.desc || '') + '">' + esc(lv.icon || '') + ' ' + esc(lv.label || level) + '</span>';
+  }
+  var FORM_CAT_CLS = { '경구': 'oral', '피부': 'skin', '공통': 'common' };
+
+  function filteredFormulations() {
+    var q = state.formQuery.trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    return FORMULATIONS.filter(function (f) {
+      if (state.formCat !== 'all' && f.category !== state.formCat) return false;
+      if (!tokens.length) return true;
+      var hay = [f.name, f.nameEn, f.category, f.summary, f.mechanism, f.delivery.headline, f.delivery.text]
+        .concat(f.limitations || []).concat(f.marketing || [])
+        .concat((f.suitable || []).map(function (s) { var ing = ING_BY_ID[s.ingredientId]; return (ing ? ing.name + ' ' + ing.nameEn + ' ' : '') + s.note; }))
+        .join(' ').toLowerCase();
+      return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+    });
+  }
+
+  function formulationCardHtml(f) {
+    var suit = (f.suitable || []).map(function (s) {
+      var ing = ING_BY_ID[s.ingredientId];
+      if (!ing) return '';
+      return '<button type="button" class="form-ing-btn" data-open-ing="' + esc(ing.id) + '" title="' + esc(ing.nameEn) + ' 상세 모달 열기">' +
+        '<b>' + esc(ing.name.split(' (')[0]) + ' ↗</b><small>' + esc(s.note) + '</small></button>';
+    }).join('');
+    return '<article class="form-card" id="form-' + esc(f.id) + '" data-form-card="' + esc(f.id) + '" data-cat="' + esc(f.category) + '">' +
+      '<div class="form-head">' +
+        '<div class="form-num">' + ('0' + f.num).slice(-2) + '</div>' +
+        '<div class="form-title-wrap"><h3>' + esc(f.name) + ' <small>' + esc(f.nameEn) + '</small></h3>' +
+        '<div class="form-meta"><span class="form-cat-badge ' + esc(FORM_CAT_CLS[f.category] || 'common') + '">' + esc(f.category) + '</span>' +
+        '<span class="form-meta-note">실제 전달 개선 근거</span></div></div>' +
+        levelBadgeHtml(f.delivery.level) +
+      '</div>' +
+      '<p class="form-summary">' + esc(f.summary) + '</p>' +
+      '<div class="fc-sec"><h4>⚙️ 작동 원리</h4><p>' + esc(f.mechanism) + '</p></div>' +
+      '<div class="form-delivery"><div class="form-delivery-head"><span class="form-delivery-k">실제 체내·피부 전달 개선 여부</span><b>' + esc(f.delivery.headline) + '</b></div>' +
+      '<p>' + esc(f.delivery.text) + '</p></div>' +
+      '<div class="fc-sec"><h4>🎯 적합한 성분 <small class="form-hint">(클릭하면 성분 상세 모달)</small></h4><div class="form-suit">' + (suit || '<span class="form-hint">연결된 성분 없음</span>') + '</div></div>' +
+      '<div class="fc-two"><div class="fc-sec"><h4>⚠️ 한계</h4><ul>' + (f.limitations || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="fc-sec"><h4>📢 마케팅 과장 주의점</h4><ul>' + (f.marketing || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
+      '<div class="fc-src"><b>공식 출처</b> ' + (f.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>'; }).join('') + '</div>' +
+      '</article>';
+  }
+
+  function renderFormulations() {
+    var legend = $('#form-level-legend');
+    if (legend && !legend.innerHTML) {
+      legend.innerHTML = Object.keys(DEBATE_LEVELS).map(function (k) {
+        return '<span class="fc-badge lv-' + esc(k) + '" title="' + esc(DEBATE_LEVELS[k].desc) + '">' + esc(DEBATE_LEVELS[k].icon) + ' ' + esc(DEBATE_LEVELS[k].label) + ' <small>' + esc(DEBATE_LEVELS[k].desc) + '</small></span>';
+      }).join('');
+    }
+    var cats = $('#form-cats');
+    if (cats) {
+      cats.innerHTML = FORM_CATS.map(function (c) {
+        var n = c.id === 'all' ? FORMULATIONS.length : FORMULATIONS.filter(function (f) { return f.category === c.id; }).length;
+        return '<button type="button" class="chip' + (state.formCat === c.id ? ' active' : '') + '" data-form-cat="' + esc(c.id) + '">' + esc(c.label) + '<span class="n">' + n + '</span></button>';
+      }).join('');
+    }
+    var list = filteredFormulations();
+    var count = $('#form-count');
+    if (count) count.textContent = '제형 기술 ' + FORMULATIONS.length + '종 · ' + list.length + '종 표시';
+    var grid = $('#form-grid');
+    if (grid) grid.innerHTML = list.length ? list.map(formulationCardHtml).join('') : '';
+    var empty = $('#form-empty');
+    if (empty) empty.hidden = list.length > 0;
+  }
+
+  function filteredDebates() {
+    var q = state.debateQuery.trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    return DEBATES.filter(function (d) {
+      if (state.debateField !== 'all' && d.field !== state.debateField) return false;
+      if (state.debateLevel !== 'all' && d.level !== state.debateLevel) return false;
+      if (!tokens.length) return true;
+      var ingNames = (d.ingredientIds || []).map(function (id) { var i = ING_BY_ID[id]; return i ? i.name + ' ' + i.nameEn : ''; }).join(' ');
+      var hay = [d.title, d.background, d.conclusion, d.mechanism, d.pro, d.con, d.humanTrials, d.preclinical, d.fieldLabel, d.levelLabel, ingNames]
+        .concat(d.checklist || [])
+        .concat((d.subDebates || []).map(function (s) { return s.title + ' ' + s.summary + ' ' + s.verdict; }))
+        .join(' ').toLowerCase();
+      return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+    });
+  }
+
+  function debateCardHtml(d) {
+    var open = !!state.debateOpen[d.id];
+    var ingChips = (d.ingredientIds || []).map(function (id) {
+      var ing = ING_BY_ID[id];
+      if (!ing) return '';
+      return '<button type="button" class="deb-ing-btn" data-open-ing="' + esc(ing.id) + '">' + esc(ing.name.split(' (')[0]) + ' ↗</button>';
+    }).join('');
+    var steps = DEBATE_STEPS.map(function (st) {
+      var body;
+      if (st.key === 'level') {
+        var lv = DEBATE_LEVELS[d.level] || {};
+        body = '<p class="deb-level-line">' + levelBadgeHtml(d.level) + '<span>' + esc(lv.desc || '') + '</span></p>';
+      } else if (st.key === 'checklist') {
+        body = '<ul>' + (d.checklist || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      } else {
+        body = '<p>' + esc(d[st.key] || '') + '</p>';
+      }
+      return '<li class="deb-step" data-step="' + st.n + '"><div class="deb-step-head"><span class="deb-step-n">' + st.n + '</span><b>' + esc(st.icon) + ' ' + esc(st.label) + '</b></div>' + body + '</li>';
+    }).join('');
+    var sub = '';
+    if (d.subDebates && d.subDebates.length) {
+      sub = '<div class="deb-sub6"><h4>🔎 ' + d.subDebates.length + '개 세부 논쟁</h4><div class="deb-sub6-grid">' +
+        d.subDebates.map(function (s) {
+          return '<div class="deb-sub6-item"><b>' + esc(s.title) + '</b><p>' + esc(s.summary) + '</p><span class="deb-sub6-verdict">' + esc(s.verdict) + '</span></div>';
+        }).join('') + '</div></div>';
+    }
+    var fieldBadge = '<span class="deb-field-badge ' + esc(d.field) + '">' + esc((DEBATE_FIELDS[d.field] || {}).icon || '') + ' ' + esc(d.fieldLabel || d.field) + '</span>';
+    return '<article class="deb-card' + (open ? ' open' : '') + '" id="deb-' + esc(d.id) + '" data-deb-card="' + esc(d.id) + '" data-field="' + esc(d.field) + '" data-level="' + esc(d.level) + '">' +
+      '<button type="button" class="deb-head" data-deb-toggle="' + esc(d.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="deb-body-' + esc(d.id) + '">' +
+        '<span class="deb-num">' + ('0' + d.num).slice(-2) + '</span>' +
+        '<span class="deb-title-wrap">' +
+          '<span class="deb-badges">' + fieldBadge + levelBadgeHtml(d.level) + '<span class="deb-step-count">9단계 표준 포맷</span></span>' +
+          '<strong class="deb-title">' + esc(d.title) + '</strong>' +
+        '</span>' +
+        '<span class="deb-toggle">' + (open ? '접기 ▴' : '9단계 보기 ▾') + '</span>' +
+      '</button>' +
+      '<div class="deb-body" id="deb-body-' + esc(d.id) + '"' + (open ? '' : ' hidden') + '>' +
+        '<ol class="deb-steps">' + steps + '</ol>' + sub +
+        '<div class="deb-foot">' + (ingChips ? '<div class="deb-ings"><span>관련 성분 상세 보기</span>' + ingChips + '</div>' : '') +
+        '<div class="fc-src"><b>공식 출처</b> ' + (d.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>'; }).join('') + '</div></div>' +
+      '</div>' +
+      '</article>';
+  }
+
+  function renderDebates() {
+    var fields = $('#debate-fields');
+    if (fields) {
+      var nAll = DEBATES.length;
+      var nCos = DEBATES.filter(function (d) { return d.field === 'cosmetic'; }).length;
+      var nSup = DEBATES.filter(function (d) { return d.field === 'supplement'; }).length;
+      fields.innerHTML = '<button type="button" class="chip' + (state.debateField === 'all' ? ' active' : '') + '" data-deb-field="all">전체<span class="n">' + nAll + '</span></button>' +
+        '<button type="button" class="chip' + (state.debateField === 'cosmetic' ? ' active' : '') + '" data-deb-field="cosmetic">' + esc(DEBATE_FIELDS.cosmetic.icon) + ' ' + esc(DEBATE_FIELDS.cosmetic.label) + '<span class="n">' + nCos + '</span></button>' +
+        '<button type="button" class="chip' + (state.debateField === 'supplement' ? ' active' : '') + '" data-deb-field="supplement">' + esc(DEBATE_FIELDS.supplement.icon) + ' ' + esc(DEBATE_FIELDS.supplement.label) + '<span class="n">' + nSup + '</span></button>';
+    }
+    var levels = $('#debate-levels');
+    if (levels) {
+      var base = DEBATES.filter(function (d) { return state.debateField === 'all' || d.field === state.debateField; });
+      levels.innerHTML = '<button type="button" class="chip mini' + (state.debateLevel === 'all' ? ' active' : '') + '" data-deb-level="all">전체</button>' +
+        Object.keys(DEBATE_LEVELS).map(function (k) {
+          var n = base.filter(function (d) { return d.level === k; }).length;
+          return '<button type="button" class="chip mini' + (state.debateLevel === k ? ' active' : '') + '" data-deb-level="' + esc(k) + '">' + esc(DEBATE_LEVELS[k].icon) + ' ' + esc(DEBATE_LEVELS[k].label) + '<span class="n">' + n + '</span></button>';
+        }).join('');
+    }
+    var list = filteredDebates();
+    var count = $('#debate-count');
+    if (count) count.textContent = '9단계 논쟁 ' + DEBATES.length + '건 · ' + list.length + '건 표시 · 화장품 15 · 영양제 18';
+    var box = $('#debate-list');
+    if (box) box.innerHTML = list.length ? list.map(debateCardHtml).join('') : '';
+    var empty = $('#debate-empty');
+    if (empty) empty.hidden = list.length > 0;
+  }
+
+  function journalTags() {
+    var seen = {}, out = [];
+    JOURNAL.forEach(function (a) { (a.tags || []).forEach(function (t) { if (!seen[t]) { seen[t] = 1; out.push(t); } }); });
+    return out;
+  }
+
+  function filteredJournal() {
+    return JOURNAL.filter(function (a) {
+      if (state.journalTag !== 'all' && (a.tags || []).indexOf(state.journalTag) < 0) return false;
+      return true;
+    });
+  }
+
+  function journalCardHtml(a) {
+    var sci = (a.science || []).map(function (s) { return '<div class="jn-sci-item"><h5>' + esc(s.heading) + '</h5><p>' + esc(s.text) + '</p></div>'; }).join('');
+    var traps = (a.adTraps || []).map(function (t) { return '<div class="fc-claim"><div class="fc-quote">' + esc(t.quote) + '</div><p>' + esc(t.why) + '</p></div>'; }).join('');
+    var tags = (a.tags || []).map(function (t) { return '<button type="button" class="jn-tag' + (state.journalTag === t ? ' active' : '') + '" data-journal-tag="' + esc(t) + '">#' + esc(t) + '</button>'; }).join('');
+    return '<article class="journal-card" id="journal-' + esc(a.id) + '" data-journal-card="' + esc(a.id) + '">' +
+      '<div class="jn-head"><div class="fc-num">' + ('0' + a.num).slice(-2) + '</div>' +
+        '<div class="jn-title-wrap"><h3>' + esc(a.title) + '</h3>' +
+          '<div class="jn-meta"><span class="jn-verdict-badge">⚖️ ' + esc(a.verdictBadge) + '</span>' + levelBadgeHtml(a.level) + '<span class="jn-date">📅 발행 ' + esc(a.publishedAt) + '</span></div></div></div>' +
+      '<div class="jn-myth"><span class="jn-myth-k">❌ 흔한 오해·광고 문구</span><q>' + esc(a.myth) + '</q></div>' +
+      '<div class="jn-conclusion"><span class="jn-conc-k">✅ 한눈에 결론</span><p>' + esc(a.conclusion) + '</p></div>' +
+      '<div class="fc-sec"><h4>🔬 핵심 과학 설명</h4><div class="jn-sci">' + sci + '</div></div>' +
+      '<div class="fc-sec"><h4>📢 실제 광고 함정 예시</h4><div class="fc-claims">' + traps + '</div></div>' +
+      '<div class="fc-sec"><h4>🧾 소비자 체크리스트</h4><ul class="jn-check">' + (a.checklist || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="fc-src"><b>공식 출처</b> ' + (a.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>'; }).join('') + '</div>' +
+      '<div class="jn-tags">' + tags + '</div>' +
+      '</article>';
+  }
+
+  function renderJournal() {
+    var note = $('#journal-note');
+    if (note) {
+      note.innerHTML = '<b>ℹ️ 정적 근거 리뷰 안내</b><p>' + esc((D.meta && D.meta.journalNote) || '편집자가 공식 기관·동료심사 문헌을 직접 검토해 작성한 정적(static) 근거 리뷰입니다. 방문자 브라우저에서 AI(제미나이)를 호출하지 않으며(호출 0회), 서버 저장도 없습니다.') + '</p>';
+    }
+    var tagBox = $('#journal-tags');
+    if (tagBox) {
+      var tags = journalTags();
+      var tCount = {};
+      JOURNAL.forEach(function (a) { (a.tags || []).forEach(function (t) { tCount[t] = (tCount[t] || 0) + 1; }); });
+      var barTags = tags.filter(function (t) { return tCount[t] >= 2; });
+      if (state.journalTag !== 'all' && barTags.indexOf(state.journalTag) < 0) barTags = [state.journalTag].concat(barTags);
+      tagBox.innerHTML = '<button type="button" class="chip mini' + (state.journalTag === 'all' ? ' active' : '') + '" data-journal-tag="all">전체<span class="n">' + JOURNAL.length + '</span></button>' +
+        barTags.map(function (t) {
+          return '<button type="button" class="chip mini' + (state.journalTag === t ? ' active' : '') + '" data-journal-tag="' + esc(t) + '">#' + esc(t) + '<span class="n">' + tCount[t] + '</span></button>';
+        }).join('') +
+        '<span class="jn-filter-hint">글 안의 태그를 누르면 해당 주제만 모아 볼 수 있어요</span>';
+    }
+    var list = filteredJournal();
+    var count = $('#journal-count');
+    if (count) count.textContent = '검증 저널 ' + JOURNAL.length + '편 · ' + list.length + '편 표시 · 발행일 2026-12-20';
+    var grid = $('#journal-grid');
+    if (grid) grid.innerHTML = list.length ? list.map(journalCardHtml).join('') : '';
+    var empty = $('#journal-empty');
+    if (empty) empty.hidden = list.length > 0;
+  }
+
+  function debateBlockHtml(ing) {
+    var list = DEBATES.filter(function (d) { return (d.ingredientIds || []).indexOf(ing.id) >= 0; });
+    if (!list.length) return '';
+    return '<div class="m-block m-debate" id="modal-debates">' +
+      '<h4>⚖️ 관련 9단계 과학 논쟁 (' + list.length + ')</h4>' +
+      '<div class="m-deb-list">' + list.map(function (d) {
+        return '<button type="button" class="m-deb-btn" data-goto-debate="' + esc(d.id) + '">' +
+          '<span class="m-deb-badges">' + levelBadgeHtml(d.level) + '</span>' +
+          '<span class="m-deb-title">' + esc(d.title) + '</span>' +
+          '<span class="m-deb-go">관련 9단계 과학 논쟁 보기 →</span></button>';
+      }).join('') + '</div></div>';
+  }
+
   // ───────────────────────── 모달 ─────────────────────────
   function srcLinks(list) {
     return (list || []).map(function (s) {
@@ -1534,6 +1781,7 @@
       '<p class="m-summary">' + esc(ing.summary) + '</p>';
 
     html += fcBlockHtml(ing);
+    html += debateBlockHtml(ing);
 
     if (ing.retinoidInfo) {
       var r = ing.retinoidInfo;
@@ -1601,7 +1849,7 @@
 
   // ───────────────────────── 탭 전환 ─────────────────────────
   function setTab(name, updateHash) {
-    if (['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck'].indexOf(name) < 0) name = 'schedule';
+    if (['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal'].indexOf(name) < 0) name = 'schedule';
     state.tab = name;
     $$('.tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
@@ -1883,13 +2131,70 @@
       addParsedSelected(b.getAttribute('data-parser-add'));
     });
 
-    // v1.2 진짜 효과 있을까?
+    // v1.3 진짜 효과 있을까? — 필터에 항목이 있는 근거 수준만 표시
     $('#fc-filter').addEventListener('click', function (e) {
       var b = e.target.closest('[data-fc-filter]'); if (!b) return;
       state.fcFilter = b.getAttribute('data-fc-filter'); renderFactCheck();
     });
     $('#fc-grid').addEventListener('click', function (e) {
       var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
+    });
+
+    // v1.3 제형 기술 백과
+    $('#form-search').addEventListener('input', function (e) { state.formQuery = e.target.value; renderFormulations(); });
+    $('#form-cats').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-form-cat]'); if (!b) return;
+      state.formCat = b.getAttribute('data-form-cat'); renderFormulations();
+    });
+    $('#form-grid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
+    });
+
+    // v1.3 9단계 논쟁 & 검증
+    $('#debate-search').addEventListener('input', function (e) { state.debateQuery = e.target.value; renderDebates(); });
+    $('#debate-fields').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-deb-field]'); if (!b) return;
+      state.debateField = b.getAttribute('data-deb-field'); renderDebates();
+    });
+    $('#debate-levels').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-deb-level]'); if (!b) return;
+      state.debateLevel = b.getAttribute('data-deb-level'); renderDebates();
+    });
+    $('#debate-expand-all').addEventListener('click', function () {
+      filteredDebates().forEach(function (d) { state.debateOpen[d.id] = true; });
+      renderDebates();
+    });
+    $('#debate-collapse-all').addEventListener('click', function () {
+      state.debateOpen = {};
+      renderDebates();
+    });
+    $('#debate-list').addEventListener('click', function (e) {
+      var tg = e.target.closest('[data-deb-toggle]');
+      if (tg) {
+        var id = tg.getAttribute('data-deb-toggle');
+        var card = tg.closest('.deb-card');
+        var body = document.getElementById('deb-body-' + id);
+        var willOpen = !state.debateOpen[id];
+        state.debateOpen[id] = willOpen;
+        if (card) card.classList.toggle('open', willOpen);
+        if (body) body.hidden = !willOpen;
+        tg.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        var lbl = tg.querySelector('.deb-toggle');
+        if (lbl) lbl.textContent = willOpen ? '접기 ▴' : '9단계 보기 ▾';
+        return;
+      }
+      var ing = e.target.closest('[data-open-ing]'); if (ing) openModal(ing.getAttribute('data-open-ing'));
+    });
+
+    // v1.3 검증 저널
+    $('#journal-tags').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-journal-tag]'); if (!b) return;
+      state.journalTag = b.getAttribute('data-journal-tag'); renderJournal();
+    });
+    $('#journal-grid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-journal-tag]'); if (!b) return;
+      state.journalTag = b.getAttribute('data-journal-tag'); renderJournal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // 성분 백과
@@ -1943,6 +2248,22 @@
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
+      var gdb = e.target.closest('[data-goto-debate]');
+      if (gdb) {
+        var dbid = gdb.getAttribute('data-goto-debate');
+        closeModal();
+        state.debateField = 'all'; state.debateLevel = 'all'; state.debateQuery = '';
+        var dsearch = $('#debate-search'); if (dsearch) dsearch.value = '';
+        state.debateOpen = {}; state.debateOpen[dbid] = true;
+        renderDebates(); setTab('debates');
+        var dcard = document.getElementById('deb-' + dbid);
+        if (dcard) {
+          dcard.classList.add('deb-hit');
+          dcard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () { dcard.classList.remove('deb-hit'); }, 2600);
+        }
+        return;
+      }
       var add = e.target.closest('[data-modal-add]');
       if (add) { var id = add.getAttribute('data-modal-add'); closeModal(); addRoutine(id); setTab('schedule'); return; }
       var wish = e.target.closest('[data-modal-wish]');
@@ -1972,6 +2293,9 @@
     renderProducts();
     renderEnc();
     renderFactCheck();
+    renderFormulations();
+    renderDebates();
+    renderJournal();
     syncStatic();
   }
 
@@ -1980,7 +2304,7 @@
     bindEvents();
     renderAll();
     var h = (location.hash || '').replace('#', '');
-    setTab(['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck'].indexOf(h) >= 0 ? h : 'schedule', false);
+    setTab(['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal'].indexOf(h) >= 0 ? h : 'schedule', false);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
