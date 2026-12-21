@@ -3,7 +3,7 @@
   "appName": "라벨 랩",
   "appNameEn": "LABEL LAB",
   "tagline": "약 · 영양제 · 스킨케어를 한눈에 정리하는 나만의 라벨 실험실",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "reviewed": "2026-12-21",
   "disclaimer": "본 도구는 식약처·NIH ODS·FDA 등 공식 근거 기반의 교육·정리 참고용이며 의학적 진단·처방을 대체하지 않습니다. 실제 복용/중단/용량 변경은 반드시 의사·약사와 상담하세요.",
   "disclaimerShort": "본 도구는 공식 근거 기반의 교육·정리 참고용이며, 의학적 진단·처방을 대체하지 않습니다. 실제 복용·중단·용량 변경은 반드시 의사·약사와 상담하세요.",
@@ -20,6 +20,7 @@
   "v21Note": "v2.1 통합 팩트체크(🔍) — 광고·효과 팩트체크 7건, 9단계 찬반 논쟁 33건, 검증 저널 12편을 한 탭(종류·근거 등급 필터·통합 검색)으로 합치고 매일 1편 자동 발행 피드(data/factcheck-feed.json)를 맨 위에 연결했습니다. 국내 의약품 e약은요 검색, 미국 NIH DSLD 직구 영양제 실시간 검색(심층 DB 매칭·상호작용·UL), 사진으로 전성분 읽기(브라우저 내 무료 OCR), 내 제품 등록(localStorage)을 추가했고 기존 데이터는 100% 유지합니다.",
   "v22Note": "v2.2 제형 기술 백과 23종 확장 + 내 영양소 누적 막대·부족분·음식 환산 — 기존 제형 12종에 11종(킬레이트·사이클로덱스트린 포접·자체 유화 시스템·전구약물·활성형 유도체·발포정·츄어블·구강필름·스피큘·니오좀·에토좀·하이드로겔·밀폐 전달·캡슐화 레티놀·이중 방출)을 추가했습니다. foodSources 28종 영양소의 음식 환산 데이터를 추가했고 기존 데이터는 100% 유지합니다.",
   "v23Note": "v2.3 팩트체크 확장(총 94건) — 광고·효과 심층 팩트체크 10종(스피큘(리들샷)·CoQ10·비타민 D·철분·마그네슘 제형·보스웰리아·MSM·비오틴·카페인 샴푸·미백 성분 비교·엽산(MTHFR)·비타민 K2)을 추가해 7→17종으로, 9단계 찬반 논쟁 24건(카페인 아이크림·LED 마스크·클린뷰티·시카·AHA/BHA/PHA·자외선 차단제·모공 축소·블랙헤드 코팩 vs 클렌징 오일·세라마이드 3:1:1·약산성 클렌저·미스트·천연 오일·L-카르니틴/가르시니아·사과식초·수면 보충제·NAC·루테인·종합비타민·알부민/흑염소/녹용·포스트바이오틱스·키토산/화이트키드니빈·아르기닌/시트룰린·쏘팔메토·곡물/카무트 효소)을 추가해 33→57건으로, 검증 저널 8편(EWG 등급·디톡스·면역력 강화·구미 영양제·식약처 기능성 vs 의약품·흡수율 99%/300Da·먹는 자외선 차단제·비건 화장품)을 추가해 12→20편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities로 실존을 확인했고 기존 데이터는 100% 유지합니다.",
+  "v24Note": "v2.4 팩트체크 확장(총 120건) — 광고·효과 심층 팩트체크 6종(글루코사민·콘드로이틴·초록입홍합·셀레늄·아연 제형·비타민 C 제형·아젤라익애씨드·벤조일퍼옥사이드·BHA·미녹시딜 vs 비오틴·프로폴리스·베타글루칸)을 추가해 17→23종으로, 9단계 찬반 논쟁 14건(화장품 7: 속눈썹 영양제·스킨부스터 후속관리·발효 화장품·더마 화장품·괄사·롤러·구리 펩타이드·알루미늄 데오드란트 / 영양제 7: CLA·녹차 카테킨·알파-GPC·포스파티딜세린·콜린·타우린·베타알라닌·석류·백수오·이소플라본·스피룰리나·클로렐라·케르세틴·브로멜라인·아연 고용량과 구리 결핍)을 추가해 57→71건으로, 검증 저널 6편(유통기한·PAO·무방부제·미생물 오염·의사·약사 추천 마크·임신·수유 중 영양제·복용 시간·블라인드 테스트 만족도)을 추가해 20→26편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities로, 비PubMed 출처는 HTTP 200으로 확인했고 기존 데이터는 100% 유지합니다.",
   "foodSourceNote": "음식 영양소 함량은 USDA FoodData Central(SR Legacy)·NIH ODS Fact Sheet를 바탕으로 한 1회 섭취량 평균값이며, 조리법·산지·브랜드에 따라 달라집니다. 식물성 철·칼슘처럼 흡수율이 낮은 성분은 실제 보충 효과가 표보다 작을 수 있습니다."
  },
  "majorCategories": [
@@ -4138,7 +4139,7 @@
     "level": "moderate",
     "levelLabel": "보통",
     "tip": "여드름·로사시아·색소침착에 15~20% 근거. 임신 중 비교적 안전하다는 보고(상담).",
-    "deepId": null
+    "deepId": "acne_actives"
    }
   },
   {
@@ -4344,7 +4345,7 @@
     "level": "moderate",
     "levelLabel": "보통",
     "tip": "L-아스코빅애씨드는 산성·산화 불안정. 8~20% 세럼, 아침+자외선 차단. 자극 시 유도체.",
-    "deepId": null
+    "deepId": "vitamin_c_forms"
    }
   },
   {
@@ -7522,7 +7523,7 @@
     "level": "high",
     "levelLabel": "높음",
     "tip": "면역·결핍 보충 근거. 공복 메스꺼움, 장기 고용량 구리 결핍·UL 35 mg.",
-    "deepId": null
+    "deepId": "selenium_zinc_forms"
    }
   },
   {
@@ -8743,7 +8744,7 @@
     "level": "limited",
     "levelLabel": "제한적·논쟁 중",
     "tip": "무릎 골관절염 메타분석 결과 혼재, 위약 대비 임상 차이 작음. 갑각류 알레르기 주의.",
-    "deepId": null
+    "deepId": "glucosamine_chondroitin"
    }
   },
   {
@@ -10097,7 +10098,7 @@
     "level": "limited",
     "levelLabel": "제한적·논쟁 중",
     "tip": "항산화·면역 소규모 연구. 벌 알레르기·천식 주의.",
-    "deepId": null
+    "deepId": "propolis_beta_glucan"
    }
   },
   {
@@ -18922,7 +18923,7 @@
     "level": "high",
     "levelLabel": "높음",
     "tip": "미녹시딜. 외용 탈모 치료 근거 높음, 경구는 처방 저용량. 초기 탈모 증가·중단 재발·경구 부작용 주의.",
-    "deepId": null
+    "deepId": "hair_loss_minoxidil_vs_biotin"
    }
   },
   {
@@ -28951,6 +28952,701 @@
    "levelLabel": "제한적·논쟁 중",
    "levelDesc": "연구 규모 작음·결과 엇갈림",
    "levelIcon": "🟠"
+  },
+  {
+   "id": "glucosamine_chondroitin",
+   "num": 18,
+   "ingredientId": "glucosamine",
+   "title": "글루코사민·콘드로이틴·초록입홍합 — 관절 연골이 진짜 다시 자랄까?",
+   "shortTitle": "글루코사민·콘드로이틴·홍합",
+   "level": "limited",
+   "verdict": "글루코사민·콘드로이틴은 관절 통증을 다소 줄일 수 있다는 연구가 일부 있지만, 대규모 무작위 시험(GAIT, 1,583명)에서는 전체 환자군에서 위약과 유의한 차이가 없었고 중등도~중증 통증 하위군에서만 신호가 보였습니다. 최근 체계적 문헌고찰·메타분석도 효과가 작거나 일관되지 않는다고 정리합니다. ‘먹어서 닳은 연골을 다시 키운다’는 구조 재생 근거는 없으며, 초록입홍합은 소규모 시험 중심의 제한적 근거에 머무릅니다.",
+   "absorption": {
+    "text": "글루코사민(약 179 Da)과 콘드로이틴 황산염(수 kDa~수십 kDa)은 경구 섭취 후 소화관에서 흡수·분해되어 일부만 혈중으로 들어갑니다. 흡수된 성분이 관절 연골로 ‘그대로’ 이동해 연골 기질을 새로 만든다는 직접적 근거는 부족하며, 연구에서 보이는 효과는 주로 통증·기능 점수 같은 증상 지표입니다. 초록입홍합(Perna canaliculus) 추출물은 오메가-3 지방산·스테롤·다당류 복합물로, 관절 염증 경로에 대한 소규모 임상 신호가 보고됩니다.",
+    "metrics": [
+     {
+      "label": "GAIT 시험 규모",
+      "value": "1,583명 · 24주 · 5군 무작위(글루코사민·콘드로이틴·병용·셀레콕시브·위약)"
+     },
+     {
+      "label": "GAIT 전체군 통증 반응",
+      "value": "위약 대비 유의한 차이 없음 (중등도~중증 하위군에서만 일부 신호)"
+     },
+     {
+      "label": "연구에서 쓰인 용법",
+      "value": "글루코사민 황산염 1,500 mg/일 · 콘드로이틴 1,200 mg/일"
+     },
+     {
+      "label": "초록입홍합 임상 근거",
+      "value": "소규모 RCT·체계적 문헌고찰 중심 — 통증·경직 일부 개선 신호, 연구 간 이질성 큼"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "글루코사민 황산염(결정형·비결정형)",
+     "absorption": "유럽 임상에서 가장 많이 연구된 형태. 일부 RCT·메타분석에서 통증 개선이 보고됐으나 대규모 시험에서는 효과가 작음.",
+     "evidence": "제한적·논쟁 중"
+    },
+    {
+     "name": "글루코사민 염산염(HCl)",
+     "absorption": "GAIT 시험이 사용한 형태(1,500 mg/일). 전체군에서 위약 대비 유의한 개선이 없었음.",
+     "evidence": "제한적 (대규모 위약대조 음성)"
+    },
+    {
+     "name": "콘드로이틴 황산염",
+     "absorption": "단독 또는 글루코사민과 병용. 분자량이 크고 흡수 변동성이 크며, 구조 개선을 보인 고품질 연구는 부족.",
+     "evidence": "제한적"
+    },
+    {
+     "name": "초록입홍합 추출물·분말",
+     "absorption": "오메가-3·다당류 복합 작용을 기대하는 제품. 소규모 RCT에서 통증·경직 개선 신호가 있으나 표준화가 어려움.",
+     "evidence": "제한적 (소규모 연구 중심)"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“먹는 글루코사민이 닳은 연골을 다시 자라게 한다”",
+     "verdict": "과장",
+     "analysis": "대규모 시험과 영상·조직 연구에서 연골 재생이나 관절 간격 개선을 입증한 근거는 없습니다. 일부 연구가 보여주는 것은 통증·기능 같은 증상 점수 수준입니다."
+    },
+    {
+     "quote": "“진통제와 효과가 같고 부작용이 없다”",
+     "verdict": "근거 부족",
+     "analysis": "GAIT에서 글루코사민·콘드로이틴은 전체군에서 위약과 유의차가 없었고, 셀레콕시브만 유의한 통증 감소를 보였습니다. 경미한 소화기 불편 등 부작용도 보고됩니다."
+    },
+    {
+     "quote": "“초록입홍합이 관절 염증을 없애 준다”",
+     "verdict": "조건부·제한적",
+     "analysis": "소규모 연구에서 통증·경직 개선 신호가 있으나 연구 수·규모가 작고 제품별 성분 편차가 큽니다. 표준 치료를 대체한다는 근거는 아닙니다."
+    }
+   ],
+   "keyPoints": [
+    "효과가 있다면 ‘증상 완화 보조’ 수준이며, 연골을 재생한다는 주장은 과장입니다.",
+    "글루코사민 제형(황산염·HCl)과 1일 용량, 복용 기간을 확인하고 3개월 이상 효과가 없으면 지속할 이유가 약합니다.",
+    "관절 통증의 기본 관리는 체중 관리·근력 운동·물리 치료이며, 급성 부종·발열·관절 잠김은 진료가 우선입니다."
+   ],
+   "cautions": [
+    "새우·게 등 갑각류 알레르기가 있으면 글루코사민 원료(갑각류 유래)를 확인하세요.",
+    "와파린 등 항응고제 복용자는 콘드로이틴·초록입홍합과 상호작용 가능성이 있어 의사·약사와 상담하세요.",
+    "당뇨 환자는 혈당 변동 가능성을 모니터링하고, 수술 전에는 복용 사실을 의료진에게 알리세요."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Glucosamine, chondroitin sulfate, and the two in combination for painful knee osteoarthritis (N Engl J Med 2006)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16495392/"
+    },
+    {
+     "label": "PubMed – Effectiveness and Safety of Glucosamine in Osteoarthritis: A Systematic Review (Pharmacy (Basel) 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37489348/"
+    },
+    {
+     "label": "PubMed – Efficacy and safety of the combination of glucosamine and chondroitin for knee osteoarthritis: a systematic review and meta-analysis (Arch Orthop Trauma Surg 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35024906/"
+    },
+    {
+     "label": "PubMed – Dietary supplements for treating osteoarthritis: a systematic review and meta-analysis (Br J Sports Med 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29018060/"
+    },
+    {
+     "label": "PubMed – Green-lipped (greenshell™) mussel (Perna canaliculus) extract supplementation in treatment of osteoarthritis: a systematic review (Inflammopharmacology 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33738701/"
+    },
+    {
+     "label": "PubMed – Efficacy and safety of green-lipped mussel powder supplementation in adults with knee osteoarthritis: a randomized, double-blind, placebo-controlled trial (BMC Complement Med Ther 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42464085/"
+    },
+    {
+     "label": "NCCIH – Glucosamine and Chondroitin for Osteoarthritis",
+     "url": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
+    }
+   ],
+   "levelLabel": "제한적·논쟁 중",
+   "levelDesc": "연구 규모 작음·결과 엇갈림",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "selenium_zinc_forms",
+   "num": 19,
+   "ingredientId": "zinc",
+   "title": "셀레늄·아연 — 형태별 흡수율과 상한선(UL) 초과 위험 비교",
+   "shortTitle": "셀레늄·아연 제형",
+   "level": "moderate",
+   "verdict": "셀레늄은 유기형(셀레노메티오닌)과 무기형(아셀렌산염)이 흡수·체내 잔류 방식에서 차이를 보이지만, ‘어떤 형태가 몇 배 더 좋다’는 일관된 결론은 없습니다. 아연도 피콜리네이트·구연산염·글루콘산염·산화아연 사이에 흡수 차이가 있다는 소규모 연구가 있으나 제형보다 식사·피테이트·복용 시점의 영향이 큽니다. 무엇보다 중요한 것은 상한섭취량(UL)이며, 성인 셀레늄 UL 400 µg/일, 아연 UL 40 mg/일을 장기간 넘기면 각각 셀레늄 중독·아연 유발 구리 결핍 위험이 커집니다.",
+   "absorption": {
+    "text": "셀레늄은 셀레노메티오닌 같은 유기형이 아미노산처럼 흡수되어 체내 단백질에 축적되고 배설이 느린 편이며, 아셀렌산염·아셀렌산나트륨 같은 무기형은 흡수는 빠르지만 체내 보유가 짧습니다. 아연은 주로 소장에서 운반체로 흡수되며, 식사 중 피테이트(곡물·콩)·칼슘·철분이 흡수를 방해하고 동물성 단백질은 돕습니다. 제형 차이보다 총 섭취량·공복 여부·위장 부작용이 실제 흡수와 안전성을 좌우합니다.",
+    "metrics": [
+     {
+      "label": "성인 셀레늄 UL",
+      "value": "400 µg/일 (NIH ODS·미국 기준, EFSA는 300 µg/일)"
+     },
+     {
+      "label": "성인 아연 UL",
+      "value": "40 mg/일 (NIH ODS·미국 기준)"
+     },
+     {
+      "label": "셀레늄 형태 차이",
+      "value": "셀레노메티오닌(유기)이 혈장 수치·체내 보유에서 무기형보다 오래 유지되는 경향"
+     },
+     {
+      "label": "아연 형태 비교",
+      "value": "피콜리네이트·구연산염·글루콘산염 소규모 비교연구 — 우열 일관되지 않음"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "셀레노메티오닌(효모 유래 유기 셀레늄)",
+     "absorption": "흡수 후 체내 단백질에 축적되어 혈장 셀레늄을 오래 유지. 고용량 장기 복용 시 축적에 주의.",
+     "evidence": "보통 (형태별 약동학 차이 확인)"
+    },
+    {
+     "name": "아셀렌산나트륨·아셀렌산염(무기 셀레늄)",
+     "absorption": "흡수는 잘 되지만 체내 보유 시간이 짧고 소변 배설이 빠른 편.",
+     "evidence": "보통"
+    },
+    {
+     "name": "아연 피콜리네이트",
+     "absorption": "소규모 인체 연구에서 구연산·글루콘산보다 흡수량이 높게 보고됐으나 대규모 재현은 제한적.",
+     "evidence": "제한적 (소규모 연구)"
+    },
+    {
+     "name": "아연 구연산염·글루콘산염·산화아연",
+     "absorption": "구연산·글루콘산은 흡수 양호, 산화아연은 용해도가 낮아 흡수가 떨어질 수 있음. 위장 불편은 아연 염 전체에서 가능.",
+     "evidence": "보통 (제형별 차이)"
+    },
+    {
+     "name": "고용량 아연 단독 장기 복용",
+     "absorption": "UL 초과 시 장 점막 메탈로티오네인 유도로 구리 흡수를 막아 빈혈·신경 증상 등 구리 결핍을 일으킬 수 있음.",
+     "evidence": "근거 명확 (위험)"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“셀레늄 효모는 무기 셀레늄보다 10배 잘 흡수된다”",
+     "verdict": "과장",
+     "analysis": "형태에 따라 혈장 지표·체내 보유 시간이 다르게 나타나지만 ‘10배’ 같은 고정 배수는 연구마다 다르고 흡수율 자체의 차이는 크지 않습니다."
+    },
+    {
+     "quote": "“아연은 많이 먹을수록 면역에 좋다”",
+     "verdict": "위험한 오해",
+     "analysis": "아연은 필요량을 넘으면 효과가 커지지 않으며, 성인 UL 40 mg/일을 장기간 넘기면 구리 결핍·위장 불편·면역 기능 저하가 생길 수 있습니다."
+    },
+    {
+     "quote": "“천연 셀레늄은 독성이 없다”",
+     "verdict": "사실 아님",
+     "analysis": "셀레늄은 UL을 넘으면 탈모·손톱 부서짐·메스꺼움·마늘 냄새 호흡 등 셀레늄 중독(selenosis)이 생길 수 있습니다. 형태와 무관하게 총량이 중요합니다."
+    }
+   ],
+   "keyPoints": [
+    "셀레늄·아연 모두 ‘형태’보다 총 섭취량과 UL 준수가 안전의 핵심입니다.",
+    "여러 제품을 함께 먹을 때 종합비타민·면역 보충제·감기약(아연 로젠지)의 아연을 합산하세요.",
+    "장기간 아연을 고용량으로 복용하면 구리 상태(혈액 검사)를 확인하고, 필요 시 구리 보충은 의료진과 상의하세요."
+   ],
+   "cautions": [
+    "성인 셀레늄 400 µg/일·아연 40 mg/일 UL을 장기간 초과하지 마세요.",
+    "아연을 공복에 먹으면 메스꺼움이 흔하므로 식후 복용이 편할 수 있습니다.",
+    "구리 결핍 빈혈·백혈구 감소·손발 저림이 나타나면 아연을 중단하고 진료를 받으세요.",
+    "임신·수유부와 신장 질환자는 보충 전 의사·약사와 상담하세요."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Effects of chemical form of selenium on plasma biomarkers in a high-dose human supplementation trial (Cancer Epidemiol Biomarkers Prev 2006)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16614127/"
+    },
+    {
+     "label": "PubMed – Selenium in Human Health and Gut Microflora: Bioavailability of Selenocompounds and Relationship With Diseases (Front Nutr 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34150830/"
+    },
+    {
+     "label": "PubMed – Effects and Impact of Selenium on Human Health, A Review (Molecules 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39795109/"
+    },
+    {
+     "label": "PubMed – Comparative absorption of zinc picolinate, zinc citrate and zinc gluconate in humans (Agents Actions 1987)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/3630857/"
+    },
+    {
+     "label": "PubMed – Comparative Absorption and Bioavailability of Various Chemical Forms of Zinc in Humans: A Narrative Review (Nutrients 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39770891/"
+    },
+    {
+     "label": "PubMed – Zinc Toxicity: Understanding the Limits (Molecules 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38999082/"
+    },
+    {
+     "label": "PubMed – Iatrogenic copper deficiency: Risks and cautions with zinc prescribing (Br J Clin Pharmacol 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37070154/"
+    },
+    {
+     "label": "NIH ODS – Selenium Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/"
+    },
+    {
+     "label": "NIH ODS – Zinc Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+    }
+   ],
+   "levelLabel": "보통",
+   "levelDesc": "임상 근거 중간·조건부",
+   "levelIcon": "🟡"
+  },
+  {
+   "id": "vitamin_c_forms",
+   "num": 20,
+   "ingredientId": "vit_c_ascorbic",
+   "title": "비타민 C(리포좀 vs 메가도스 vs 중성/Ester-C) — 비싼 제형이 정말 더 잘 흡수될까?",
+   "shortTitle": "비타민 C 제형",
+   "level": "moderate",
+   "verdict": "비타민 C는 경구 흡수가 용량 의존적으로 포화되어, 일반 아스코빅애씨드도 200 mg 전후까지는 흡수가 잘 되고 고용량으로 갈수록 흡수 분율이 떨어집니다. 리포좀 제형은 일부 소규모 연구에서 혈중 노출(AUC)이 더 높았다는 보고가 있으나 연구 수·규모가 작고 제품 표준화가 어렵습니다. Ester-C 같은 미네랄 아스코르베이트는 위 자극이 덜할 수 있으나 흡수율·효능 우위를 일관되게 입증한 근거는 부족합니다. ‘비싼 제형 = 더 잘 흡수’는 조건부이며, 정맥주사와 경구는 같은 용량에서도 혈중 농도가 크게 다릅니다.",
+   "absorption": {
+    "text": "비타민 C는 소장의 나트륨 의존성 비타민 C 운반체(SVCT1)로 흡수되며, 섭취량이 늘면 운반체가 포화되어 흡수 분율이 감소하고 남은 양은 장내에 남아 삼투성 설사·복부 불편을 일으킬 수 있습니다. 리포좀·지질 캡슐 제형은 위산 분해를 줄이고 림프 경로를 이용할 수 있다는 가설로 개발됐지만, 제품별 입자 크기·포집률·안정성이 달라 인체 데이터가 엇갈립니다. 정맥 투여는 소화관 흡수 한계를 건너뛰어 같은 용량에서도 훨씬 높은 혈중 농도를 만들 수 있습니다.",
+    "metrics": [
+     {
+      "label": "경구 흡수 포화",
+      "value": "약 200 mg 이상부터 흡수 분율 감소 · 1 g 이상은 흡수 한계 뚜렷"
+     },
+     {
+      "label": "리포좀 비타민 C",
+      "value": "소규모 연구에서 AUC 약 2배 안팎 보고 — 고품질 재현·표준화 부족"
+     },
+     {
+      "label": "Ester-C(미네랄 아스코르베이트)",
+      "value": "중성 pH로 위 자극이 덜할 수 있으나 흡수·축적 우위 근거 일관되지 않음"
+     },
+     {
+      "label": "정맥주사 vs 경구",
+      "value": "같은 용량에서도 혈중 농도 차이가 수십 배 — 의학적 적응증에서만 사용"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "일반 아스코빅애씨드 정제·분말",
+     "absorption": "저~중용량(200 mg 이하)에서는 흡수가 양호하고 가격이 저렴. 고용량은 흡수 분율이 떨어지고 위장 불편 가능.",
+     "evidence": "높음 (기본 형태)"
+    },
+    {
+     "name": "리포좀 비타민 C",
+     "absorption": "위산 분해를 줄이고 흡수를 높인다는 소규모 연구가 있으나 제품별 품질 편차가 크고 대규모 RCT 부족.",
+     "evidence": "제한적·논쟁 중"
+    },
+    {
+     "name": "Ester-C·미네랄 아스코르베이트(중성형)",
+     "absorption": "칼슘·나트륨·마그네슘염으로 산도를 낮춘 형태. 위 불편이 적을 수 있으나 흡수율 우위는 입증되지 않음.",
+     "evidence": "제한적"
+    },
+    {
+     "name": "메가도스(1 g 이상) 경구",
+     "absorption": "흡수 포화로 대부분 배설되며 설사·복통 위험. 특정 질환 치료 목적 고용량은 의료진 관리가 필요.",
+     "evidence": "제한적 (용량-효과 체감 적음)"
+    },
+    {
+     "name": "정맥 아스코르브산(IV)",
+     "absorption": "소화관을 거치지 않아 혈중 농도를 매우 높게 올릴 수 있음. 의학적 적응증 외 자가 사용은 위험.",
+     "evidence": "경로 차이는 명확 · 효능은 적응증별 상이"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“리포좀 비타민 C는 일반보다 흡수율 5배”",
+     "verdict": "조건부·과장",
+     "analysis": "일부 소규모 연구에서 혈중 노출이 2배 안팎 높게 보고됐으나 제품·시험 조건에 따라 달라 ‘5배’로 일반화할 근거는 없습니다."
+    },
+    {
+     "quote": "“비타민 C 메가도스로 감기를 완전히 예방한다”",
+     "verdict": "과장",
+     "analysis": "일반인의 규칙적 비타민 C 보충은 감기 발생을 줄이지 않고, 일부에서 감기 기간을 약간 단축하는 정도입니다. 고용량이 더 낫다는 근거는 제한적입니다."
+    },
+    {
+     "quote": "“Ester-C는 위에 부담 없고 흡수율이 더 높다”",
+     "verdict": "부분 사실",
+     "analysis": "중성 형태라 위 자극이 덜할 수는 있지만, 흡수율·조직 축적이 일반 아스코빅애씨드보다 우월하다는 일관된 인체 근거는 부족합니다."
+    }
+   ],
+   "keyPoints": [
+    "일반인이 일일 권장량 수준을 맞추려면 저렴한 아스코빅애씨드로 충분한 경우가 많습니다.",
+    "고용량 제품을 고를수록 ‘1회 실제 비타민 C 함량’과 복용 후 위장 증상을 확인하세요.",
+    "신장 결석 병력·혈색소침착증·신부전 등이 있으면 고용량 비타민 C는 의사와 상담하세요."
+   ],
+   "cautions": [
+    "성인 UL 2,000 mg/일을 넘는 고용량은 설사·복통·신장 결석 위험을 높일 수 있습니다.",
+    "철 과부하 질환(혈색소침착증 등)에서는 비타민 C가 철 흡수를 높여 위험할 수 있습니다.",
+    "정맥 고용량은 의료기관에서만 다뤄야 하며, 인터넷 구매 자가 투여는 금지합니다.",
+    "제품 색이 누렇게 변했으면 산화 가능성이 있어 버리는 것이 안전합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Do Liposomal Vitamin C Formulations Have Improved Bioavailability? A Scoping Review Identifying Future Research Directions (Basic Clin Pharmacol Toxicol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40506693/"
+    },
+    {
+     "label": "PubMed – Enhanced Vitamin C Delivery: A Systematic Literature Review Assessing the Efficacy and Safety of Alternative Supplement Forms in Healthy Adults (Nutrients 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39861409/"
+    },
+    {
+     "label": "PubMed – Evaluation and clinical comparison studies on liposomal and non-liposomal ascorbic acid (vitamin C) and their enhanced bioavailability (J Liposome Res 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32901526/"
+    },
+    {
+     "label": "PubMed – New oral liposomal vitamin C formulation: properties and bioavailability (J Liposome Res 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31264495/"
+    },
+    {
+     "label": "PubMed – Pharmacokinetics of vitamin C: insights into the oral and intravenous administration of ascorbate (P R Health Sci J 2008)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18450228/"
+    },
+    {
+     "label": "NIH ODS – Vitamin C Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
+    }
+   ],
+   "levelLabel": "보통",
+   "levelDesc": "임상 근거 중간·조건부",
+   "levelIcon": "🟡"
+  },
+  {
+   "id": "acne_actives",
+   "num": 21,
+   "ingredientId": "azelaic_acid",
+   "title": "아젤라익애씨드·벤조일퍼옥사이드·살리실산(BHA) — 여드름·홍조 성분 기전과 자극 비교",
+   "shortTitle": "아젤라익·BPO·BHA",
+   "level": "moderate",
+   "verdict": "벤조일퍼옥사이드(BPO)는 여드름 치료에서 가장 근거가 탄탄한 국소 성분 중 하나로, 항균 작용과 내성 없음이 장점이지만 자극·건조·섬유 탈색이 흔합니다. 아젤라익애씨드는 항염·항균·각화 정상화와 색소 개선을 함께 보여 주사비(홍조)와 염증성 여드름, 염증 후 색소침착에 근거가 있습니다. 살리실산(BHA)은 지용성 각질 용해제로 코메돈·모공 막힘에 쓰이지만, 고품질 비교 임상 근거는 BPO·레티노이드보다 제한적입니다. 셋 다 효과가 나타나기까지 수 주가 걸리고, 자극과 피부 상태에 따라 선택이 달라집니다.",
+   "absorption": {
+    "text": "BPO는 피지에 녹아 모낭으로 들어가 활성산소를 만들어 세균 단백질을 비특이적으로 산화시키며, 세균 내성이 생기지 않습니다. 아젤라익애씨드(15~20%)는 티로시나아제 억제·항염·각질 정상화 작용을 하며, 살리실산(0.5~2%)은 지용성이라 모공 안 피지와 각질을 녹입니다. BPO·살리실산은 자극·건조·각질 들뜸이 흔하고, 아젤라익애씨드는 따끔거림·홍조가 생길 수 있어 저농도·저빈도부터 시작하는 것이 좋습니다.",
+    "metrics": [
+     {
+      "label": "BPO 표준 농도",
+      "value": "2.5~10% (2.5~5%가 자극 대비 효과 균형)"
+     },
+     {
+      "label": "아젤라익애씨드",
+      "value": "15~20% (여드름·주사비·색소침착)"
+     },
+     {
+      "label": "살리실산(BHA)",
+      "value": "0.5~2% (각질 용해·코메돈)"
+     },
+     {
+      "label": "효과 확인 시점",
+      "value": "보통 4~8주 이상 지속 사용 후 평가"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "벤조일퍼옥사이드 젤·워시",
+     "absorption": "항균력이 강하고 내성 없음. 홍조·자극·건조가 흔하며 수건·베갯잇 탈색. 레티노이드·아다팔렌과 병용 프로토콜 있음.",
+     "evidence": "높음 (Cochrane·다수 RCT)"
+    },
+    {
+     "name": "아젤라익애씨드 크림·젤",
+     "absorption": "염증성 여드름과 주사비 홍조·구진에 효과. 색소침착 개선에도 쓰임. 첫 며칠 따끔거림 가능.",
+     "evidence": "보통~높음 (적응증별 RCT)"
+    },
+    {
+     "name": "살리실산(BHA) 토너·패드·세럼",
+     "absorption": "지용성으로 모공 내 각질·피지를 녹여 코메돈에 도움. 고농도·매일 사용 시 건조·장벽 손상.",
+     "evidence": "제한적~보통"
+    },
+    {
+     "name": "BPO·아젤라익·BHA 복합 제품",
+     "absorption": "한 제품에 여러 자극 성분이 겹치면 자극이 커질 수 있음. 성분 표와 농도를 확인하고 한 번에 하나씩 도입.",
+     "evidence": "성분별 상이"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“BPO는 항생제 내성이 없어 장기간 써도 문제없다”",
+     "verdict": "부분 사실",
+     "analysis": "BPO에 세균 내성은 생기지 않지만, 건조·자극·탈색·접촉성 피부염이 생길 수 있어 피부 반응을 보며 농도·빈도를 조절해야 합니다."
+    },
+    {
+     "quote": "“아젤라익애씨드는 자극이 없어 민감성 피부도 매일 써도 된다”",
+     "verdict": "조건부",
+     "analysis": "BPO보다 순한 편이지만 초기 따끔거림·홍조·건조가 흔합니다. 저농도로 시작해 주 2~3회에서 늘리고, 자극이 지속되면 중단하세요."
+    },
+    {
+     "quote": "“BHA는 여드름·블랙헤드에 무조건 최고”",
+     "verdict": "과장",
+     "analysis": "코메돈에는 도움이 되지만 염증성 여드름 치료 근거는 BPO·레티노이드보다 약합니다. 고농도 BHA는 장벽을 손상시킬 수 있습니다."
+    }
+   ],
+   "keyPoints": [
+    "염증성 여드름·주사비 구진에는 BPO·아젤라익이, 코메돈·모공 막힘에는 BHA·레티노이드가 더 잘 맞습니다.",
+    "세 제품을 한꺼번에 겹쳐 쓰지 말고 2~4주 간격으로 하나씩 추가해 자극을 확인하세요.",
+    "자외선 차단은 필수이며, 여드름 치료 중 자극이 심하면 의사·약사와 상담하세요."
+   ],
+   "cautions": [
+    "눈 주위·점막·상처 부위에는 바르지 말고, BPO는 베개·옷·머리카락을 탈색시킬 수 있습니다.",
+    "임신·수유 중에는 아젤라익애씨드·BHA 등 사용 전 의사와 상담하세요.",
+    "BPO·BHA 사용 후 심한 붓기·물집·호흡 곤란이 생기면 즉시 씻고 진료를 받으세요.",
+    "항생제 연고와 함께 쓸 때는 의사·약사의 처방 지시를 따르세요."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Topical azelaic acid, salicylic acid, nicotinamide, sulphur, zinc and fruit acid (alpha-hydroxy acid) for acne (Cochrane Database Syst Rev 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32356369/"
+    },
+    {
+     "label": "PubMed – Topical benzoyl peroxide for acne (Cochrane Database Syst Rev 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32175593/"
+    },
+    {
+     "label": "PubMed – Azelaic acid in the treatment of papulopustular rosacea: a systematic review of randomized controlled trials (Arch Dermatol 2006)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16924055/"
+    },
+    {
+     "label": "PubMed – Interventions for rosacea based on the phenotype approach: an updated systematic review including GRADE assessments (Br J Dermatol 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30585305/"
+    },
+    {
+     "label": "PubMed – Efficacy of Widely Used Topical Drugs for Rosacea: A Systematic Review and Meta-Analysis (Actas Dermosifiliogr 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40246142/"
+    },
+    {
+     "label": "DermNet – Acne",
+     "url": "https://dermnetnz.org/topics/acne"
+    },
+    {
+     "label": "DermNet – Rosacea",
+     "url": "https://dermnetnz.org/topics/rosacea"
+    }
+   ],
+   "levelLabel": "보통",
+   "levelDesc": "임상 근거 중간·조건부",
+   "levelIcon": "🟡"
+  },
+  {
+   "id": "hair_loss_minoxidil_vs_biotin",
+   "num": 22,
+   "ingredientId": "minoxidil",
+   "title": "미녹시딜(폼 vs 액상) vs 맥주효모·비오틴 — 탈모 개선 근거 격차",
+   "shortTitle": "미녹시딜 vs 비오틴",
+   "level": "moderate",
+   "verdict": "남성·여성형 탈모에서 국소 미녹시딜 5%는 무작위 위약대조 시험과 메타분석으로 효과가 확인된 대표 치료제이며, 5% 폼 1일 1회는 2% 액상 2회와 비교해 비열등했습니다. 반면 비오틴은 결핍이 없는 사람에서 모발 성장을 늘린다는 인체 근거가 거의 없고, 맥주효모도 고품질 RCT가 부족합니다. 즉 ‘미녹시딜 vs 비오틴·맥주효모’는 근거의 양과 질에서 큰 격차가 있습니다.",
+   "absorption": {
+    "text": "국소 미녹시딜은 모낭의 칼륨 채널을 열고 모세혈관을 확장해 모낭 성장기(anagen)를 연장하고 위축된 모낭을 굵게 만듭니다. 액상(프로필렌글리콜 함유)은 두피 도포·건조가 편하지만 자극·가려움·각질이 흔하고, 폼은 프로필렌글리콜을 줄여 자극이 적은 대신 사용량 조절이 필요합니다. 비오틴은 카복실화 효소의 보조인자로 모발 케라틴 합성에 관여하지만, 결핍이 아닌 경우 추가 복용이 모발 성장을 늘린다는 근거는 부족합니다.",
+    "metrics": [
+     {
+      "label": "국소 미녹시딜 5%",
+      "value": "남성·여성형 탈모에서 무작위 위약대조 유효성 근거 다수"
+     },
+     {
+      "label": "5% 폼 1일 1회 vs 2% 액상 2회",
+      "value": "폼 비열등(일부 지표는 더 우수), 순응도·자극 차이"
+     },
+     {
+      "label": "효과 시작 시점",
+      "value": "보통 12~16주 이상 · 중단하면 수개월 내 원상 복귀"
+     },
+     {
+      "label": "비오틴",
+      "value": "결핍 없는 사람의 모발 성장 RCT 근거 없음 · 혈액검사 간섭 주의"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "국소 미녹시딜 5% 액상(로션)",
+     "absorption": "모낭으로 흡수되어 성장기 연장. 프로필렌글리콜로 두피 자극·각질·가려움이 흔함.",
+     "evidence": "높음 (다수 RCT)"
+    },
+    {
+     "name": "국소 미녹시딜 5% 폼",
+     "absorption": "1일 1회로 편하고 자극이 적은 편. 액상 대비 비열등한 임상 결과.",
+     "evidence": "높음 (비열등 RCT)"
+    },
+    {
+     "name": "저용량 경구 미녹시딜(off-label)",
+     "absorption": "2024 무작위 시험에서 24주차 모발 증가가 국소보다 더 컸으나 다모증·심혈관 부작용 모니터링 필요. 처방·의사 감독 영역.",
+     "evidence": "보통 (단일 RCT·적응증 외)"
+    },
+    {
+     "name": "비오틴·맥주효모 보충제",
+     "absorption": "비오틴은 결핍(또는 비오티니데이즈 결핍증)에서만 명확한 효과. 맥주효모는 소규모·구형 연구뿐으로 현대적 고품질 RCT 부족.",
+     "evidence": "근거 부족 (결핍 제외)"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“폼은 액상보다 흡수율이 높아 더 좋다”",
+     "verdict": "조건부",
+     "analysis": "폼은 1일 1회 편의성과 자극 감소 장점이 있고 2% 액상 2회와 비교해 비열등했습니다. 다만 제형별 ‘흡수율 우위’가 아니라 사용감·순응도 차이로 보는 것이 맞습니다."
+    },
+    {
+     "quote": "“비오틴은 결핍이 아니어도 탈모에 좋다”",
+     "verdict": "근거 부족",
+     "analysis": "비오틴 결핍이 아닌 탈모에서 모발 성장을 개선했다는 무작위 임상 근거는 부족합니다. 고용량 비오틴은 갑상선·트로포닌 등 혈액검사 결과를 왜곡할 수 있습니다."
+    },
+    {
+     "quote": "“맥주효모면 미녹시딜을 대체할 수 있다”",
+     "verdict": "과장",
+     "analysis": "맥주효모의 탈모 개선 근거는 소규모·구형 연구에 머물러 미녹시딜의 임상 근거와 비교할 수 없습니다. 탈모 치료의 축은 미녹시딜·피나스테리드 등 근거 있는 치료입니다."
+    }
+   ],
+   "keyPoints": [
+    "탈모 치료는 ‘효과가 입증된 제품 + 꾸준한 12~16주 이상 사용’이 핵심입니다.",
+    "미녹시딜은 중단하면 효과가 사라지므로, 시작 전 유지 요금·기간을 고려하세요.",
+    "비오틴은 탈모 치료제가 아니라 결핍 보충 용도로 보고, 검사 전에는 중단 사실을 의료진에게 알리세요."
+   ],
+   "cautions": [
+    "임신·수유부, 심장 질환·저혈압 환자는 미녹시딜 사용 전 의사와 상담하세요.",
+    "국소 미녹시딜 사용 초기에 일시적 탈모 증가(휴지기 탈모)가 있을 수 있습니다.",
+    "두피 염증·습진·상처 부위에는 바르지 말고, 가려움·홍조가 지속되면 중단하세요.",
+    "고용량 비오틴은 갑상선·심근경색 표지자 검사에 간섭하므로 검사 전 중단을 의료진과 상의하세요."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – A multicenter, randomized, placebo-controlled, double-blind clinical trial of a novel formulation of 5% minoxidil topical foam versus placebo in the treatment of androgenetic alopecia in men (J Am Acad Dermatol 2007)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17761356/"
+    },
+    {
+     "label": "PubMed – A randomized, single-blind trial of 5% minoxidil foam once daily versus 2% minoxidil solution twice daily in the treatment of androgenetic alopecia in women (J Am Acad Dermatol 2011)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21700360/"
+    },
+    {
+     "label": "PubMed – Efficacy and Safety of Once-Daily Minoxidil Foam 5% Versus Twice-Daily Minoxidil Solution 2% in Female Pattern Hair Loss: A Phase III, Randomized, Investigator-Blinded Study (J Drugs Dermatol 2016)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27391640/"
+    },
+    {
+     "label": "PubMed – Oral Minoxidil vs Topical Minoxidil for Male Androgenetic Alopecia: A Randomized Clinical Trial (JAMA Dermatol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38598226/"
+    },
+    {
+     "label": "PubMed – A Review of the Use of Biotin for Hair Loss (Skin Appendage Disord 2017)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28879195/"
+    },
+    {
+     "label": "PubMed – Biotin for Hair Loss: Teasing Out the Evidence (J Clin Aesthet Dermatol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39148962/"
+    },
+    {
+     "label": "DermNet – Hair loss, balding, hair shedding, alopecia",
+     "url": "https://www.dermnetnz.org/topics/hair-loss"
+    },
+    {
+     "label": "AAD – How to treat hair loss",
+     "url": "https://www.aad.org/public/diseases/hair-loss/treatment"
+    }
+   ],
+   "levelLabel": "보통",
+   "levelDesc": "임상 근거 중간·조건부",
+   "levelIcon": "🟡"
+  },
+  {
+   "id": "propolis_beta_glucan",
+   "num": 23,
+   "ingredientId": "propolis",
+   "title": "프로폴리스·베타글루칸 — 구강·면역 광고, 어디까지 인체 임상 근거가 있을까?",
+   "shortTitle": "프로폴리스·베타글루칸",
+   "level": "limited",
+   "verdict": "프로폴리스는 시험관·동물에서 항균·항염 작용이 보고되고 치은염·상아질 과민증·구강 점막염 등 구강 영역의 소규모 임상이 있으나, 제품마다 조성이 달라 고품질·대규모 근거는 제한적입니다. 베타글루칸은 어린이·성인·마라톤 선수 등 소규모 무작위 시험에서 호흡기 감염 빈도·증상 감소 신호가 일부 보고됐지만, ‘면역력 강화’나 감기 예방을 보장하는 근거는 아닙니다. 둘 다 ‘구강·면역 광고’가 임상 근거를 앞서는 영역입니다.",
+   "absorption": {
+    "text": "프로폴리스는 벌이 만든 수지 물질로 플라보노이드·페놀산·테르펜 등 수백 성분의 복합물이며, 추출 용매·원산지·계절에 따라 함량이 크게 달라집니다. 베타글루칸은 효모·균류·곡물 세포벽의 다당류로, 분자량·용해도·β-1,3/1,6 결합 구조에 따라 장 면역 수용체(Dectin-1 등)와의 상호작용이 달라집니다. 경구 섭취 후 장 점막에서 면역 신호를 조절한다는 가설이 있으나, 사람에서의 흡수·작용 경로는 완전히 밝혀지지 않았습니다.",
+    "metrics": [
+     {
+      "label": "프로폴리스 구강 임상",
+      "value": "치은염·상아질 과민증·구강 점막염 등 소규모 연구 중심"
+     },
+     {
+      "label": "베타글루칸 호흡기 임상",
+      "value": "어린이·성인·마라톤 선수 소규모 RCT — 감염 빈도·증상 일부 감소 보고"
+     },
+     {
+      "label": "제품 표준화",
+      "value": "프로폴리스 플라보노이드 함량·효모 베타글루칸 구조 제품별 편차 큼"
+     },
+     {
+      "label": "알레르기·주의",
+      "value": "프로폴리스는 벌 알레르기·접촉성 피부염 위험 · 베타글루칸은 섬유·효모 유래 표기 확인"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "프로폴리스 스프레이·로젠지·치약",
+     "absorption": "구강 국소 작용을 기대. 알코올·향료 첨가 제품은 자극 가능. 소규모 연구에서 치태·치은 지표 개선 신호.",
+     "evidence": "제한적 (소규모 임상)"
+    },
+    {
+     "name": "프로폴리스 캡슐·액(경구)",
+     "absorption": "전신 면역 목적의 경구 근거는 구강 국소보다 더 약함. 원료 표준화가 어려움.",
+     "evidence": "제한적~부족"
+    },
+    {
+     "name": "효모 유래 베타글루칸(β-1,3/1,6) 경구",
+     "absorption": "소규모 RCT에서 호흡기 감염 증상·빈도 감소 신호. 연구 기간 짧고 규모 작음.",
+     "evidence": "제한적 (소규모 RCT)"
+    },
+    {
+     "name": "균류(플레우로투스 등)·곡물 베타글루칸",
+     "absorption": "구조·분자량에 따라 효과가 다를 수 있음. 귀리·보리 베타글루칸은 콜레스테롤 관련 근거가 주로 알려짐.",
+     "evidence": "제형별 상이"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“프로폴리스가 구내염·인후통을 낫게 한다”",
+     "verdict": "조건부·제한적",
+     "analysis": "구강 내 항균·항염 가능성을 보여 주는 소규모 연구는 있으나, 대규모 무작위 시험과 표준화된 용법은 부족합니다. 증상이 심하거나 지속되면 진료가 우선입니다."
+    },
+    {
+     "quote": "“베타글루칸이 면역력을 강화해 감기를 막는다”",
+     "verdict": "조건부",
+     "analysis": "소규모 RCT에서 호흡기 감염 증상·기간 감소 신호가 일부 보고됐으나, ‘면역력 강화’를 임상적으로 입증한 것은 아니며 연구 간 편차가 큽니다."
+    },
+    {
+     "quote": "“천연 성분이니 부작용이 없다”",
+     "verdict": "사실 아님",
+     "analysis": "프로폴리스는 벌 알레르기가 있는 사람에게 심한 알레르기 반응·접촉성 피부염을 일으킬 수 있고, 베타글루칸도 원료(효모·곡물)에 따라 알레르기·소화 불편이 가능합니다."
+    }
+   ],
+   "keyPoints": [
+    "프로폴리스는 ‘구강 국소 보조’ 정도로 보고, 치주 질환·충치 치료를 대신하지 않습니다.",
+    "베타글루칸은 제품의 원료(효모·균류·곡물)와 다당류 구조, 1회 함량을 확인하세요.",
+    "면역 관련 주장은 ‘감기 증상 완화 보조’ 수준으로 해석하고, 고열·호흡 곤란 등은 진료를 받으세요."
+   ],
+   "cautions": [
+    "벌 제품·프로폴리스 알레르기 병력이 있으면 사용하지 마세요.",
+    "아이에게 프로폴리스 스프레이를 쓸 때는 알코올 함량과 흡입 위험을 확인하세요.",
+    "항응고제·면역억제제 복용자는 베타글루칸·프로폴리스 보충 전 의사·약사와 상담하세요.",
+    "임신·수유부는 안전성 데이터가 제한적이므로 의료진 상담 없이 장기 복용하지 마세요."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Applications of Propolis in Dentistry: A Review (Ethiop J Health Sci 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30607063/"
+    },
+    {
+     "label": "PubMed – The effectiveness of propolis extract in reducing dentin hypersensitivity: A systematic review (Arch Oral Biol 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34534811/"
+    },
+    {
+     "label": "PubMed – Natural Compounds in Oral Microbiota Modulation and Caries Prevention: A Systematic Review (Dent J (Basel) 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41294499/"
+    },
+    {
+     "label": "PubMed – Novel Chewable Pleuran-Based Supplement Decreases Respiratory Tract Infections in Children: A Randomised Controlled Trial (Adv Ther 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41085920/"
+    },
+    {
+     "label": "PubMed – Efficacy of yeast beta-glucan 1,3/1,6 supplementation on respiratory infection, fatigue, immune markers and gut health among moderate stress adults in Klang Valley of Malaysia: protocol for a randomised, double-blinded, placebo-controlled, parallel-group study (BMJ Open 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39832981/"
+    },
+    {
+     "label": "PubMed – Soluble and Insoluble Yeast β-Glucan Differentially Affect Upper Respiratory Tract Infection in Marathon Runners: A Double-Blind, Randomized Placebo-Controlled Trial (J Med Food 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31573387/"
+    },
+    {
+     "label": "PubMed – The anti-infective effect of β-glucans in children (Int J Vitam Nutr Res 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37779363/"
+    }
+   ],
+   "levelLabel": "제한적·논쟁 중",
+   "levelDesc": "연구 규모 작음·결과 엇갈림",
+   "levelIcon": "🟠"
   }
  ],
  "formulations": [
@@ -32861,8 +33557,381 @@
    "levelIcon": "🟠"
   },
   {
-   "id": "nmn_antiaging",
+   "id": "eyelash_serum",
    "num": 28,
+   "field": "cosmetic",
+   "title": "속눈썹 영양제(펩타이드 vs 프로스타글란딘 유사체) — 진짜 길어질까, 착색·안와지방 위축 위험은?",
+   "ingredientIds": [
+    "peptides"
+   ],
+   "level": "limited",
+   "background": "속눈썹 영양제는 크게 ① 프로스타글란딘 F2α 유사체(바리마토프로스트 등, 녹내장약에서 유래)와 ② 펩타이드·글리코사미노글리칸 조합의 화장품형 세럼으로 나뉩니다. 온라인에는 ‘속눈썹이 2배 길어진다’는 후기가 넘치고, 일부 화장품형 세럼에서는 표시되지 않은 프로스타글란딘 유사체가 검출되기도 했습니다.",
+   "pro": "프로스타글란딘 유사체(바리마토프로스트 0.03%)는 무작위·이중맹검·비히클 대조 연구에서 속눈썹 길이·굵기·색소가 유의하게 증가했고, 처방 의약품으로 승인된 적응증이 있습니다. 펩타이드 세럼도 일부 개방형 임상에서 속눈썹 밀도·길이 개선이 보고되며, 자극이 적다는 장점을 내세웁니다.",
+   "con": "프로스타글란딘 유사체는 눈꺼풀·홍채 색소침착, 눈 주위 자극·건조, 안와지방 위축(눈이 꺼져 보임·눈꺼풀 주름 깊어짐), 홍채염·녹내장 악화 우려가 있습니다. 화장품형 세럼은 효능 검증 기준이 약하고, 미표시 프로스타글란딘 유사체가 검출된 사례가 있어 ‘천연 펩타이드’라고 안심할 수 없습니다. 펩타이드 세럼의 고품질 무작위 임상은 적고 개방형·소규모 연구가 많습니다.",
+   "mechanism": "프로스타글란딘 F2α 유사체는 모낭 성장기(anagen)를 연장하고 휴지기를 줄여 속눈썹을 굵고 길게 만듭니다. 동시에 멜라닌 합성을 자극해 색소침착을 일으키고, 눈 주위 지방세포에 작용해 지방 위축(prostaglandin-associated periorbitopathy)을 유발할 수 있습니다. 펩타이드(미리스토일 펜타펩타이드-17 등)는 모낭 케라틴·세포외기질 신호를 돕는다는 가설이지만 각질층 투과와 실제 모낭 도달 농도가 관건입니다.",
+   "humanTrials": "바리마토프로스트 0.03%는 다기관 무작위 비히클 대조 시험에서 속눈썹 길이·굵기·색소의 유의한 증가를 보였습니다. 반면 펩타이드·GAG 조합 세럼은 소규모 개방형 임상이 주를 이루고 대조군·장기 추적이 부족합니다. 프로스타글란딘 유사체의 안와지방·눈꺼풀 변화는 후향적·증례 연구와 리뷰에서 반복 보고됩니다.",
+   "preclinical": "동물·세포 연구에서 프로스타글란딘 유사체가 모낭 성장기 연장과 멜라닌 생성에 관여하는 기전이 확인됐습니다. 펩타이드의 모낭 보호·세포외기질 촉진은 시험관 수준 연구가 많으며, 사람 속눈썹에서 동일한 효과를 입증한 자료는 제한적입니다.",
+   "conclusion": "프로스타글란딘 유사체는 ‘효과는 입증됐지만 부작용 관리가 필요한 의약품 영역’이고, 펩타이드 세럼은 ‘근거가 아직 제한적인 화장품 영역’입니다. 장기 사용 시 색소침착·안와지방 위축 등 되돌리기 어려운 변화가 생길 수 있으므로, 효과만 보고 장기 사용하기보다 안과·피부과 상담과 정기 관찰이 필요합니다.",
+   "checklist": [
+    "제품의 성분명을 확인하고 프로스타글란딘 유사체(바리마토프로스트·트라보프로스트 등)가 들어 있는지 봅니다.",
+    "‘천연·펩타이드’라고 표시된 화장품형 세럼에서도 미표시 유사체가 검출된 사례가 있음을 기억합니다.",
+    "눈꺼풀 색소침착·눈이 꺼져 보임·자극이 나타나면 즉시 중단하고 안과 상담을 받습니다.",
+    "녹내장·포도막염 병력, 임신·수유 중에는 의료진 상담 없이 사용하지 않습니다.",
+    "사용 전후 같은 조명·각도로 사진을 남겨 변화를 객관적으로 확인합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Eyelash growth in subjects treated with bimatoprost: a multicenter, randomized, double-masked, vehicle-controlled, parallel-group study (J Am Acad Dermatol 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21899919/"
+    },
+    {
+     "label": "PubMed – Enhancing the growth of natural eyelashes: the mechanism of bimatoprost-induced eyelash growth (Dermatol Surg 2010)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20384750/"
+    },
+    {
+     "label": "PubMed – Open clinical trial evaluating the efficacy of a novel eyelash growth enhancer with peptides and glycosaminoglycans (J Cosmet Dermatol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38572527/"
+    },
+    {
+     "label": "PubMed – Eyelash serums: A comprehensive review (J Cosmet Dermatol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38475901/"
+    },
+    {
+     "label": "PubMed – Do Prostaglandin Analogue Lash Lengtheners Cause Eyelid Fat and Volume Loss? (Aesthet Surg J 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35700523/"
+    },
+    {
+     "label": "PubMed – Periorbital Fat Loss From Prostaglandin Analogues: Dermatologic and Cosmetic Considerations (J Cosmet Dermatol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43047315/"
+    },
+    {
+     "label": "PubMed – Screening and quantification of undeclared PGF(2α) analogs in eyelash-enhancing cosmetic serums using LC-MS/MS (J Pharm Biomed Anal 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35882176/"
+    },
+    {
+     "label": "DailyMed – bimatoprost 성분 라벨 검색",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=bimatoprost"
+    }
+   ],
+   "fieldLabel": "화장품·피부",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "skin_booster_aftercare",
+   "num": 29,
+   "field": "cosmetic",
+   "title": "스킨부스터(PN/PDRN·히알루론산) — 시술 후 바르는 화장품으로 효과를 유지할 수 있을까?",
+   "ingredientIds": [
+    "pdrn"
+   ],
+   "level": "limited",
+   "background": "스킨부스터는 비가교 히알루론산(HA), 폴리뉴클레오티드(PN), 폴리데옥시리보뉴클레오티드(PDRN) 등을 피부 진피에 주입해 수분·탄력·결을 개선하는 시술입니다. 피부과·성형외과 시술 후 ‘유지용 홈케어’ 화장품이 함께 판매되며, 바르는 PDRN·HA 제품이 주사 효과를 이어 준다는 광고가 많습니다.",
+   "pro": "주사용 HA 스킨부스터는 전향적 임상에서 피부 수분·탄력·광채 지표 개선이 보고됐고, PDRN·PN은 아데노신 A2A 수용체를 통해 항염·상처 치유·섬유아세포 활성을 돕는다는 연구가 있습니다. 바르는 PDRN·저분자 HA가 각질층 보습·장벽 회복을 도와 시술 후 건조·붉어짐을 완화한다는 주장도 있습니다.",
+   "con": "스킨부스터의 효과는 진피까지 직접 전달되는 주입량·깊이에 의존합니다. 바르는 제품은 각질층 장벽을 통과해야 하는데, PDRN은 수 kDa~수십 kDa 이상, HA는 분자량이 커서 투과가 제한적입니다. ‘바르는 화장품이 시술 효과를 유지·증폭한다’는 직접 비교 무작위 임상은 거의 없으며, 근거 대부분은 시험관·동물·소규모 개방 연구입니다. 주사 시 멍·부기·결절·감염 위험도 있습니다.",
+   "mechanism": "비가교 HA는 수분을 붙잡는 수화 겔을 만들어 피부 볼륨·수분을 일시적으로 개선합니다. PDRN/PN은 뉴클레오티드 공급으로 세포 증식·혈관 신생·항염 신호를 조절한다는 가설이 있습니다. 국소 도포 PDRN은 분자량이 클수록 각질층 통과가 어렵고, HA도 대부분 표면 보습막으로 작용해 진피 볼륨 효과를 기대하기 어렵습니다.",
+   "humanTrials": "주사용 HA 스킨부스터의 전향적 연구에서 안면·목·데콜테 수분·탄력 개선이 보고됐습니다. 국소 PDRN·저분자 HA는 소규모·개방형 연구와 화장품 임상이 일부 있으나, ‘주사 후 유지 효과’를 직접 검증한 대조 연구는 부족합니다. 스킨부스터 전반의 정의·분류가 아직 표준화되지 않았다는 리뷰도 있습니다.",
+   "preclinical": "세포·동물 연구에서 PDRN이 섬유아세포 증식, 콜라겐 합성, 염증 감소, 창상 치유를 촉진했다는 보고가 다수입니다. 국소 도포용 중분자·저분자 PDRN이 광노화 피부의 세포외기질을 개선할 수 있다는 최근 전임상 연구도 있으나, 사람 피부에서의 임상 결과로 바로 연결되지는 않습니다.",
+   "conclusion": "스킨부스터 시술은 의료기관에서 적응증·제품·깊이를 정해 받아야 하며, 시술 후 바르는 화장품은 ‘보습·진정·장벽 회복’ 보조 역할로 기대하는 것이 현실적입니다. ‘바르는 PDRN·HA가 시술 효과를 몇 달 유지시킨다’는 표현은 근거가 부족한 마케팅으로 보아야 합니다.",
+   "checklist": [
+    "‘주사용’과 ‘화장품용(바르는)’ 제품을 구분하고, 주사 제품을 집에서 바르거나 주입하지 않습니다.",
+    "국소 제품은 PDRN·HA 농도와 함께 보습·진정 성분(판테놀·세라마이드 등)을 확인합니다.",
+    "시술 후 붉어짐·결절·통증이 지속되면 시술 받은 의료기관에 알리고 진료를 받습니다.",
+    "시술 효과 유지의 핵심은 자외선 차단·보습·자극 최소화라는 점을 기억합니다.",
+    "‘시술 1회로 반영구’ 또는 ‘화장품으로 시술 대체’ 같은 문구는 과장으로 봅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Skin boosters: Definitions and varied classifications (Skin Res Technol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38481069/"
+    },
+    {
+     "label": "PubMed – Injectable \"Skin Boosters\" in Aging Skin Rejuvenation: A Current Overview (Arch Plast Surg 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39544509/"
+    },
+    {
+     "label": "PubMed – Anti-Aging Efficacy of Low-Molecular-Weight Polydeoxyribonucleotide Derived from Paeonia lactiflora (Int J Mol Sci 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41516097/"
+    },
+    {
+     "label": "PubMed – Topical medium-length PDRN enhances dermal extracellular matrix repair in photodamaged skin via PI3K-Akt/TGF-β-regulated pathways (PLoS One 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42430369/"
+    },
+    {
+     "label": "PubMed – Clinical and Biometric Assessment of a Hyaluronic Acid-Based Skin Booster for Face, Neck and Décolleté Rejuvenation: A Prospective Study (J Cosmet Dermatol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41243364/"
+    },
+    {
+     "label": "PubMed – A novel method to encapsulate polydeoxyribonucleotides extracted from trout into exosomes and applications in skin recovery (BMC Biotechnol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41845379/"
+    }
+   ],
+   "fieldLabel": "화장품·피부",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "fermented_cosmetics",
+   "num": 30,
+   "field": "cosmetic",
+   "title": "발효 화장품 — 발효 공법이 성분을 저분자화해 정말 더 잘 흡수시킬까?",
+   "ingredientIds": [
+    "lactobacillus_ferment"
+   ],
+   "level": "limited",
+   "background": "쌀·콩·유산균·효모 발효물을 넣은 ‘발효 화장품’이 ‘발효로 분자를 잘게 쪼개 흡수율을 높였다’, ‘피부 유익균을 위한 포스트바이오틱스’라는 문구로 팔립니다. 발효는 오래된 식품 공법이지만, 화장품에서의 ‘저분자화→흡수 향상’은 별도의 인체 검증이 필요한 주장입니다.",
+   "pro": "발효 과정에서 미생물 효소가 단백질·다당류를 아미노산·펩타이드·올리고당으로 분해하고 비타민·유기산·항산화 물질을 만들 수 있습니다. 시험관 연구에서 발효 추출물이 항산화·티로시나아제 억제·장벽 관련 유전자 발현에 긍정적인 결과를 보였고, 쌀 발효 여과물의 각질층 침투를 직접 측정한 소규모 연구도 있습니다.",
+   "con": "발효로 분자량이 작아지는 것은 원료·균주·조건에 따라 다르며, 모든 발효 성분이 ‘저분자화되어 더 잘 흡수된다’는 일반 법칙은 없습니다. 발효가 끝난 화장품에는 살아 있는 균이 거의 없고(포스트바이오틱스·발효 용해물), 대부분 연구는 시험관 수준입니다. 일반 원료와 발효 원료를 직접 비교한 인체 무작위 임상은 드물고, 발효 추출물의 조성 편차·미생물 안전성·보존 문제도 있습니다.",
+   "mechanism": "유산균·효모의 효소는 큰 분자를 작은 대사산물(아미노산·펩타이드·젖산·짧은사슬지방산 등)로 바꿉니다. 젖산은 pH·농도에 따라 각질 용해(필링) 작용을 할 수 있고, 일부 발효 추출물은 피부 표면 산도·보습에 영향을 줍니다. 다만 ‘작은 분자 = 진피까지 더 많이 도달’은 분자량·친수성·제형에 따라 달라 각질층 통과 한계가 여전히 존재합니다.",
+   "humanTrials": "쌀 발효 여과물의 각질층 침투를 공초점 라만 분광으로 관찰한 소규모 인체 연구가 있고, 유산균 발효물·포스트바이오틱스의 피부 장벽·수분 개선을 본 소규모 화장품 임상이 일부 있습니다. 그러나 ‘발효 vs 비발효’ 원료를 같은 제형에서 비교한 고품질 인체 RCT는 거의 없습니다.",
+   "preclinical": "장미·홍화·효모 발효물 등에서 항산화·미백·항염 활성과 장벽 관련 지표 개선이 시험관·세포 연구로 보고됩니다. 이는 발효물이 생물학적 활성을 가질 수 있음을 보여 주지만, 제품 도포 후 사람 피부에서의 효과를 입증하는 자료는 아닙니다.",
+   "conclusion": "발효는 원료의 조성·활성을 바꿀 수 있는 유용한 제조 기술이지만, ‘발효=저분자=더 잘 흡수=더 효과적’이라는 공식은 과장입니다. 발효 화장품을 고를 때는 인증 유무보다 완성품의 전성분·pH·보존 시스템·피부 자극 여부와 본인 피부 반응을 보는 것이 현실적입니다.",
+   "checklist": [
+    "전성분표에서 ‘발효 용해물·여과물·추출물’이 표기된 위치와 함께 보존제·향료를 확인합니다.",
+    "‘살아 있는 유산균이 피부에 작용한다’는 문구는 화장품에서는 사실상 불가능하므로 주의합니다.",
+    "발효 추출물이 들어간 제품도 처음에는 팔 안쪽 패치 테스트를 합니다.",
+    "산성 성분(젖산·AHA)이 함께 있으면 자극·각질 들뜸에 주의하고 빈도를 조절합니다.",
+    "‘저분자 발효’ 같은 문구보다 제품의 임상·사용감·본인 피부 적합도를 봅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Evaluating In Vivo Penetration of Yeast Rice Ferment Filtrate Into Skin Using Confocal Raman Microspectroscopy: A Pilot Study (Skin Res Technol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40321042/"
+    },
+    {
+     "label": "PubMed – In vitro efficacy of Rosa damascena solid state fermentation liquid and water extract on skin care (Skin Res Technol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39171844/"
+    },
+    {
+     "label": "PubMed – A novel sophorolipids extraction method by yeast fermentation process for enhanced skin efficacy (Skin Res Technol 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38009026/"
+    },
+    {
+     "label": "PubMed – Applications of Probiotic Constituents in Cosmetics (Molecules 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37836607/"
+    },
+    {
+     "label": "PubMed – Oral and Topical Probiotics and Postbiotics in Skincare and Dermatological Therapy: A Concise Review (Microorganisms 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37374920/"
+    },
+    {
+     "label": "PubMed – A review of skin microbiome and new challenges to cosmetic microbiome-friendly formulations (Int J Cosmet Sci 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41524133/"
+    },
+    {
+     "label": "PubMed – Extremophile-Derived Bioactives in Cosmeceuticals: Bridging Nutraceuticals and Skincare for Holistic Wellness (Life (Basel) 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41465727/"
+    }
+   ],
+   "fieldLabel": "화장품·피부",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "dermo_cosmetics",
+   "num": 31,
+   "field": "cosmetic",
+   "title": "더마·병원 전용 화장품 — 일반 화장품보다 효과와 안전성이 높을까?",
+   "ingredientIds": [],
+   "level": "limited",
+   "background": "‘더마코스메틱’, ‘피부과 전문의 개발’, ‘병원 전용’ 화장품이 약국·병원·클리닉에서 판매됩니다. 소비자는 ‘병원에서 파니 더 검증되고 순하겠지’라고 생각하기 쉽지만, 화장품은 의약품처럼 사전 허가·효능 심사를 받지 않으며 ‘병원 전용’은 법적 효능 등급이 아닙니다.",
+   "pro": "더마코스메틱 제품은 향료·알코올·자극 보존제를 줄이고 저자극 테스트를 강조하는 경우가 많아 민감성·아토피·여드름 피부의 보조 관리에 도움이 될 수 있습니다. 여드름 국제 전문가 합의도 세안제·보습제·선크림 등 더마코스메틱의 보조 사용을 권고하며, 일부 제품은 니아신아마이드·레티노이드·세라마이드 등 임상 근거가 있는 성분을 적정 농도로 담습니다.",
+   "con": "‘병원 전용·더마’가 일반 화장품보다 효능이 높다는 직접 비교 근거는 제한적입니다. 미국 FDA는 ‘cosmeceutical’이라는 용어를 법적으로 인정하지 않으며, 화장품 라벨은 진실·비과장이어야 하지만 사전 허가나 ‘전문의 테스트’ 기준은 없습니다. 일부 제품은 같은 성분을 더 비싸게 팔거나, ‘저자극’이라도 향료·에센셜오일·방부제로 알레르기가 생길 수 있습니다.",
+   "mechanism": "효능은 ‘병원 판매 여부’가 아니라 활성 성분의 종류·농도·제형·pH와 피부 흡수에 의해 결정됩니다. 저자극 처방은 자극 가능성이 큰 성분을 줄여 안전성 여유를 키우지만, 알레르기 원인은 여전히 존재할 수 있습니다. 세라마이드·판테놀·히알루론산은 장벽 보습을, 레티노이드·AHA·니아신아마이드는 각질·색소·모공 관련 작용을 합니다.",
+   "humanTrials": "여드름 대상 국제 전문가 합의는 더마코스메틱을 보조 요법으로 권고하지만 특정 브랜드의 우월성을 입증한 연구는 아닙니다. 항노화 코스메슈티컬 체계적 문헌고찰은 일부 성분(레티노이드·비타민 C·AHA 등)의 근거를 인정하면서도 연구 질·기간이 제각각이라고 정리합니다. ‘병원 전용 vs 일반’ 제품을 직접 비교한 대규모 무작위 시험은 부족합니다.",
+   "preclinical": "제형 연구에서 저자극 보습제가 피부 장벽 회복·경표피 수분손실 감소를 돕는다는 결과가 있습니다. 하지만 이는 특정 성분·처방의 효과이지 ‘병원 판매 제품’이라는 카테고리 자체의 우월성을 보여 주는 자료는 아닙니다.",
+   "conclusion": "더마·병원 전용 화장품은 민감성·여드름 피부에서 성분을 잘 고른 보조 제품이라면 합리적 선택이 될 수 있지만, ‘병원 전용이라 더 효과적·더 안전하다’는 것은 마케팅 프레임입니다. 성분표·농도·임상 근거·가격을 일반 제품과 같은 기준으로 비교해 고르세요.",
+   "checklist": [
+    "‘병원 전용·전문의 개발’ 문구만으로 효능·안전을 판단하지 않습니다.",
+    "전성분표에서 향료·에센셜오일·알코올·보존제와 활성 성분 농도를 확인합니다.",
+    "제품에 대한 사람 대상 임상 연구가 있는지, 근거 수준은 어떤지 확인합니다.",
+    "같은 성분·농도의 일반 화장품과 가격·용량을 비교합니다.",
+    "새 제품은 팔 안쪽 패치 테스트 후 사용하고, 자극이 생기면 즉시 중단합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Cosmeceuticals in photoaging: A review (Skin Res Technol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39233460/"
+    },
+    {
+     "label": "PubMed – Cosmeceuticals for antiaging: a systematic review of safety and efficacy (Arch Dermatol Res 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38758222/"
+    },
+    {
+     "label": "PubMed – International expert consensus recommendations for the use of dermocosmetics in acne (J Eur Acad Dermatol Venereol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38877766/"
+    },
+    {
+     "label": "PubMed – Topical peptides as cosmeceuticals (Indian J Dermatol Venereol Leprol 2017)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27451932/"
+    },
+    {
+     "label": "FDA – \"Cosmeceutical\"",
+     "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-claims/cosmeceutical"
+    },
+    {
+     "label": "FDA – Cosmetics Labeling Claims",
+     "url": "https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims"
+    }
+   ],
+   "fieldLabel": "화장품·피부",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "gua_sha_facial_roller",
+   "num": 32,
+   "field": "cosmetic",
+   "title": "괄사·리프팅 롤러 — 진짜 얼굴 리프팅·윤곽 개선이 될까, 일시적 붓기 완화일까?",
+   "ingredientIds": [],
+   "level": "limited",
+   "background": "괄사(석판·도자기 등으로 얼굴을 쓸어 내리는 마사지)와 리프팅 롤러는 SNS에서 ‘얼굴이 작아진다’, ‘처진 얼굴이 올라간다’, ‘턱선이 생긴다’는 후기로 유행합니다. 마사지는 재미있고 비용이 적게 들지만, ‘리프팅·윤곽 개선’은 구조 변화와 일시적 붓기 감소를 구분해서 봐야 합니다.",
+   "pro": "얼굴 마사지는 국소 혈류·림프 순환을 늘려 일시적으로 붓기를 줄이고 피부가 화사해 보이는 데 도움이 될 수 있습니다. 2025년 무작위 대조 시험은 얼굴 롤러와 괄사 마사지가 얼굴 윤곽·근육 긴장·피부 탄력 지표에 미치는 영향을 비교했고, 괄사 파일럿 연구는 피부 미세순환 증가를 보고했습니다. 면역 반응·이완 효과를 시사하는 소규모 연구도 있습니다.",
+   "con": "마사지의 효과는 대부분 일시적이며, 피부 겉면을 문질러 콜라겐 재생·지방 재배치·근막 리프팅을 일으킨다는 근거는 부족합니다. 세게 하면 자반(멍)·모세혈관 손상·장벽 손상이 생기고, 여드름·주사비·피부염·항응고제 복용자에게는 위험할 수 있습니다. 도구 위생 불량 시 감염 위험도 있고, ‘얼굴이 작아진다’는 변화는 대개 일시적 부종 감소의 결과입니다.",
+   "mechanism": "문지르기·압력 자극은 국소 모세혈관 확장·림프 이동·근육 이완을 유도해 몇 시간~하루 정도 붓기를 줄이고 피부를 붉게/화사하게 보이게 할 수 있습니다. 그러나 진피 콜라겐·탄력섬유의 구조적 리모델링이나 지방층 변화를 만들기 위해서는 열·기계적 자극(레이저·고주파·초음파 등)이 필요하며, 표면 마사지에서 그 수준의 에너지가 전달된다는 근거는 부족합니다.",
+   "humanTrials": "얼굴 롤러·괄사 마사지를 비교한 2025 무작위 연구가 있으나 규모·기간이 작고, 결과도 ‘일시적 윤곽·탄력 지표’ 수준입니다. 괄사 미세순환 파일럿 연구와 백신 접종 후 면역 반응 연구는 대상·목적이 달라 얼굴 리프팅 근거로 일반화하기 어렵습니다. 장기간 구조 변화를 본 고품질 연구는 없습니다.",
+   "preclinical": "표면 압력·마사지가 국소 혈류와 림프 배출을 증가시킨다는 생리학적 근거는 있으나, 콜라겐·탄력섬유 합성이나 지방 위축을 유도했다는 동물·시험관 연구는 제한적입니다.",
+   "conclusion": "괄사·롤러는 ‘붓기 완화와 이완을 위한 홈케어 마사지’로는 즐길 수 있지만, ‘리프팅·윤곽 교정’을 기대하기는 어렵습니다. 피부가 아프거나 멍이 들 정도로 세게 하지 말고, 치료가 필요한 처짐·여드름·홍조는 피부과 상담을 우선하세요.",
+   "checklist": [
+    "‘영구 리프팅·지방 제거·근막 교정’ 같은 문구는 과장으로 봅니다.",
+    "마사지는 통증·멍이 생기지 않을 정도의 약한 압력으로 5~10분 이내만 합니다.",
+    "여드름·주사비·습진·상처가 있는 피부에는 하지 않고, 항응고제 복용자는 의사와 상담합니다.",
+    "도구는 사용 전후 세척하고 타인과 공유하지 않습니다.",
+    "처짐·비대칭·부종이 지속되면 림프·갑상선·피부 질환 원인을 진료로 확인합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Comparative Effects of Facial Roller and Gua Sha Massage on Facial Contour, Muscle Tone, and Skin Elasticity: Randomized Controlled Trial (J Cosmet Dermatol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40439289/"
+    },
+    {
+     "label": "PubMed – The effect of Gua Sha treatment on the microcirculation of surface tissue: a pilot study in healthy subjects (Explore (NY) 2007)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17905355/"
+    },
+    {
+     "label": "PubMed – Gua sha research and the language of integrative medicine (J Bodyw Mov Ther 2009)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19118794/"
+    },
+    {
+     "label": "PubMed – Gua Sha, a press-stroke treatment of the skin, boosts the immune response to intradermal vaccination (PeerJ 2016)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27672506/"
+    },
+    {
+     "label": "PubMed – Does massage postapplication improve moisturizer's efficacy? A 2-week regression study (J Cosmet Dermatol 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22938011/"
+    }
+   ],
+   "fieldLabel": "화장품·피부",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "copper_peptide_ghk",
+   "num": 33,
+   "field": "cosmetic",
+   "title": "구리 펩타이드(GHK-Cu) — 안티에이징 근거와 비타민 C·레티놀 병용 논란",
+   "ingredientIds": [
+    "peptides"
+   ],
+   "level": "limited",
+   "background": "GHK-Cu(글리실-L-히스티딜-L-리신-구리)는 ‘구리 펩타이드’로 불리며 콜라겐 합성·상처 치유·모발·안티에이징 세럼에 쓰입니다. 파란빛/초록빛을 띠는 제품이 많고, ‘비타민 C·레티놀과 같이 쓰면 안 된다’는 병용 논란과 ‘레티놀 대체제’ 마케팅이 함께 존재합니다.",
+   "pro": "세포·동물 연구에서 GHK-Cu가 섬유아세포의 콜라겐·글리코사미노글리칸 합성, 항산화·항염 반응, 혈관 신생·상처 치유를 촉진하는 것으로 보고됐습니다. 인체에서도 창상 치유·피부 상태 개선을 본 소규모 관찰이 있으며, 리포좀 캡슐화로 각질층 투과를 높이려는 제형 연구가 진행 중입니다.",
+   "con": "화장품 안티에이징 목적의 사람 대상 무작위 대조 임상은 규모가 작고 수가 적습니다. 시험관 유효 농도에 비해 실제 피부 도달 농도가 낮을 수 있고, 구리 이온은 제형 안에서 불안정해 빛·공기에 변색되기 쉽습니다. ‘비타민 C와 함께 쓰면 구리가 비타민 C를 산화시킨다’, ‘레티놀과 같이 쓰면 자극이 크다’는 주장은 이론적 우려가 중심이며 표준화된 임상 근거는 부족합니다.",
+   "mechanism": "GHK는 구리를 운반하는 작은 삼펩타이드로, 구리 이온이 콜라겐 합성·탈라제·항산화 효소에 관여한다는 가설이 있습니다. 구리 이온은 비타민 C(아스코르브산)를 산화시키는 촉매로 작용할 수 있고, 레티놀의 산화·자극을 촉진할 가능성도 있습니다. 다만 실제 화장품 제형 안에서의 상호작용 속도·농도와 피부 자극 여부는 제품마다 다릅니다.",
+   "humanTrials": "GHK-Cu 관련 인체 연구는 상처·피부 재생 분야의 소규모 증례·개방 연구가 중심이며, ‘주름 감소’를 위약 대조로 입증한 대규모 RCT는 부족합니다. GHK-Cu 리포좀의 피부 투과에 관한 연구는 전임상·제형 연구 단계이며, 비타민 C·레티놀 병용에 대한 통제된 인체 임상은 거의 없습니다.",
+   "preclinical": "섬유아세포 배양·동물 창상 모델에서 GHK-Cu가 콜라겐·엘라스틴·GAG 합성과 항염·항산화 반응을 촉진했다는 연구가 다수입니다. 다만 고농도·직접 노출 조건이 많아 화장품 도포 후의 효과를 그대로 추정하기 어렵습니다.",
+   "conclusion": "GHK-Cu는 실험실에서 생물학적으로 활성이 있는 흥미로운 분자이지만, ‘안티에이징’을 사람에서 입증한 근거는 아직 제한적입니다. 비타민 C·레티놀과의 병용 논란은 ‘제품 내 불안정·산화 가능성’ 정도로 이해하면 충분하고, 확실한 안티에이징의 기본은 자외선 차단과 레티노이드·보습 등 근거 있는 루틴입니다.",
+   "checklist": [
+    "제품의 구리 펩타이드 표기(GHK-Cu·copper tripeptide-1)와 농도, 용기(빛·공기 차단)를 확인합니다.",
+    "비타민 C·레티놀과 함께 쓸 때는 같은 단계에서 섞기보다 시간대를 나눠 사용하고 자극을 관찰합니다.",
+    "파란빛이 변색되거나 침전이 생기면 산화 가능성이 있어 사용을 중단합니다.",
+    "눈 주위·상처·염증성 피부에는 바르지 말고, 처음에는 저빈도로 시작합니다.",
+    "‘레티놀 대체·주름 완전 제거’ 같은 문구는 과장으로 봅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration (Biomed Res Int 2015)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26236730/"
+    },
+    {
+     "label": "PubMed – The human tri-peptide GHK and tissue remodeling (J Biomater Sci Polym Ed 2008)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18644225/"
+    },
+    {
+     "label": "PubMed – Are We Ready to Measure Skin Permeation of Modern Antiaging GHK-Cu Tripeptide Encapsulated in Liposomes? (Molecules 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39795193/"
+    },
+    {
+     "label": "PubMed – Topical peptides as cosmeceuticals (Indian J Dermatol Venereol Leprol 2017)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27451932/"
+    }
+   ],
+   "fieldLabel": "화장품·피부",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "aluminum_deodorant",
+   "num": 34,
+   "field": "cosmetic",
+   "title": "알루미늄 데오드란트 — 유방암·치매를 유발한다는 말은 사실일까?",
+   "ingredientIds": [],
+   "level": "high",
+   "background": "알루미늄 염(염화알루미늄·알루미늄 클로로하이드레이트)은 땀샘 관을 막아 발한을 줄이는 제산제(antiperspirant)의 주성분입니다. ‘겨드랑이에 바르는 알루미늄이 유방암·알츠하이머병을 일으킨다’는 설이 수십 년간 반복되고, ‘무알루미늄’ 제품이 웰빙 마케팅으로 팔립니다.",
+   "pro": "의심 측은 유방 조직에서 알루미늄이 검출된다는 연구, 겨드랑이 제모 후 피부 흡수가 늘 수 있다는 가설, 고농도 알루미늄의 신경독성 동물 연구를 근거로 듭니다. 일부 논문은 알루미늄이 ‘약한 금속성 에스트로겐’처럼 작용할 가능성을 제기하기도 했습니다.",
+   "con": "알루미늄의 경피 흡수는 매우 낮고(미량추적 연구에서 도포량의 극히 일부만 흡수), 신장 기능이 정상이면 흡수된 알루미늄을 소변으로 배출합니다. 유방암 사례-대조 연구 메타분석에서는 데오드란트·제산제 사용과 유방암 위험의 일관된 관계가 나타나지 않았고, 알츠하이머병에 대해서도 ‘데오드란트가 원인’이라는 인과 근거는 확립되지 않았습니다. 미국 국립암연구소(NCI)도 겨드랑이 데오드란트·제산제와 유방암을 연결하는 확실한 근거가 없다고 안내합니다.",
+   "mechanism": "알루미늄 염은 땀샘 입구에서 단백질과 결합해 일시적인 겔 마개를 만들어 땀 배출을 줄입니다. 피부를 통과하는 알루미늄은 극소량이며 주로 신장으로 배설됩니다. 고용량 알루미늄의 신경독성은 직업적 노출·동물 실험·신부전 환자의 축적 상황에서 다뤄진 것으로, 일상적인 겨드랑이 도포와 동일시하기 어렵습니다.",
+   "humanTrials": "방사성 동위원소(26Al)를 이용한 인체 연구에서 제산제 도포 후 전신 흡수는 도포량의 0.01% 미만 수준으로 매우 낮았고, 매일 제산제를 쓰는 개입 연구에서도 전신 알루미늄 노출의 유의한 증가가 관찰되지 않았습니다. 유방암 환자·대조군 연구를 모은 메타분석은 유의한 위험 증가를 보이지 않았습니다. 알츠하이머병 위험 요인을 다룬 대규모 우산 리뷰에서도 데오드란트 사용은 주요 위험 요인으로 확립되지 않았습니다.",
+   "preclinical": "동물·세포 연구에서 고농도 알루미늄 노출이 신경독성·산화 스트레스를 유발할 수 있다는 보고가 있습니다. 그러나 이는 고용량·비경구·직업적 노출 조건에 가까우며, 일상적 피부 도포와 같은 낮은 흡수량에서 사람에게 Alzheimer병을 일으킨다는 증거는 부족합니다.",
+   "conclusion": "현재 과학적 근거로는 알루미늄 데오드란트·제산제 사용이 유방암이나 알츠하이머병을 유발한다고 보기 어렵습니다. ‘위험을 100% 배제할 수 없다’는 표현에는 동의할 수 있으나, ‘무알루미늄이어야 건강하다’는 공포 마케팅에 비용을 지불할 필요는 없습니다. 다만 신장 질환이 있거나 피부가 손상된 경우에는 의사·약사와 상담하세요.",
+   "checklist": [
+    "제품이 냄새만 막는 ‘데오드란트’인지 땀을 줄이는 ‘제산제(antiperspirant)’인지 확인합니다.",
+    "상처·피부염·제모 직후에는 알루미늄 제산제 사용을 피하고 피부 회복 후 사용합니다.",
+    "신장 질환(투석·신부전) 환자는 알루미늄 노출을 의료진과 상담합니다.",
+    "유방암 가족력이 걱정되면 데오드란트보다 정기 검진·생활 습관 관리에 집중합니다.",
+    "‘무알루미늄·천연’ 제품이 더 안전하다는 보장은 없으므로 성분·사용감을 기준으로 고릅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Assessment of Dermal Absorption of Aluminum from a Representative Antiperspirant Formulation Using a (26) Al Microtracer Approach (Clin Transl Sci 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30052317/"
+    },
+    {
+     "label": "PubMed – Impact of Daily Antiperspirant Use on the Systemic Aluminum Exposure: An Experimental Intervention Study (Skin Pharmacol Physiol 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31553995/"
+    },
+    {
+     "label": "PubMed – In vitro study of percutaneous absorption of aluminum from antiperspirants through human skin in the Franz™ diffusion cell (J Inorg Biochem 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22459170/"
+    },
+    {
+     "label": "PubMed – Use of Antiperspirant Products and Risk of Breast Cancer: A Meta-Analysis of Case-Control Studies (Cancer Invest 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39324502/"
+    },
+    {
+     "label": "PubMed – Exploring the Potential Link between Aluminum-Containing Deodorants/Antiperspirants and Breast Cancer: A Comprehensive Review (Curr Med Chem 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38173070/"
+    },
+    {
+     "label": "PubMed – Review: Alzheimer's disease and environmental aluminium (Age Ageing 1993)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8470561/"
+    },
+    {
+     "label": "PubMed – Environmental risk factors for all-cause dementia, Alzheimer's disease dementia, vascular dementia, and mild cognitive impairment: An umbrella review and meta-analysis (Environ Res 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39889875/"
+    },
+    {
+     "label": "NCI – Antiperspirants/Deodorants and Breast Cancer Fact Sheet",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/myths/antiperspirants-fact-sheet"
+    }
+   ],
+   "fieldLabel": "화장품·피부",
+   "levelLabel": "높음",
+   "levelIcon": "🟢"
+  },
+  {
+   "id": "nmn_antiaging",
+   "num": 35,
    "field": "supplement",
    "title": "NMN(니코틴아마이드 모노뉴클레오티드) — 항노화 효과가 입증됐나?",
    "ingredientIds": [],
@@ -32904,7 +33973,7 @@
   },
   {
    "id": "nad_oral",
-   "num": 29,
+   "num": 36,
    "field": "supplement",
    "title": "NAD+ 경구 섭취 — 그대로 흡수되어 효과가 있을까?",
    "ingredientIds": [],
@@ -32942,7 +34011,7 @@
   },
   {
    "id": "resveratrol_human",
-   "num": 30,
+   "num": 37,
    "field": "supplement",
    "title": "레스베라트롤 — 동물 실험 결과가 사람에게도 통할까?",
    "ingredientIds": [
@@ -32982,7 +34051,7 @@
   },
   {
    "id": "astaxanthin_skin",
-   "num": 31,
+   "num": 38,
    "field": "supplement",
    "title": "아스타잔틴 — 먹는 피부 미용, 어디까지 근거가 있나?",
    "ingredientIds": [
@@ -33022,7 +34091,7 @@
   },
   {
    "id": "berberine_ozempic",
-   "num": 32,
+   "num": 39,
    "field": "supplement",
    "title": "베르베린 — ‘천연 오젬픽’이라는 말은 타당한가?",
    "ingredientIds": [
@@ -33063,7 +34132,7 @@
   },
   {
    "id": "inositol_pcos",
-   "num": 33,
+   "num": 40,
    "field": "supplement",
    "title": "이노시톨 PCOS — 40:1 배합 비율은 근거가 있나?",
    "ingredientIds": [
@@ -33103,7 +34172,7 @@
   },
   {
    "id": "melatonin_longterm",
-   "num": 34,
+   "num": 41,
    "field": "supplement",
    "title": "멜라토닌 — 장기 복용해도 안전할까?",
    "ingredientIds": [
@@ -33143,7 +34212,7 @@
   },
   {
    "id": "ashwagandha_stress_liver",
-   "num": 35,
+   "num": 42,
    "field": "supplement",
    "title": "아슈와간다 — 스트레스에 좋지만 간에 해롭지 않나?",
    "ingredientIds": [
@@ -33187,7 +34256,7 @@
   },
   {
    "id": "glutathione_oral",
-   "num": 36,
+   "num": 43,
    "field": "supplement",
    "title": "글루타치온 — 먹어서 피부 미백이 될까?",
    "ingredientIds": [
@@ -33232,7 +34301,7 @@
   },
   {
    "id": "milk_thistle_liver",
-   "num": 37,
+   "num": 44,
    "field": "supplement",
    "title": "밀크씨슬(실리마린) — 간에 정말 좋은가?",
    "ingredientIds": [
@@ -33272,7 +34341,7 @@
   },
   {
    "id": "noni_juice",
-   "num": 38,
+   "num": 45,
    "field": "supplement",
    "title": "노니 주스 — 건강에 좋다는 근거는?",
    "ingredientIds": [],
@@ -33310,7 +34379,7 @@
   },
   {
    "id": "collagen_oral",
-   "num": 39,
+   "num": 46,
    "field": "supplement",
    "title": "콜라겐 — 먹으면 피부 노화에 정말 도움이 될까? (6개 세부 논쟁)",
    "ingredientIds": [
@@ -33388,7 +34457,7 @@
   },
   {
    "id": "omega3_cvd",
-   "num": 40,
+   "num": 47,
    "field": "supplement",
    "title": "오메가3 — 심혈관 질환을 막아줄까? (대상별 차이)",
    "ingredientIds": [
@@ -33437,7 +34506,7 @@
   },
   {
    "id": "biotin_hair",
-   "num": 41,
+   "num": 48,
    "field": "supplement",
    "title": "비오틴 — 결핍 없는 사람의 모발에도 효과가 있나?",
    "ingredientIds": [
@@ -33477,7 +34546,7 @@
   },
   {
    "id": "creatine_kidney",
-   "num": 42,
+   "num": 49,
    "field": "supplement",
    "title": "크레아틴 — 신장에 부담을 주는가?",
    "ingredientIds": [
@@ -33517,7 +34586,7 @@
   },
   {
    "id": "vitc_highdose",
-   "num": 43,
+   "num": 50,
    "field": "supplement",
    "title": "고용량 비타민 C — 정말 효과가 더 클까?",
    "ingredientIds": [
@@ -33557,7 +34626,7 @@
   },
   {
    "id": "vitd_serum_level",
-   "num": 44,
+   "num": 51,
    "field": "supplement",
    "title": "비타민 D — 혈중 농도를 얼마나 올려야 할까?",
    "ingredientIds": [
@@ -33597,7 +34666,7 @@
   },
   {
    "id": "probiotics_strain",
-   "num": 45,
+   "num": 52,
    "field": "supplement",
    "title": "프로바이오틱스 — 균주별로 효과가 다른가?",
    "ingredientIds": [
@@ -33637,7 +34706,7 @@
   },
   {
    "id": "l_carnitine_garcinia",
-   "num": 46,
+   "num": 53,
    "field": "supplement",
    "title": "L-카르니틴·가르시니아(HCA) — 지방 연소·체중 감량 효과는 진짜일까?",
    "ingredientIds": [
@@ -33687,7 +34756,7 @@
   },
   {
    "id": "apple_cider_vinegar",
-   "num": 47,
+   "num": 54,
    "field": "supplement",
    "title": "사과식초(ACV) — 혈당·다이어트 효과는 어디까지 사실일까?",
    "ingredientIds": [
@@ -33736,7 +34805,7 @@
   },
   {
    "id": "sleep_supplements",
-   "num": 48,
+   "num": 55,
    "field": "supplement",
    "title": "마그네슘·타트체리·L-테아닌 — 수면에 정말 도움이 될까?",
    "ingredientIds": [
@@ -33786,7 +34855,7 @@
   },
   {
    "id": "nac_supplement",
-   "num": 49,
+   "num": 56,
    "field": "supplement",
    "title": "NAC(N-아세틸시스테인) — 간·기관지·피부 효과와 장기 복용 주의점은?",
    "ingredientIds": [
@@ -33835,7 +34904,7 @@
   },
   {
    "id": "lutein_eye_fatigue",
-   "num": 50,
+   "num": 57,
    "field": "supplement",
    "title": "루테인·지아잔틴 — 눈 피로·스마트폰 시력 보호에 효과가 있을까?",
    "ingredientIds": [
@@ -33884,7 +34953,7 @@
   },
   {
    "id": "multivitamin_daily",
-   "num": 51,
+   "num": 58,
    "field": "supplement",
    "title": "종합비타민 매일 복용 — 건강한 사람에게도 질병 예방 효과가 있을까?",
    "ingredientIds": [],
@@ -33931,7 +35000,7 @@
   },
   {
    "id": "albumin_deer_antler",
-   "num": 52,
+   "num": 59,
    "field": "supplement",
    "title": "알부민·흑염소진액·녹용 — 기력 회복·면역 근거는 어디까지일까?",
    "ingredientIds": [],
@@ -33978,7 +35047,7 @@
   },
   {
    "id": "postbiotics_paraprobiotics",
-   "num": 53,
+   "num": 60,
    "field": "supplement",
    "title": "포스트바이오틱스·파라프로바이오틱스 — ‘유산균 4세대’는 정말 더 우수할까?",
    "ingredientIds": [
@@ -34027,7 +35096,7 @@
   },
   {
    "id": "chitosan_white_kidney_bean",
-   "num": 54,
+   "num": 61,
    "field": "supplement",
    "title": "키토산·화이트키드니빈 — 탄수화물·지방 차단제로 살이 빠질까?",
    "ingredientIds": [],
@@ -34078,7 +35147,7 @@
   },
   {
    "id": "arginine_citrulline",
-   "num": 55,
+   "num": 62,
    "field": "supplement",
    "title": "아르기닌·시트룰린 — 운동 펌핑·혈액순환 효과와 혈압·헤르페스 주의점은?",
    "ingredientIds": [
@@ -34132,7 +35201,7 @@
   },
   {
    "id": "saw_palmetto_prostate_hair",
-   "num": 56,
+   "num": 63,
    "field": "supplement",
    "title": "쏘팔메토 — 전립선 증상·탈모에 실제 근거가 있을까?",
    "ingredientIds": [
@@ -34177,7 +35246,7 @@
   },
   {
    "id": "grain_kamut_enzyme",
-   "num": 57,
+   "num": 64,
    "field": "supplement",
    "title": "곡물·카무트 효소 — 먹으면 탄수화물 분해로 살이 빠질까?",
    "ingredientIds": [],
@@ -34225,6 +35294,417 @@
    "fieldLabel": "영양제·건강기능식품",
    "levelLabel": "근거 부족",
    "levelIcon": "⚪"
+  },
+  {
+   "id": "cla_egcg_fat",
+   "num": 65,
+   "field": "supplement",
+   "title": "CLA·녹차 카테킨(EGCG) — 체지방 감소 효과와 간독성 위험은?",
+   "ingredientIds": [
+    "green_tea"
+   ],
+   "level": "limited",
+   "background": "CLA(공액리놀레산)와 녹차 카테킨(EGCG)은 ‘가만히 있어도 지방을 태워 준다’는 문구로 다이어트 보충제에 단골로 들어갑니다. 두 성분 모두 소규모 체중 감량 신호가 있고, 동시에 녹차 추출물 고용량 복용의 간 손상 사례가 보고돼 ‘효과’와 ‘안전성’을 함께 봐야 합니다.",
+   "pro": "CLA 메타분석은 체지방량(fat mass)이 소폭 감소하는 경향을 보고했고, 녹차 카테킨+카페인 조합도 일부 메타분석에서 체중·체지방 감소와 에너지 소비 증가 신호를 보였습니다. 기전상 CLA는 지방세포 분화·지방 합성을 조절하고, EGCG+카페인은 교감신경 활성·열생성·지방 산화를 돕는다는 설명이 있습니다.",
+   "con": "효과 크기는 임상적으로 작고 연구 간 이질성이 큽니다. CLA는 일부 연구에서 LDL 콜레스테롤 상승·혈당 악화·지방간 우려가 제기됐고, 녹차 추출물은 고용량 EGCG 제품에서 간 손상(간세포 손상·황달) 사례가 누적되어 미국 USP·규제기관이 안전성 검토를 발표했습니다. 특히 공복 복용·알코올·고용량(수백~1,000 mg)에서 위험이 커질 수 있습니다. ‘지방 연소 영양제’만으로 유의미한 감량을 기대하기는 어렵습니다.",
+   "mechanism": "CLA는 PUFA 유도체로 PPAR 등 지질 대사 수용체에 작용해 지방 생성 억제·지방 산화 촉진에 관여할 수 있습니다. 녹차 EGCG는 카테킨으로 항산화 작용과 함께 카페인과 시너지로 에너지 소비·지방 산화를 늘린다는 가설이 있습니다. 다만 사람에서 실제 에너지 소비 증가 폭은 작고, 개인차·식이·운동 여부가 더 큰 영향을 줍니다.",
+   "humanTrials": "CLA 메타분석(Whigham 2007; Onakpoya 2012; Asbaghi 2024)은 체지방 소폭 감소를 보고했지만 용량·이성체·기간에 따라 결과가 엇갈리고, 일부에서 LDL 증가나 인슐린 저항성 악화 신호가 있었습니다. 녹차의 Cochrane 체계적 문헌고찰은 체중 감량 효과가 작고 임상적 의미가 제한적이라고 정리했으며, 고용량 EGCG의 간독성은 USP 종합 검토에서 사례 분석과 위험 요인(공복·고용량·유전적 소인)이 정리됐습니다.",
+   "preclinical": "동물 연구에서는 CLA·EGCG가 비만 모델에서 체중·지방을 줄이고 열생성을 높이는 효과를 보입니다. 사람에서도 비슷한 크기가 나오지 않는 경우가 많아 동물 결과를 그대로 적용하기 어렵습니다. EGCG의 간독성은 고농도 세포·동물 모델에서 산화 스트레스·미토콘드리아 손상 기전으로 설명됩니다.",
+   "conclusion": "CLA·녹차 카테킨은 ‘작은 보조 효과는 있을 수 있지만, 체중 감량의 주역은 식이·운동’이라는 결론이 유지됩니다. 녹차 추출물은 고용량·공복 복용을 피하고 간 질환·음주·간독성 약물 복용자는 피해야 하며, 황달·짙은 소변·피로가 나타나면 즉시 중단하고 진료를 받아야 합니다.",
+   "checklist": [
+    "제품 라벨에서 EGCG·카테킨 총량(mg)과 CLA 이성체 함량·1회 용량을 확인합니다.",
+    "녹차 추출물은 공복·알코올과 함께 복용하지 말고 식후에 물과 함께 먹습니다.",
+    "간 질환·간독성 약물 복용자, 임신·수유부는 녹차 추출물 고용량을 피하고 의사와 상담합니다.",
+    "CLA 복용 중에는 LDL·혈당·중성지방 검사 변화를 확인합니다.",
+    "‘먹기만 하면 지방 연소’ 같은 문구는 과장으로 보고 식단·운동 계획을 먼저 세웁니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Efficacy of conjugated linoleic acid for reducing fat mass: a meta-analysis in humans (Am J Clin Nutr 2007)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17490954/"
+    },
+    {
+     "label": "PubMed – The effects of conjugated linoleic acid supplementation on anthropometrics and body composition indices in adults: a systematic review and dose-response meta-analysis (Br J Nutr 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37671495/"
+    },
+    {
+     "label": "PubMed – The efficacy of long-term conjugated linoleic acid (CLA) supplementation on body composition in overweight and obese individuals: a systematic review and meta-analysis of randomized clinical trials (Eur J Nutr 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21990002/"
+    },
+    {
+     "label": "PubMed – The effects of green tea on weight loss and weight maintenance: a meta-analysis (Int J Obes (Lond) 2009)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19597519/"
+    },
+    {
+     "label": "PubMed – Green tea for weight loss and weight maintenance in overweight or obese adults (Cochrane Database Syst Rev 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23235664/"
+    },
+    {
+     "label": "PubMed – United States Pharmacopeia (USP) comprehensive review of the hepatotoxicity of green tea extracts (Toxicol Rep 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32140423/"
+    },
+    {
+     "label": "PubMed – The safety of green tea and green tea extract consumption in adults - Results of a systematic review (Regul Toxicol Pharmacol 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29580974/"
+    },
+    {
+     "label": "NCCIH – Green Tea: Usefulness and Safety",
+     "url": "https://www.nccih.nih.gov/health/green-tea"
+    }
+   ],
+   "fieldLabel": "영양제·건강기능식품",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "brain_choline_supps",
+   "num": 66,
+   "field": "supplement",
+   "title": "알파-GPC·포스파티딜세린·콜린 — 두뇌·기억력 영양제, 건강한 성인에게도 효과 있을까?",
+   "ingredientIds": [
+    "phosphatidylserine",
+    "choline"
+   ],
+   "level": "limited",
+   "background": "알파-GPC(알파-글리세릴포스포릴콜린), 포스파티딜세린(PS), 콜린은 ‘뇌 건강·기억력·집중력’ 영양제로 팔립니다. 콜린은 신경전달물질 아세틸콜린의 원료이고, 포스파티딜세린은 세포막 인지질의 구성 성분이라는 생물학적 근거가 있지만, ‘건강한 성인이 먹으면 머리가 좋아진다’는 주장은 별개의 문제입니다.",
+   "pro": "소규모 연구에서 알파-GPC가 건강한 남성의 급성 인지 수행을 개선했다는 보고가 있고, 포스파티딜세린은 경도 인지장애(MCI)·노인·아이에서 기억·주의력 지표를 개선했다는 임상이 있습니다. 시티콜린도 건강한 고령자의 기억 기능에 도움이 될 수 있다는 RCT가 보고됐습니다. 콜린은 뇌 발달·간 지질 운반에 필수인 영양소입니다.",
+   "con": "건강한 성인 대상 연구는 대부분 규모가 작고 기간이 짧으며, 제조사 후원·급성(1회 복용) 연구가 많습니다. 포스파티딜세린의 초기 긍정적 연구는 소 뇌 피질 유래 PS를 사용했는데, 현재 판매되는 제품은 대두·해바라기 유래가 대부분이어서 같은 효과를 보장하기 어렵습니다. 알파-GPC·시티콜린이 건강한 사람의 일상 기억력·집중력을 임상적으로 의미 있게 높인다는 근거는 제한적이며, 치매 예방 효과도 입증되지 않았습니다.",
+   "mechanism": "콜린은 아세틸콜린 합성의 전구체이며, 알파-GPC는 뇌로 잘 들어가 콜린 공급을 늘리는 형태로 알려져 있습니다. 포스파티딜세린은 세포막 인지질로 막 유동성·신경전달에 관여한다는 가설이 있습니다. 다만 건강한 사람의 뇌는 콜린·PS를 충분히 합성·재활용하므로, 추가 보충이 인지 기능 한계를 넘어서게 하는지는 불분명합니다.",
+   "humanTrials": "알파-GPC는 소규모 급성 연구에서 주의·기억 반응 시간 개선이 보고됐으나 반복·장기 연구는 적습니다. 포스파티딜세린은 MCI 노인 RCT와 건강한 아동 RCT가 있으나 규모가 작고 결과가 일관되지 않습니다. 시티콜린은 건강한 고령자에서 기억 기능 개선 RCT가 있으나, ‘치매 예방’이나 ‘건강 성인의 지능 향상’을 입증한 자료는 아닙니다.",
+   "preclinical": "동물 연구에서 알파-GPC·시티콜린이 아세틸콜린 수치·신경 보호·인지 기능에 긍정적인 효과를 보였고, 포스파티딜세린도 막 안정화·신경전달 개선 기전이 제시됩니다. 동물의 고용량·손상 모델 결과를 건강한 사람에게 적용하기에는 한계가 있습니다.",
+   "conclusion": "알파-GPC·포스파티딜세린·콜린은 ‘결핍 보충’이나 특정 인지 저하군의 보조 연구는 일부 있으나, 건강한 성인의 기억력·집중력을 확실히 올려 주는 영양제로 결론짓기에는 근거가 부족합니다. 수면·운동·식사·혈압 관리가 인지 건강에 훨씬 확실한 투자입니다.",
+   "checklist": [
+    "콜린은 달걀·고기·생선 등 음식으로도 충분히 섭취 가능하며, 총 섭취량(음식+보충제)을 확인합니다.",
+    "알파-GPC 복용 시 두통·어지럼·불면이 생길 수 있어 저용량부터 시작합니다.",
+    "포스파티딜세린은 원료(대두·해바라기)와 실제 PS 함량(mg)을 확인합니다.",
+    "치매·치료 중인 인지장애 약을 임의로 중단하거나 보충제로 대체하지 않습니다.",
+    "‘기억력 2배·치매 예방’ 같은 문구는 과장으로 봅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men (Nutrients 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39683633/"
+    },
+    {
+     "label": "PubMed – Unlocking the Potential of l-α-Glycerylphosphorylcholine: From Metabolic Pathways to Therapeutic Applications (Nutr Rev 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40036805/"
+    },
+    {
+     "label": "PubMed – Choline supplements: An update (Front Endocrinol (Lausanne) 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36950691/"
+    },
+    {
+     "label": "PubMed – Effects of a food supplement containing phosphatidylserine on cognitive function in Chinese older adults with mild cognitive impairment: A randomized double-blind, placebo-controlled trial (J Affect Disord 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39317299/"
+    },
+    {
+     "label": "PubMed – The cognitive effects of supplementation with sunflower phosphatidyl serine in healthy children aged 8 to 12 years: a randomized controlled trial (Nutr J 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41318468/"
+    },
+    {
+     "label": "PubMed – Citicoline and Memory Function in Healthy Older Adults: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial (J Nutr 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33978188/"
+    },
+    {
+     "label": "NIH ODS – Choline Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/"
+    }
+   ],
+   "fieldLabel": "영양제·건강기능식품",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "taurine_beta_alanine",
+   "num": 67,
+   "field": "supplement",
+   "title": "타우린·베타알라닌 — 운동 수행·피로 회복, 실제 인체 근거는?",
+   "ingredientIds": [
+    "taurine"
+   ],
+   "level": "moderate",
+   "background": "에너지 드링크의 타우린과 프리워크아웃의 베타알라닌은 ‘운동 수행·지구력·피로 회복’을 내세웁니다. 이름이 비슷해 보이지만 작용 기전과 근거 수준은 크게 다릅니다. 베타알라닌은 고강도 운동 보조제로 임상 근거가 축적돼 있고, 타우린은 ‘건강·운동에 좋다’는 기대에 비해 사람 운동 임상이 아직 작습니다.",
+   "pro": "베타알라닌은 근육 카르노신 합성의 속도제한 원료로, 4~10주 보충 시 근육 카르노신이 증가하고 1~4분 고강도 운동 수행이 개선된다는 메타분석이 있습니다. 타우린은 세포 부피·칼슘 조절·항산화·미토콘드리아 기능에 관여하며, 소규모 연구에서 지구력·근피로·인지 수행 개선 신호가 보고됩니다.",
+   "con": "베타알라닌의 효과는 ‘60초~4분 고강도’ 영역에 제한되고, 최대근력(1RM)·장거리 지구력·체지방 감량에 큰 효과가 있다는 근거는 약합니다. 피부 따끔거림(paresthesia)이 흔한 부작용입니다. 타우린은 에너지 드링크 연구에서 카페인과 섞여 사용돼 단독 효과를 분리하기 어렵고, 건강한 사람의 운동 수행·피로 회복을 확실히 개선한다는 고품질 RCT는 부족합니다.",
+   "mechanism": "베타알라닌은 히스티딘과 결합해 카르노신을 만들며, 카르노신은 근육 내 산을 중화해 피로를 늦춥니다. 타우린은 세포 내 삼투압·칼슘 항상성 조절, 항산화, 미토콘드리아 단백질 번역 조절 등에 관여하며, 운동 중 산화 스트레스·근손상을 줄일 가능성이 제시됩니다.",
+   "humanTrials": "베타알라닌은 체계적 문헌고찰·메타분석(Saunders 2017; Hobson 2012; Georgiou 2024)에서 1~4분 고강도 운동 수행 개선이 비교적 일관되게 보고됩니다. 타우린은 운동선수 대상 소규모 연구(Kurtz 2021 리뷰)가 있으나 대조군·용량·기간이 제각각이고, 카페인 병용 연구가 많아 단독 효과의 근거는 제한적입니다.",
+   "preclinical": "동물·세포 연구에서 타우린이 미토콘드리아 기능 보존·항산화·근육 피로 감소에 도움이 될 수 있다는 결과가 있습니다. 베타알라닌은 근육 카르노신 농도를 높이는 기전이 사람에서도 확인되어 동물-인체 연결이 비교적 잘 돼 있습니다.",
+   "conclusion": "베타알라닌은 ‘고강도 1~4분 운동’을 하는 사람에게 근거 있는 보조제이며, 4~10주 꾸준한 로딩이 필요합니다. 타우린은 ‘피로 회복·운동 능력 향상’을 기대하고 고용량을 살 만큼 근거가 확립되지 않았으므로, 에너지 드링크의 각성 효과는 주로 카페인·당분에서 온다고 보는 것이 정확합니다.",
+   "checklist": [
+    "베타알라닌은 1일 3.2~6.4 g을 나눠(1회 1.6 g 이하) 복용하면 따끔거림을 줄일 수 있습니다.",
+    "베타알라닌은 4~10주 이상 꾸준히 써야 근육 카르노신이 오릅니다.",
+    "타우린 제품은 카페인·당류 함량을 함께 확인하고, 카페인 민감자는 저녁 복용을 피합니다.",
+    "에너지 드링크를 운동 전 ‘약’처럼 매일 마시지 말고 수면·수분·탄수화물 섭취를 먼저 점검합니다.",
+    "심장·혈압 질환, 임신·수유 중에는 운동 보조제 복용 전 의사와 상담합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – β-alanine supplementation to improve exercise capacity and performance: a systematic review and meta-analysis (Br J Sports Med 2017)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27797728/"
+    },
+    {
+     "label": "PubMed – Effects of β-alanine supplementation on exercise performance: a meta-analysis (Amino Acids 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22270875/"
+    },
+    {
+     "label": "PubMed – Effect of Beta-Alanine Supplementation on Maximal Intensity Exercise in Trained Young Male Individuals: A Systematic Review and Meta-Analysis (Int J Sport Nutr Exerc Metab 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39032921/"
+    },
+    {
+     "label": "PubMed – Taurine in sports and exercise (J Int Soc Sports Nutr 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34039357/"
+    },
+    {
+     "label": "PubMed – The Role of Taurine in Mitochondria Health: More Than Just an Antioxidant (Molecules 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34443494/"
+    }
+   ],
+   "fieldLabel": "영양제·건강기능식품",
+   "levelLabel": "보통",
+   "levelIcon": "🟡"
+  },
+  {
+   "id": "menopause_isoflavone_cohosh",
+   "num": 68,
+   "field": "supplement",
+   "title": "석류·백수오·이소플라본 — 갱년기 증상 완화 근거와 호르몬 안전성 논란",
+   "ingredientIds": [
+    "soy_isoflavone"
+   ],
+   "level": "limited",
+   "background": "갱년기 안면홍조·야간 발한·수면 장애를 겪는 여성들이 호르몬 요법을 꺼리면서 대두 이소플라본, 석류 추출물, 백수오·승마(black cohosh) 제품이 많이 팔립니다. 이들은 ‘식물성 에스트로겐’ 또는 ‘천연 에스트로겐 대체’로 소개되지만, 효과 크기와 호르몬 민감 질환에서의 안전성은 성분별로 따로 봐야 합니다.",
+   "pro": "대두 이소플라본은 일부 무작위 시험 메타분석에서 안면홍조 빈도·중증도를 소폭 줄였다는 결과가 있고, 고용량·에쿠올 생성 균형에 따라 반응이 다를 수 있습니다. 승마(black cohosh) 추출물도 일부 메타분석에서 갱년기 증상 점수 개선을 보고했으며, 석류 추출물·석류씨 오일은 소규모 RCT에서 증상·삶의 질 개선 신호가 있었습니다.",
+   "con": "효과는 호르몬 요법보다 작고 연구 간 이질성이 큽니다. JAMA 2016 체계적 문헌고찰은 식물 기반 요법의 갱년기 증상 근거가 불충분하다고 정리했고, 대두 이소플라본은 유방암 환자·생존자에서 안전성 논란이 계속됩니다(체계적 문헌고찰에서 재발 위험 증가는 뚜렷하지 않으나 데이터 제한). 승마는 드물게 간 손상 사례가 보고됐고, 국내에서 ‘백수오’로 불리는 식물은 서양 승마와 다른 박주가리과 식물로, 갱년기 효과를 직접 입증한 고품질 임상은 훨씬 적습니다.",
+   "mechanism": "이소플라본은 에스트로겐 수용체(특히 ERβ)에 약하게 결합해 ‘약한 에스트로겐/항에스트로겐’으로 작용할 수 있습니다. 승마의 작용 기전은 명확하지 않으며 세로토닌 경로·중추 신경 조절 등이 제안됩니다. 석류는 항산화 폴리페놀·식물성 에스트로겐 유사 성분이 있으나 호르몬 조절 기전은 불확실합니다.",
+   "humanTrials": "대두 이소플라본 메타분석(Taku 2012; Luan 2025)은 안면홍조 감소를 보고했으나 연구 규모·제품·기간이 다양하고 위약 효과도 큽니다. 승마 메타분석(Sadahiro 2023; Castelo-Branco 2021)은 증상 개선 신호를 보였지만 표준화 제품·소규모 연구 중심입니다. 석류는 소규모 RCT(Auerbach 2012; Adel-Mehraban 2022)에서 증상·삶의 질 지표 개선이 보고됐으나 재현 연구가 부족합니다. 백수오 단독의 갱년기 RCT는 거의 없습니다.",
+   "preclinical": "세포·동물 연구에서 이소플라본·승마 추출물·석류 폴리페놀이 에스트로겐 수용체 신호, 혈관 확장, 항산화 경로에 영향을 준다는 결과가 있습니다. 그러나 사람의 갱년기 증상·호르몬 안전성으로 바로 연결하기에는 근거가 제한적입니다.",
+   "conclusion": "이소플라본은 일부 여성에서 안면홍조를 소폭 완화할 수 있는 보조 선택지이지만, 승마·석류·백수오는 근거가 더 제한적입니다. 유방암·자궁내막증 등 호르몬 민감 질환 병력, 간 질환, 항응고제 복용자는 제품을 임의로 시작하지 말고 반드시 의사와 상담해야 합니다. 갱년기 증상 치료의 표준은 진료를 통한 호르몬 요법·비호르몬 약물 요법입니다.",
+   "checklist": [
+    "제품 표시에서 정확한 식물명(대두 이소플라본·승마·백수오 등)과 추출물 표준화 함량을 확인합니다.",
+    "유방암·자궁내막암·혈전 병력, 간 질환, 항응고제 복용 중이면 복용 전 반드시 의사와 상담합니다.",
+    "안면홍조가 심해 일상생활이 힘들면 보충제보다 산부인과 진료를 우선합니다.",
+    "복용 후 황달·짙은 소변·피로·복통이 생기면 중단하고 진료를 받습니다.",
+    "‘천연 호르몬 대체·부작용 0’ 같은 문구는 과장으로 봅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Effects of soy isoflavones on menopausal symptoms in perimenopausal women: a systematic review and meta-analysis (PeerJ 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40718787/"
+    },
+    {
+     "label": "PubMed – Extracted or synthesized soybean isoflavones reduce menopausal hot flash frequency and severity: systematic review and meta-analysis of randomized controlled trials (Menopause 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22433977/"
+    },
+    {
+     "label": "PubMed – Use of Plant-Based Therapies and Menopausal Symptoms: A Systematic Review and Meta-analysis (JAMA 2016)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27327802/"
+    },
+    {
+     "label": "PubMed – Black cohosh extracts in women with menopausal symptoms: an updated pairwise meta-analysis (Menopause 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37192826/"
+    },
+    {
+     "label": "PubMed – Review & meta-analysis: isopropanolic black cohosh extract iCR for menopausal symptoms - an update on the evidence (Climacteric 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33021111/"
+    },
+    {
+     "label": "PubMed – Effects of pomegranate supplement on menopausal symptoms and quality of life in menopausal women: A double-blind randomized placebo-controlled trial (Complement Ther Clin Pract 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35134697/"
+    },
+    {
+     "label": "PubMed – Pomegranate seed oil in women with menopausal symptoms: a prospective randomized, placebo-controlled, double-blinded trial (Menopause 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22240636/"
+    },
+    {
+     "label": "PubMed – Soy, red clover, and isoflavones and breast cancer: a systematic review (PLoS One 2013)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24312387/"
+    },
+    {
+     "label": "PubMed – Case of cholestatic drug-induced liver injury (DILI) associated with black cohosh (BMJ Case Rep 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33962922/"
+    },
+    {
+     "label": "NCCIH – Black Cohosh: Usefulness and Safety",
+     "url": "https://www.nccih.nih.gov/health/black-cohosh"
+    },
+    {
+     "label": "NCCIH – Soy: Usefulness and Safety",
+     "url": "https://www.nccih.nih.gov/health/soy"
+    }
+   ],
+   "fieldLabel": "영양제·건강기능식품",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "spirulina_chlorella",
+   "num": 69,
+   "field": "supplement",
+   "title": "스피룰리나·클로렐라 — 항산화·중금속 배출 효과는 진짜일까?",
+   "ingredientIds": [
+    "spirulina",
+    "chlorella"
+   ],
+   "level": "limited",
+   "background": "스피룰리나(남조류)와 클로렐라(녹조류)는 단백질·엽록소·항산화 색소가 풍부한 ‘슈퍼푸드’ 보충제로, ‘중금속을 흡착해 몸 밖으로 배출한다’, ‘간을 해독한다’는 광고가 붙습니다. 미세조류가 실제로 중금속을 흡착하는 것은 실험실에서 관찰되지만, 사람이 먹었을 때 같은 ‘디톡스’가 일어나는지는 별개의 문제입니다.",
+   "pro": "스피룰리나에는 피코시아닌 같은 항산화 단백질이 풍부하고, 일부 무작위 임상에서 염증 지표·지질·삶의 질 개선 신호가 보고됐습니다. 클로렐라 메타분석은 혈중 지질 개선을 보였고, 어린이·성인·운동선수 대상 소규모 RCT도 있습니다. 동물·시험관 연구에서 스피룰리나가 납·수은의 조직 축적을 줄이고 간 보호 효과를 보인 자료가 있습니다.",
+   "con": "사람에서 ‘중금속 배출’을 직접 측정한 고품질 무작위 임상은 거의 없고, 주로 동물·시험관 연구나 리뷰에 머뭅니다. 미세조류는 배양 환경에 따라 중금속(납·카드뮴·비소)·미세시스틴(독소)을 축적할 수 있어, 오히려 오염된 제품이 위험할 수 있습니다. 클로렐라 세포벽 소화율·제품별 단백질/영양소 함량 차이도 큽니다. ‘디톡스’ 마케팅은 규제 기관이 근거 없는 표현으로 보는 영역입니다.",
+   "mechanism": "스피룰리나의 피코시아닌·카로티노이드는 활성산소 제거·항염 경로에 관여할 수 있습니다. 세포벽 다당류는 시험관에서 금속 이온을 결합(흡착)하는 능력이 보고되지만, 위장관에서의 결합이 체내 중금속 축적을 실제로 줄이는지는 사람 연구가 부족합니다. 클로렐라의 섬유·베타글루칸·엽록소도 장내 흡착·장내세균 변화 가능성이 제시되는 수준입니다.",
+   "humanTrials": "스피룰리나 보충은 염증·삶의 질·항산화 지표를 본 소규모 RCT가 있으며, 인지·COVID-19 보조 연구도 있으나 규모가 작습니다. 클로렐라는 이상지질혈증·지방간·운동 수행 소규모 RCT와 메타분석이 있습니다. ‘중금속 배출(chelation)’을 사람에서 검증한 대조 연구는 사실상 없습니다.",
+   "preclinical": "마우스에서 스피룰리나 분말이 수은 흡착·배설을 늘렸다는 연구와 납 독성 보호 리뷰가 있습니다. 이는 고용량·동물 조건의 결과이며, 사람의 일상 보충제 용량과 직접 비교할 수 없습니다. 미세조류의 중금속 축적 가능성은 품질 관리의 중요성을 보여 줍니다.",
+   "conclusion": "스피룰리나·클로렐라는 단백질·항산화 성분 보충제로 소박하게 활용할 수는 있으나, ‘중금속 배출·디톡스’는 사람 임상 근거가 부족한 광고 문구입니다. 오염 가능성이 있는 원료이므로 중금속·미세시스틴 검사를 한 제품을 고르고, 간 질환이나 자가면역질환자는 의사와 상담하세요.",
+   "checklist": [
+    "제조사가 중금속·미세시스틴 시험성적서를 제공하는지 확인합니다.",
+    "‘중금속 배출·디톡스·간 해독’ 문구는 광고로 보고 기대를 낮춥니다.",
+    "녹색 분말의 색·냄새 이상, 포장 손상 시 복용하지 않습니다.",
+    "복용 후 구역·설사·피부 발진이 생기면 중단하고, 갑상선·자가면역질환자는 의사와 상담합니다.",
+    "균형 잡힌 식단의 단백질·채소 섭취를 먼저 채우고 보충제는 보조로 씁니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – The Detoxifying Effects of Spirulina in Promoting Liver Health and Heavy Metal Elimination - A Review (J Pharm Bioallied Sci 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40510975/"
+    },
+    {
+     "label": "PubMed – Spirulina as a natural shield: a comprehensive review of its protective effects against lead toxicity (Arch Toxicol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40600982/"
+    },
+    {
+     "label": "PubMed – Spirulina- An Edible Cyanobacterium with Potential Therapeutic Health Benefits and Toxicological Consequences (J Am Nutr Assoc 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35916491/"
+    },
+    {
+     "label": "PubMed – The True Value of Spirulina (J Agric Food Chem 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32133854/"
+    },
+    {
+     "label": "PubMed – Effect of supplementation with Chlorella vulgaris on lipid profile in adults: A systematic review and dose-response meta-analysis of randomized controlled trials (Complement Ther Med 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35331862/"
+    },
+    {
+     "label": "PubMed – Investigation of the effects of Chlorella vulgaris supplementation in patients with non-alcoholic fatty liver disease: a randomized clinical trial (Hepatogastroenterology 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23234816/"
+    },
+    {
+     "label": "PubMed – The Efficacy of Chlorella Supplementation on Multiple Indices of Cycling Performance (J Diet Suppl 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36905653/"
+    }
+   ],
+   "fieldLabel": "영양제·건강기능식품",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "quercetin_bromelain",
+   "num": 70,
+   "field": "supplement",
+   "title": "케르세틴·브로멜라인 — 알레르기·비염·항염 효과, 어디까지 근거가 있나?",
+   "ingredientIds": [
+    "quercetin",
+    "bromelain"
+   ],
+   "level": "limited",
+   "background": "케르세틴(양파·사과 등에 많은 플라보노이드)과 브로멜라인(파인애플 줄기 유래 단백질 분해효소)은 알레르기 비염·부비동염·관절 염증을 위한 ‘천연 항히스타민·항염’ 조합으로 자주 팔립니다.",
+   "pro": "케르세틴은 시험관에서 비만세포 탈과립·히스타민 방출을 억제하고 항산화·항염 경로에 작용합니다. 일부 무작위 임상에서 케르세틴 함유 보충제가 알레르기 비염 증상을 줄였다는 보고가 있고, 폴리페놀 성분의 알레르기 비염 메타분석도 긍정적인 신호를 보였습니다. 브로멜라인은 소염·부종 감소 작용으로 부비동염 보조 요법에서 연구돼 왔습니다.",
+   "con": "케르세틴은 경구 생체이용률이 낮고(흡수 후 빠르게 대사·배설) 연구마다 제형·용량·기간이 달라 효과 재현이 어렵습니다. 브로멜라인은 제품의 효소 활성 단위가 천차만별이며, 항히스타민제·비강 스테로이드처럼 알레르기 비염 치료를 대체할 만한 고품질 근거는 부족합니다. 항응고제·항혈소판제와 출혈 위험, 파인애플 알레르기, 소화기 불편도 주의해야 합니다.",
+   "mechanism": "케르세틴은 비만세포 안정화·히스타민·류코트리엔 등 염증 매개체 억제, 항산화 효과가 시험관에서 보고됩니다. 브로멜라인은 피브린·염증 단백질 분해, 프로스타글란딘·브라디키닌 조절을 통해 염증·부종을 줄인다는 가설이 있습니다. 다만 경구 흡수 후 실제 조직 농도와 임상 효과 크기는 불확실합니다.",
+   "humanTrials": "케르세틴 함유 보충제가 알레르기 비염 증상·삶의 질을 개선했다는 무작위 위약대조 연구(2022)와 폴리페놀 성분 메타분석(2025)이 있습니다. 브로멜라인은 부비동염·수술 후 부종 등에서 소규모 연구가 있으며, 최근 체계적 문헌고찰은 연구 질이 낮고 대상이 이질적이라고 정리합니다. 비염 표준 치료(비강 스테로이드·항히스타민제)와 직접 비교한 대규모 연구는 부족합니다.",
+   "preclinical": "시험관·동물 연구에서 케르세틴의 비만세포 안정화·항염 작용, 브로멜라인의 단백질 분해·항부종 효과가 다수 보고됐습니다. 이는 기전적 가능성을 보여 주지만, 사람에서의 임상 효과를 보장하지는 않습니다.",
+   "conclusion": "케르세틴·브로멜라인은 알레르기·염증에 ‘보조적 가능성’이 있는 성분이지만, 항히스타민제·비강 스테로이드를 대체하기에는 근거가 부족합니다. 증상이 심한 알레르기 비염은 표준 치료를 중심에 두고, 보충제를 쓸 거라면 제품 표준화·복용 중인 약과의 상호작용을 먼저 확인하세요.",
+   "checklist": [
+    "케르세틴 제형(피토솜·리포좀 등)과 1회 케르세틴 함량(mg), 브로멜라인 활성 단위를 확인합니다.",
+    "와파린·아스피린 등 항응고·항혈소판제 복용자는 출혈 위험을 의사·약사와 상담합니다.",
+    "파인애플 알레르기가 있으면 브로멜라인을 피합니다.",
+    "수술 예정이면 최소 2주 전 복용 사실을 의료진에게 알리고 중단을 상담합니다.",
+    "‘천연 항히스타민·비염 완치’ 문구는 과장으로 봅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Effects of repeated oral intake of a quercetin-containing supplement on allergic reaction: a randomized, placebo-controlled, double-blind parallel-group study (Eur Rev Med Pharmacol Sci 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35776034/"
+    },
+    {
+     "label": "PubMed – Clinical Effects of Polyphenolic Compounds on Allergic Rhinitis: A Systematic Review and Meta-Analysis (J Allergy Clin Immunol Pract 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40618891/"
+    },
+    {
+     "label": "PubMed – Bromelain as a natural anti-inflammatory drug: a systematic review (Nat Prod Res 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38676413/"
+    },
+    {
+     "label": "PubMed – Bromelain: a review of its mechanisms, pharmacological effects and potential applications (Food Funct 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37650738/"
+    },
+    {
+     "label": "PubMed – Beneficial Properties of Bromelain (Nutrients 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34959865/"
+    }
+   ],
+   "fieldLabel": "영양제·건강기능식품",
+   "levelLabel": "제한적·논쟁 중",
+   "levelIcon": "🟠"
+  },
+  {
+   "id": "zinc_high_dose_copper",
+   "num": 71,
+   "field": "supplement",
+   "title": "아연 장기 고용량 복용 — 진짜 구리 결핍을 일으킬까? (아연:구리 비율)",
+   "ingredientIds": [
+    "zinc",
+    "copper"
+   ],
+   "level": "moderate",
+   "background": "아연은 면역·감기 보충제로 인기가 높고, 감기 로젠지(고용량 아연)를 장기간 반복하는 사람도 있습니다. ‘아연을 오래 먹으면 구리가 부족해진다’는 말은 실제로 임상 사례가 누적된 부작용이며, 이를 막기 위해 ‘아연:구리 8:1 또는 15:1 비율’ 제품도 팝니다.",
+   "pro": "아연은 정상 면역 기능·성장·상처 치유에 필수이며, 결핍 시 보충이 분명한 유익이 있습니다. 감기 치료에서 아연 로젠지가 감기 기간을 줄일 수 있다는 Cochrane 리뷰가 있고, 일부 연구는 구리 결핍을 예방하기 위해 장기 아연 복용 시 구리를 함께 보충하라고 권고합니다.",
+   "con": "아연을 성인 UL(40 mg/일) 이상 장기간 복용하면 구리 결핍이 생길 수 있으며, 빈혈·백혈구 감소·골수 이상·손발 저림·보행 장애(척수병증) 사례가 보고됩니다. 아연이 구리를 흡수 단계에서 차단하기 때문에 ‘아연:구리 비율’만 맞춰도 완전히 예방된다는 근거는 부족합니다. 고용량 아연은 메스꺼움·구토·복통도 흔하고, 다른 미네랄·항생제 흡수를 방해할 수 있습니다.",
+   "mechanism": "소장 세포에서 아연 농도가 높으면 메탈로티오네인이 유도되어 구리와 더 강하게 결합합니다. 이 결합 때문에 구리가 장 점막에 붙잡혀 흡수되지 못하고 대변으로 배설되며, 오랜 기간 지속되면 체내 구리 저장이 고갈됩니다. 구리는 시토크롬 c 산화효소·세룰로플라스민 등에 필요해 빈혈·신경계 이상을 일으킵니다.",
+   "humanTrials": "임상 연구·처방 데이터 검토에서 아연 장기 복용과 구리 결핍의 연관이 확인되며(Duncan 2023), 최근에도 아연 유발 구리 결핍 빈혈·척수병증 증례가 보고됩니다. 감기 치료 Cochrane 리뷰(2024)는 아연이 감기 기간을 단축할 수 있으나 부작용·용량을 함께 고려해야 한다고 정리합니다. ‘아연:구리 비율’을 직접 검증한 대규모 RCT는 부족합니다.",
+   "preclinical": "동물 연구에서 고아연 식이가 구리 흡수·조직 구리를 감소시키고, 구리 보충으로 회복된다는 결과가 오래전부터 알려져 있습니다. 사람 사례·약리 연구와 일치하는 기전입니다.",
+   "conclusion": "네, 아연을 장기간 고용량(특히 40 mg/일 초과) 복용하면 실제로 구리 결핍이 생길 수 있습니다. 감기 로젠지는 단기간만 사용하고, 장기간 아연을 복용해야 하는 경우에는 의료진과 상담해 구리 상태(혈액 검사)를 확인하세요. ‘아연:구리 비율’ 제품은 참고일 뿐 예방을 보장하지 않습니다.",
+   "checklist": [
+    "종합비타민·면역 보충제·감기 로젠지의 아연을 모두 합산해 1일 총량을 확인합니다.",
+    "성인은 아연 40 mg/일(UL)을 장기간 넘기지 않습니다.",
+    "장기 복용 시 빈혈·백혈구 감소·손발 저림·보행 이상이 있으면 중단하고 진료를 받습니다.",
+    "구리 보충은 검사·의료진 판단 없이 고용량으로 시작하지 않습니다.",
+    "아연 로젠지는 공복에 피하고, 증상 호전 후에도 수주간 반복하지 않습니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Iatrogenic copper deficiency: Risks and cautions with zinc prescribing (Br J Clin Pharmacol 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37070154/"
+    },
+    {
+     "label": "PubMed – Anemia Due to Unexpected Zinc-Induced Copper Deficiency (Hematol Rep 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40700102/"
+    },
+    {
+     "label": "PubMed – Zinc-associated Copper Deficiency Myelopathy: A Case Report (Clin Neuropharmacol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42757636/"
+    },
+    {
+     "label": "PubMed – Zinc Toxicity: Understanding the Limits (Molecules 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38999082/"
+    },
+    {
+     "label": "PubMed – Comparative Absorption and Bioavailability of Various Chemical Forms of Zinc in Humans: A Narrative Review (Nutrients 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39770891/"
+    },
+    {
+     "label": "PubMed – Zinc for prevention and treatment of the common cold (Cochrane Database Syst Rev 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38719213/"
+    },
+    {
+     "label": "NIH ODS – Zinc Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+    },
+    {
+     "label": "NIH ODS – Copper Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/"
+    }
+   ],
+   "fieldLabel": "영양제·건강기능식품",
+   "levelLabel": "보통",
+   "levelIcon": "🟡"
   }
  ],
  "debateLevels": {
@@ -35647,6 +37127,464 @@
     "화장품",
     "저자극",
     "알레르기"
+   ]
+  },
+  {
+   "id": "expired_supplements_cosmetics",
+   "num": 21,
+   "title": "“유통기한 지난 영양제·화장품, 써도 될까?” — 개봉 후 사용기간(PAO)과 산화 위험",
+   "myth": "유통기한이 조금 지났어도 냄새와 색이 괜찮으면 먹거나 발라도 괜찮다",
+   "verdictBadge": "부분 사실·주의",
+   "level": "moderate",
+   "conclusion": "유통기한은 ‘이 날이 지나면 즉시 위험해진다’는 절벽이 아니라 품질 보증 기간입니다. 다만 화장품은 법적으로 유통기한 표시가 의무가 아니고, 개봉 후에는 산화·미생물 오염·보존제 고갈이 빠르게 진행됩니다. 비타민 C·오일 캡슐·발포정은 보관 중 함량이 줄 수 있고, 물이 든 화장품은 개봉 후 6~12개월(눈 화장품은 3개월)을 기준으로 보는 것이 안전합니다. 색·냄새·질감이 변했거나 중요한 질환의 처방약이라면 버리세요.",
+   "science": [
+    {
+     "heading": "유통기한과 개봉 후 사용기간(PAO)은 다르다",
+     "text": "밀봉 상태의 화장품은 보통 제조 후 2~3년, 개봉 후에는 공기·손·습기에 노출되어 보존제가 소모되고 미생물이 자랄 수 있습니다. 유럽 등에서는 개봉 후 사용 가능 기간을 ‘열린 뚜껑 6M·12M’처럼 표시(PAO)하지만, 미국 FDA는 화장품에 유통기한 표시를 법으로 요구하지 않습니다. 개봉 날짜를 용기에 적어 두는 것이 가장 현실적인 관리법입니다."
+    },
+    {
+     "heading": "산화·분해는 눈에 띄지 않게 진행된다",
+     "text": "비타민 C(아스코르브산)는 빛·열·습기·산소에 산화되어 시간이 지나면 함량이 감소합니다. 정제·발포정은 습기를 먹으면 팽윤·변색되고, 오일 캡슐은 과산화물이 생겨 냄새가 나며, 자외선 차단제의 필터·보존제도 고온·장기 보관에서 성능이 떨어질 수 있습니다. ‘색이 약간 변했다’는 이미 산화가 진행됐다는 신호일 수 있습니다."
+    },
+    {
+     "heading": "미생물 오염은 보이지 않는다",
+     "text": "크림·로션·토너처럼 물이 포함된 제품은 손가락·스펀지·화장솜을 통해 세균·곰팡이가 들어가기 쉽습니다. 제품에 이상한 냄새·색 변화·점액질이 생기면 오염 가능성이 크고, 눈 화장품은 오염 시 각막염 위험이 있습니다. FDA도 색·냄새가 변한 화장품은 버리고, 눈 화장품은 감염 후 폐기하며, 마스카라는 구입 후 3개월 뒤 버리라고 안내합니다."
+    }
+   ],
+   "adTraps": [
+    {
+     "quote": "“유통기한 지났어도 성분은 그대로예요”",
+     "why": "화장품·건강기능식품은 유통기한 이후에도 당장 독성이 생기는 것은 아니지만, 활성 성분 함량 감소·산화·미생물 오염은 표시되지 않은 채 진행됩니다. ‘성분 그대로’라는 보장은 없습니다."
+    },
+    {
+     "quote": "“냉장고에 넣어 두면 몇 년도 거뜬해요”",
+     "why": "저온 보관이 일부 산화를 늦출 수는 있지만 개봉 후 미생물 오염·수분 응결·유화 파괴는 해결되지 않습니다. 냉장고 보관이 유통기한을 무한 연장하지 않습니다."
+    },
+    {
+     "quote": "“천연·무방부제라서 오래 두고 써도 안심”",
+     "why": "방부제가 적거나 없는 제품일수록 개봉 후 미생물 오염에 더 취약합니다. ‘천연’은 보존 기간을 늘려 주지 않습니다."
+    }
+   ],
+   "checklist": [
+    "제품에 유통기한·개봉 후 사용기간(PAO, 열린 뚜껑 표시)이 있는지 확인하고 개봉 날짜를 적어 둡니다.",
+    "색·냄새·질감이 변했거나 분리·팽윤·곰팡이가 보이면 즉시 버립니다.",
+    "물이 든 화장품은 개봉 후 6~12개월, 마스카라·아이라이너는 3개월을 기준으로 교체합니다.",
+    "비타민·오일 캡슐·발포정은 습기와 빛을 피해 서늘한 곳에 밀봉 보관합니다.",
+    "처방약·중요 질환 치료제는 유통기한이 지나면 임의로 복용하지 말고 의사·약사와 상담합니다."
+   ],
+   "sources": [
+    {
+     "label": "FDA – Using Cosmetics Safely",
+     "url": "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+    },
+    {
+     "label": "FDA – Cosmetics FAQs",
+     "url": "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/cosmetics-faqs"
+    },
+    {
+     "label": "PubMed – Ascorbic acid in diet supplements: loss in the manufacturing process and storage (Int J Food Sci Nutr 2002)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12590746/"
+    },
+    {
+     "label": "PubMed – Microbial quality survey of sunscreen products in Iranian market (Adv Biomed Res 2014)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25250294/"
+    },
+    {
+     "label": "PubMed – Microbial contamination and preservative efficacy of topical creams (J Clin Pharm Ther 1994)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8188790/"
+    }
+   ],
+   "publishedAt": "2026-12-21",
+   "tags": [
+    "유통기한",
+    "PAO",
+    "산화",
+    "화장품",
+    "영양제"
+   ]
+  },
+  {
+   "id": "preservative_free_cosmetics",
+   "num": 22,
+   "title": "“무방부제·무알코올이면 무조건 순하다?” — 방부제 뺀 화장품의 미생물 오염 위험",
+   "myth": "방부제와 알코올을 뺀 화장품은 자극이 적고 더 안전하다",
+   "verdictBadge": "대체로 오해",
+   "level": "moderate",
+   "conclusion": "허용 농도의 보존제는 화장품이 세균·곰팡이에 오염되는 것을 막아 주는 핵심 안전 장치입니다. 방부제를 뺀 제품은 제조·포장 기술(일회용 캡슐·에어리스 용기·낮은 수분활성도)로 버티는 경우가 많지만, 개봉 후 손·공기에 노출되면 오염에 더 취약합니다. 알코올도 ‘있으면 무조건 나쁘다’는 성분이 아니며, 제형·농도·피부 상태에 따라 자극과 보존 효과가 달라집니다.",
+   "science": [
+    {
+     "heading": "보존제는 제품을 지키는 안전 장치다",
+     "text": "물·오일·단백질이 들어간 화장품은 미생물이 자라기 좋은 환경입니다. 파라벤·페녹시에탄올 같은 보존제는 허용 농도에서 미생물 증식을 억제해 제품을 안전하게 유지합니다. 규제 기관들은 현행 허용량에서 안전성 평가가 축적된 보존제를 인정하고 있으며, ‘방부제가 적을수록 안전하다’는 등식은 성립하지 않습니다."
+    },
+    {
+     "heading": "무방부제 제품은 오염에 더 취약할 수 있다",
+     "text": "보존제를 빼거나 줄인 제품은 미생물 오염을 막기 위해 에어리스(공기 차단) 용기, 일회용 앰플, 높은 알코올·당 농도, 낮은 pH 같은 다른 기술에 의존합니다. 사용자가 손가락을 넣거나 욕실의 습기·온도에 노출하면, 오염된 제품이 피부염·눈 감염을 일으킬 수 있습니다. FDA도 보존 시스템이 충분하지 않으면 미생물 오염 위험이 커진다고 안내합니다."
+    },
+    {
+     "heading": "무알코올이 항상 순한 것은 아니다",
+     "text": "알코올은 용매·보존 보조·청량감을 위해 쓰이고, 고농도에서는 건조·자극을 일으킬 수 있습니다. 그러나 ‘알코올 프리’ 제품이 알레르기·자극이 더 적다는 뜻은 아니며, 대신 쓰이는 향료·에센셜오일·대체 보존제가 자극 원인이 될 수 있습니다. 민감성 피부는 ‘무알코올’ 라벨보다 전성분과 패치 테스트가 더 중요합니다."
+    }
+   ],
+   "adTraps": [
+    {
+     "quote": "“100% 무방부제라 아기·민감성 피부에도 안전”",
+     "why": "보존제가 없다는 사실은 안전 보증이 아니라 오염 취약성을 뜻할 수 있습니다. ‘무방부제’ 제품도 개봉 후 사용 기한·용기 위생을 지켜야 합니다."
+    },
+    {
+     "quote": "“알코올 없는 제품이라 자극 0%”",
+     "why": "알코올을 뺀 제품에도 향료·에센셜오일·산 성분·보존제가 들어갈 수 있습니다. 자극은 ‘알코올 유무’가 아니라 전체 조성과 피부 상태에 따라 결정됩니다."
+    },
+    {
+     "quote": "“천연 보존제만 써서 더 안전해요”",
+     "why": "천연·식물 유래 보존제도 알레르기·접촉성 피부염을 일으킬 수 있고, 항균 스펙트럼이 합성 보존제보다 좁아 제품에 따라 오염 위험이 커질 수 있습니다."
+    }
+   ],
+   "checklist": [
+    "전성분표에서 보존 시스템과 향료·에센셜오일·알코올 유무를 확인합니다.",
+    "에어리스·튜브·펌프형 등 손이 내용물에 닿지 않는 용기를 고릅니다.",
+    "스파출라·클린 손을 사용하고, 제품에 물을 타거나 화장실 습기 찬 곳에 두지 않습니다.",
+    "개봉 후 사용 기간을 지키고, 색·냄새·질감이 변하면 버립니다.",
+    "민감성 피부는 ‘무방부제·무알코올’ 문구보다 팔 안쪽 패치 테스트를 합니다."
+   ],
+   "sources": [
+    {
+     "label": "FDA – Microbiological Safety and Cosmetics",
+     "url": "https://www.fda.gov/cosmetics/potential-contaminants-cosmetics/microbiological-safety-and-cosmetics"
+    },
+    {
+     "label": "FDA – \"Alcohol Free\"",
+     "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-claims/alcohol-free"
+    },
+    {
+     "label": "PubMed – Cosmetics Preservation: A Review on Present Strategies (Molecules 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29958439/"
+    },
+    {
+     "label": "PubMed – Microbial contamination and preservative efficacy of topical creams (J Clin Pharm Ther 1994)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8188790/"
+    },
+    {
+     "label": "PubMed – Controversy around parabens: Alternative strategies for preservative use in cosmetics and personal care products (Environ Res 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33221305/"
+    },
+    {
+     "label": "PubMed – Development of a standardized method to evaluate the protective efficiency of cosmetic packaging against microbial contamination (AMB Express 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32333203/"
+    }
+   ],
+   "publishedAt": "2026-12-21",
+   "tags": [
+    "무방부제",
+    "무알코올",
+    "미생물 오염",
+    "보존제",
+    "화장품"
+   ]
+  },
+  {
+   "id": "expert_label_claims",
+   "num": 23,
+   "title": "“의사·약사 개발·추천 마크” — 전문가 라벨이 과학적 근거를 대신할 수 없는 이유",
+   "myth": "의사·약사가 개발했거나 추천하면 안전성과 효능이 검증된 제품이다",
+   "verdictBadge": "오해",
+   "level": "moderate",
+   "conclusion": "전문가가 개발·추천에 참여했다는 사실은 제품 선택에 참고가 될 수 있지만, 효능·안전성의 과학적 증거를 대신하지 못합니다. 화장품·건강기능식품에는 ‘의사·약사 개발 마크’를 인증하는 공통 기준이 없고, ‘병원에서 판매’도 규제 승인을 뜻하지 않습니다. 제품의 활성 성분·농도·사람 대상 임상 결과·허가 번호를 확인하는 것이 훨씬 중요합니다.",
+   "science": [
+    {
+     "heading": "전문가 라벨은 규제 승인이 아니다",
+     "text": "미국 FDA는 화장품의 ‘cosmeceutical(코스메슈티컬)’이라는 용어를 법적으로 인정하지 않으며, 화장품 표시·광고가 질병 치료나 신체 구조·기능을 바꾼다고 주장하면 의약품으로 규제합니다. 즉 ‘의사·약사 개발’ 마크나 병원 판매는 허가·심사를 통과했다는 증거가 아닙니다. 국내 건강기능식품도 ‘의약품 개발’ 문구가 아니라 식약처의 기능성 원료 인정·건강기능식품 인증 마크를 확인해야 합니다."
+    },
+    {
+     "heading": "전문가 이미지는 신뢰를 과대 평가하게 만든다",
+     "text": "직접소비자광고(DTCA) 연구와 제품 보증인(endorser) 연구는 전문가·의사 이미지가 소비자의 태도와 신뢰도를 높이는 효과를 보여 줍니다. 그러나 추천인의 전문성은 제조사의 임상 데이터·성분 함량·순도와 별개이며, ‘전문가가 말했으니 사실’이라고 받아들이면 과장 광고에 취약해집니다. FDA의 건강 사기(health fraud) 경고도 ‘전문가 추천·개인 성공담’을 대표적 위험 신호로 꼽습니다."
+    },
+    {
+     "heading": "무엇을 확인해야 하나",
+     "text": "제품을 고를 때는 ① 활성 성분 이름과 1회 함량, ② 해당 성분·제품의 사람 대상 임상 연구 유무와 결과 크기, ③ 국내 허가·신고 번호(건강기능식품 인증, 의약품 품목 허가 등), ④ 제조원·원료 시험성적서, ⑤ 나와 상호작용할 약·질환 여부를 확인합니다. 전문가 마크는 이 다섯 가지를 대체할 수 없습니다."
+    }
+   ],
+   "adTraps": [
+    {
+     "quote": "“의사가 직접 개발한 영양제라 믿어도 돼요”",
+     "why": "개발 참여는 효능·안전성 임상을 뜻하지 않습니다. 성분 함량과 사람 대상 연구, 허가 여부를 별도로 확인해야 합니다."
+    },
+    {
+     "quote": "“약사 추천 제품이니 약효가 보장돼요”",
+     "why": "약사 추천은 개인 의견일 수 있고, 건강기능식품은 질병 치료를 목적으로 한 의약품이 아닙니다. ‘효능 보장’ 표현 자체가 과장입니다."
+    },
+    {
+     "quote": "“병원에서 파는 제품이라 검증됐어요”",
+     "why": "병원·클리닉 판매는 유통 경로일 뿐, 규제 기관의 효능·안전성 승인을 의미하지 않습니다. 같은 성분의 일반 제품과 근거·가격을 비교해 보세요."
+    }
+   ],
+   "checklist": [
+    "‘의사·약사 개발·추천’ 마크보다 전성분·활성 성분 농도·1회 함량을 확인합니다.",
+    "국내 허가·신고 번호(건강기능식품 인증, 의약품 허가)와 기능성 원료 표시를 확인합니다.",
+    "질병 치료를 암시하는 문구가 있으면 의약품이 아닌지 의심하고 식약처·FDA 정보를 찾아봅니다.",
+    "사람 대상 임상 연구가 있는지, 연구 규모·기간·후원사는 누구인지 확인합니다.",
+    "복용 중인 약·질환이 있으면 마크 대신 의사·약사에게 직접 상호작용을 상담합니다."
+   ],
+   "sources": [
+    {
+     "label": "FDA – Cosmetics Labeling Claims",
+     "url": "https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims"
+    },
+    {
+     "label": "FDA – \"Cosmeceutical\"",
+     "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-claims/cosmeceutical"
+    },
+    {
+     "label": "FDA – Health Fraud Scams",
+     "url": "https://www.fda.gov/consumers/health-fraud-scams"
+    },
+    {
+     "label": "PubMed – A review of DTCA techniques: Appraising their success and potential impact on medication users (Res Social Adm Pharm 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28434919/"
+    },
+    {
+     "label": "PubMed – Disease-specific direct-to-consumer advertising of pharmaceuticals: An examination of endorser type and gender effects on consumers' attitudes and behaviors (Res Social Adm Pharm 2015)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25797861/"
+    },
+    {
+     "label": "PubMed – Health-related claims in food supplements endorsements: a content analysis from the perspective of EU regulation (Public Health 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33341278/"
+    }
+   ],
+   "publishedAt": "2026-12-21",
+   "tags": [
+    "전문가 추천",
+    "의사·약사 마크",
+    "광고",
+    "건강기능식품"
+   ]
+  },
+  {
+   "id": "pregnancy_supplements_safety",
+   "num": 24,
+   "title": "“임신·수유 중 영양제, 많이 먹을수록 좋다?” — 비타민 A·요오드·허브 주의점",
+   "myth": "임신 중에는 영양제를 여러 개 고용량으로 먹을수록 아이에게 좋다",
+   "verdictBadge": "위험한 오해",
+   "level": "high",
+   "conclusion": "임신 중에는 엽산·철분·요오드·DHA 등 필요량이 늘어나는 영양소가 있지만, ‘많을수록 좋다’는 원칙은 위험합니다. 특히 동물성(레티놀) 비타민 A 고용량은 기형 유발 위험이 있고, 요오드 과잉도 갑상선 기능 이상을 일으킬 수 있습니다. 허브·복합 보충제는 임신 안전성 데이터가 대부분 부족합니다. 임신 준비~수유기에는 산부인과에서 권하는 임산부용 종합비타민을 중심으로, 중복 성분을 합산해 총량을 관리해야 합니다.",
+   "science": [
+    {
+     "heading": "비타민 A: 결핍과 과잉 사이가 좁다",
+     "text": "비타민 A는 태아 발달에 필요하지만, 레티놀 같은 동물성(전구형) 비타민 A를 하루 3,000 µg RAE 이상 고용량으로 복용하면 기형(두개·심장·신경계) 위험이 커진다고 알려져 있습니다. 베타카로틴은 전환 조절이 있어 독성이 낮은 편이지만, ‘비타민 A’ 표시만 보고 여러 제품을 겹쳐 먹으면 총량이 UL을 넘을 수 있습니다. 임신 중에는 처방 없이 레티놀 고용량 보충제·이소트레티노인 계열 약을 쓰지 않습니다."
+    },
+    {
+     "heading": "요오드: 부족도 과잉도 문제",
+     "text": "요오드는 태아 뇌 발달과 갑상선 호르몬 합성에 필수이며, 임신 중 필요량은 비임신 성인보다 높아집니다. 그러나 요오드 과잉도 일시적 갑상선 기능 저하·항진을 일으킬 수 있고, 다시마·미역 같은 해조류 보충제는 제품별 요오드 함량이 수천 µg까지 크게 달라 주의가 필요합니다. 임산부용 종합비타민의 요오드 양과 식사·김·미역 섭취를 함께 고려해야 합니다."
+    },
+    {
+     "heading": "허브·고용량 보충제는 데이터가 부족하다",
+     "text": "임신·수유부를 대상으로 안전성을 검증한 허브 보충제는 극소수입니다. 인삼·마늘·은행잎·세인트존스워트 등은 약물 상호작용이나 출혈·자궁 수축 우려가 제기되며, ‘천연’이라는 이유로 안전이 보장되지 않습니다. 여러 종합비타민·단일 영양제·허브를 동시에 먹으면 같은 성분(비타민 A·D·E·철·아연·요오드)이 중복되어 UL을 넘기기 쉽습니다."
+    }
+   ],
+   "adTraps": [
+    {
+     "quote": "“임신 중에는 비타민 A를 고용량으로 먹어야 아이 눈이 좋아져요”",
+     "why": "동물성 비타민 A(레티놀) 고용량은 기형 위험이 있어 임신 중에는 UL을 넘기지 않도록 주의합니다. ‘고용량 = 좋은 것’은 위험한 오해입니다."
+    },
+    {
+     "quote": "“요오드·해조류를 많이 먹을수록 아이 뇌에 좋아요”",
+     "why": "요오드는 부족과 과잉 모두 갑상선에 해로울 수 있습니다. 해조류 보충제의 요오드 함량은 제품마다 크게 달라 총량 관리가 필요합니다."
+    },
+    {
+     "quote": "“천연 허브라 임산부도 안심하고 먹어요”",
+     "why": "임신·수유 중 허브의 안전성 데이터는 대부분 부족하며, 일부 허브는 자궁 수축·출혈·약물 상호작용 위험이 있습니다. 의료진 상담 없이 복용하지 마세요."
+    }
+   ],
+   "checklist": [
+    "산부인과에서 권하는 임산부용 종합비타민 1종을 중심으로 복용하고, 다른 제품과 성분을 합산합니다.",
+    "동물성 비타민 A(레티놀) 함량을 확인해 하루 3,000 µg RAE를 넘지 않도록 합니다.",
+    "요오드 보충제·해조류 제품은 함량(µg)을 확인하고, 갑상선 질환이 있으면 의사와 상담합니다.",
+    "허브·고용량 단일 영양제는 의료진의 승인 없이 시작하지 않습니다.",
+    "복용 중인 모든 영양제·약을 산부인과 및 소아과에 목록으로 알려 줍니다."
+   ],
+   "sources": [
+    {
+     "label": "NIH ODS – Vitamin A Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+    },
+    {
+     "label": "NIH ODS – Iodine Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
+    },
+    {
+     "label": "PubMed – Vitamin A and Pregnancy: A Narrative Review (Nutrients 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30909386/"
+    },
+    {
+     "label": "PubMed – Vitamin A in pregnancy: requirements and safety limits (Am J Clin Nutr 2000)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10799410/"
+    },
+    {
+     "label": "PubMed – Iodine Deficiency and Supplementation in Pregnancy (Clin Obstet Gynecol 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30829881/"
+    },
+    {
+     "label": "PubMed – Iodine status and supplementation in pregnancy: an overview of the evidence provided by meta-analyses (Rev Endocr Metab Disord 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36227457/"
+    },
+    {
+     "label": "PubMed – Safety and efficacy of supplements in pregnancy (Nutr Rev 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31925443/"
+    }
+   ],
+   "publishedAt": "2026-12-21",
+   "tags": [
+    "임신",
+    "수유",
+    "비타민 A",
+    "요오드",
+    "허브"
+   ]
+  },
+  {
+   "id": "supplement_timing",
+   "num": 25,
+   "title": "“공복 vs 식후 vs 자기 전” — 흡수율 차이보다 중요한 복용 지속성과 위장 부작용",
+   "myth": "영양제는 흡수율이 가장 높은 특정 시간에 정확히 먹어야만 효과가 난다",
+   "verdictBadge": "부분 사실",
+   "level": "moderate",
+   "conclusion": "복용 시간이 정말 중요한 경우(갑상선약은 공복, 철분은 비타민 C와 함께·차와 분리, 지용성 비타민은 식사와 함께)가 있지만, 대부분의 영양제는 ‘정해진 시간’보다 ‘꾸준히 먹기’와 ‘위장 부작용 최소화’가 효과를 좌우합니다. 공복 복용이 흡수를 조금 높일 수 있어도 메스꺼움·속쓰림으로 중단하게 되면 오히려 손해입니다. 제품 라벨·의사 지시를 따르고, 나에게 맞는 루틴을 만드는 것이 최선입니다.",
+   "science": [
+    {
+     "heading": "약물·영양소별로 진짜 중요한 타이밍이 있다",
+     "text": "레보티록신(갑상선약)은 공복에 복용하고 식사·커피를 30~60분 뒤에 하는 것이 흡수에 유리하며, 복용 시간에 따라 TSH 수치가 달라진다는 연구가 있습니다. 철분은 공복 흡수가 좋지만 위장 불편이 흔해 식후 복용하며, 비타민 C는 흡수를 돕고 차·커피·칼슘 보충제는 흡수를 방해합니다. 지용성 비타민(A·D·E·K)과 오메가-3는 지방이 있는 식사와 함께 먹으면 흡수가 좋아집니다."
+    },
+    {
+     "heading": "꾸준한 복용(지속성)이 가장 큰 변수",
+     "text": "영양제 효과를 본 임상 연구들은 대개 수주~수개월 동안 매일 복용했을 때의 결과입니다. 흡수율을 10~20% 높이기 위해 공복에 먹다가 메스꺼움·속쓰림으로 일주일 만에 중단하는 것이, 식후에 편하게 먹고 3개월을 꾸준히 먹는 것보다 훨씬 불리합니다. 알림·식사 루틴에 붙이기·휴대용 용기 등으로 지속 가능한 시간을 만드는 게 핵심입니다."
+    },
+    {
+     "heading": "위장 부작용을 줄이는 복용법",
+     "text": "아연·철분·마그네슘 일부 제형은 공복에 먹으면 메스꺼움·복통·묽은 변을 일으키기 쉽고, 칼슘 탄산염은 위산이 필요한 식후 복용이 좋습니다. 유산균은 제품별 내산성 차이가 커 ‘공복이 항상 낫다’고 단정하기 어렵습니다. 카페인·자극 성분이 있는 제품은 늦은 오후 이후 복용을 피해 수면을 지키는 것이 좋습니다."
+    }
+   ],
+   "adTraps": [
+    {
+     "quote": "“공복에 먹어야 흡수율 100%, 식후에는 효과 없음”",
+     "why": "흡수율은 성분·제형·식사에 따라 달라 일률적이지 않습니다. 공복 복용이 위장 불편으로 지속을 방해하면 오히려 손해입니다."
+    },
+    {
+     "quote": "“자기 전에 먹으면 수면·회복이 두 배”",
+     "why": "마그네슘 등 일부 성분은 이완에 도움이 될 수 있으나, 제품·성분별 근거가 다르고 카페인·각성 성분이 있으면 수면을 방해합니다."
+    },
+    {
+     "quote": "“같이 먹으면 다 흡수 안 되니 절대 섞지 마세요”",
+     "why": "상호 간섭이 중요한 조합(철분-칼슘·차, 갑상선약-칼슘 등)은 있으나, 대부분은 시간 간격이나 식사와의 조합으로 해결됩니다. 모든 영양제를 따로 먹을 필요는 없습니다."
+    }
+   ],
+   "checklist": [
+    "제품 라벨의 복용법(공복·식후·식사와 함께)과 주의사항을 먼저 확인합니다.",
+    "갑상선약은 공복 30~60분 후 식사, 철분은 차·커피·칼슘과 1~2시간 간격을 둡니다.",
+    "비타민 D·E·K·오메가-3는 지방이 있는 식사와 함께 먹습니다.",
+    "아연·철분을 공복에 먹고 메스꺼우면 식후로 바꿔 지속성을 우선합니다.",
+    "복용 시간을 식사·양치·취침 루틴에 붙여 매일 같은 시간에 먹는 습관을 만듭니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Iron Deficiency in Adults: A Review (JAMA 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40159291/"
+    },
+    {
+     "label": "PubMed – Iron Absorption: Factors, Limitations, and Improvement Methods (ACS Omega 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35755397/"
+    },
+    {
+     "label": "PubMed – Iron bioavailability and dietary reference values (Am J Clin Nutr 2010)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20200263/"
+    },
+    {
+     "label": "PubMed – Timing of levothyroxine administration affects serum thyrotropin concentration (J Clin Endocrinol Metab 2009)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19584184/"
+    },
+    {
+     "label": "PubMed – Effect of timing of levothyroxine administration on the treatment of hypothyroidism: a three-period crossover randomized study (Endocrine 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30043093/"
+    },
+    {
+     "label": "NIH ODS – Iron Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+    }
+   ],
+   "publishedAt": "2026-12-21",
+   "tags": [
+    "복용 시간",
+    "흡수율",
+    "공복",
+    "식후",
+    "지속성"
+   ]
+  },
+  {
+   "id": "blind_test_98_satisfaction",
+   "num": 26,
+   "title": "“블라인드 테스트 만족도 98%” — 소비자 설문 마케팅 수치 읽는 법",
+   "myth": "블라인드 테스트에서 98%가 만족했으면 누구에게나 효과가 검증된 것이다",
+   "verdictBadge": "대체로 오해",
+   "level": "moderate",
+   "conclusion": "‘만족도 98%’는 효능 시험이 아니라 소비자 설문 결과입니다. 몇 명에게 물었는지, 누가 참여했는지(자발적 참여·브랜드 팬), 무엇을 평가했는지(사용감·향·가격 대비 만족 vs 실제 효과), 비교 대상은 무엇인지에 따라 숫자는 쉽게 달라집니다. ‘블라인드’라는 말도 무작위·위약 대조를 뜻하지 않습니다. 제품의 효과를 판단하려면 표본 수·대조군·측정 지표·실시 기관을 확인해야 합니다.",
+   "science": [
+    {
+     "heading": "표본이 편향되면 숫자는 커진다",
+     "text": "설문은 응답자가 스스로 참여하는 경우가 많아, 관심이 많거나 제품을 좋아하는 사람이 더 많이 응답합니다. 무응답·자기선택 편향은 만족도·응답률을 실제보다 높이거나 낮출 수 있으며, 설문 방법(온라인·종이·대면)과 대상 특성에 따라 결과가 달라진다는 연구도 있습니다. ‘98%’를 해석하려면 전체 대상자 수와 응답률, 참여 경로를 먼저 봐야 합니다."
+    },
+    {
+     "heading": "만족도는 효과와 다른 지표다",
+     "text": "소비자 만족은 향·발림성·가격·기대·브랜드 이미지·플라시보 효과까지 합친 주관적 평가입니다. 영양제·화장품의 효능을 주장하려면 사람 대상 임상에서 객관적 지표(증상 점수·혈중 농도·피부 측정 등)가 대조군과 유의하게 달라졌는지를 제시해야 합니다. ‘만족도 98%’는 ‘임상 효과 98%’와 같은 말이 아닙니다."
+    },
+    {
+     "heading": "블라인드의 범위를 확인해야 한다",
+     "text": "임상시험에서 ‘블라인드’는 참가자나 평가자가 어떤 제품을 썼는지 모르게 하는 것을 뜻하지만, 어떤 제품과 비교했는지(위약·비히클·기존 제품), 무작위 배정·이중맹검 여부는 별개입니다. ‘블라인드 테스트’라고만 쓰고 대조군·무작위·사전 등록이 없으면 마케팅 표현일 가능성이 큽니다."
+    }
+   ],
+   "adTraps": [
+    {
+     "quote": "“98% 만족 = 98% 효과”",
+     "why": "만족도는 주관적 설문 결과이고 효과 측정치가 아닙니다. ‘만족’의 정의와 질문 문항, 표본 수를 확인해야 합니다."
+    },
+    {
+     "quote": "“피부과 전문의 감수 블라인드 테스트”",
+     "why": "‘감수’가 결과의 독립성·통계적 유의성을 보장하지 않습니다. 누가 시험을 설계·분석했는지, 대조군이 있었는지가 더 중요합니다."
+    },
+    {
+     "quote": "“10명 중 9명이 추천했어요”",
+     "why": "10명 규모의 결과는 우연일 수 있고, 참여자가 직원·지인·제품 팬이면 대표성이 없습니다. 표본 수·모집 방법을 확인하세요."
+    }
+   ],
+   "checklist": [
+    "설문·시험에 참여한 사람 수(N)와 모집 방법(무작위·자발적)을 확인합니다.",
+    "비교 대상(위약·무작위·대조군)이 있었는지, ‘블라인드’가 단일·이중인지 확인합니다.",
+    "‘만족’이 무엇을 평가한 것인지(향·발림성 vs 객관적 효과) 질문 문항을 봅니다.",
+    "실시·분석 기관이 제조사와 독립적인지, 연구 결과가 공개됐는지 확인합니다.",
+    "수치는 ‘참고’로만 보고, 효과 주장은 동료심사 논문·공식 기관 자료로 확인합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Consumer perceptions of nutrition and health claims (Appetite 2007)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17157958/"
+    },
+    {
+     "label": "PubMed – Hospital Consumer Assessment of Healthcare Providers and Systems survey response rates are significantly affected by patient characteristics and postoperative outcomes for patients undergoing primary total knee arthroplasty (PLoS One 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34582475/"
+    },
+    {
+     "label": "PubMed – Bias in product availability estimates from contraceptive outlet surveys: Evidence from the Consumer's Market for Family Planning (CM4FP) study (PLoS One 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36040979/"
+    },
+    {
+     "label": "PubMed – A review of DTCA techniques: Appraising their success and potential impact on medication users (Res Social Adm Pharm 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28434919/"
+    }
+   ],
+   "publishedAt": "2026-12-21",
+   "tags": [
+    "블라인드 테스트",
+    "만족도",
+    "설문",
+    "마케팅 수치"
    ]
   }
  ],
