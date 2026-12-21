@@ -121,7 +121,7 @@ work/label-lab/
 │   ├── fetch_official_data.py # v2.0~v2.1 공식 API 수집 스크립트 — 화장품 원료·사용제한·건기식 원료·e약은요 (내부 빌드 도구 · 배포 제외, 키는 환경변수로만)
 │   ├── daily_factcheck.py     # v2.1 매일 1편 자동 발행 (파이썬 표준 라이브러리 전용 · PubMed E-utilities + Gemini · GEMINI_API_KEY 없으면 exit 0 skip · 429/401/403 재시도 0회)
 │   ├── build_workflow.py      # v2.1 workflows/daily_factcheck.yml 복붙용 예시 생성기 (내부 도구)
-│   ├── smoke_playwright.py    # Playwright 전수 검수 559건 + 스크린샷
+│   ├── smoke_playwright.py    # Playwright 전수 검수 648건 + 스크린샷
 │   └── run_qa.sh              # 빌드→검증→QA→스크린샷 한 번에
 ├── workflows/
 │   └── daily_factcheck.yml    # (배포 제외) GitHub Actions 복붙용 예시 — 저장소 .github/workflows/ 로 올리고 GitHub Secrets(GEMINI_API_KEY)에 smartlabellab 전용 무료 키를 넣으면 활성화
@@ -451,7 +451,7 @@ work/label-lab/
 | v3.0 🔍 팩트체크 확장 | **+40건** (광고·효과 +10 · 찬반 논쟁 +20 · 검증 저널 +10) → **총 360건** · 종류 탭 360/83/191/86 · 신규 PMID 547개 esummary 547/547 · 비PubMed URL 112/112 HTTP 200 · 전체 페이지네이션 12→24→…→360 |
 | v3.1 🔍 팩트체크 확장 | **+40건** (광고·효과 +10 · 찬반 논쟁 +20 · 검증 저널 +10) → **총 400건** · 종류 탭 400/93/211/96 · 신규 PMID 522개 esummary 522/522 · 비PubMed URL 153/153 HTTP 200 · 전체 페이지네이션 12→24→…→400 |
 | 데이터 검증 | **35,324건 검사 · 0 errors · 0 warnings** (v3.1 팩트체크 400건·신규 ID 40건·출처 검사 포함) |
-| Playwright 검수 | **v3.1 전수 PASS** (PC 1440 + 모바일 390 · 콘솔 오류 0 · 가로 넘침 0 · v3.1 신규 모달 4종·검사 포함) |
+| Playwright 검수 | **648 / 648 PASS** (PC 1440 + 모바일 390 · 콘솔 오류 0 · 가로 넘침 0 · v3.1 신규 모달 4종·검사 포함) |
 | 공식 출처 URL | 성분·룰·영양소·CYP·제형·논쟁·저널 전 항목 포함 (NIH ODS, FDA, NCCIH, PubMed, EFSA, DailyMed, 보건복지부 KDRIs 등) |
 
 ---
