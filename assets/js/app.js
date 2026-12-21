@@ -1920,8 +1920,8 @@
   }
   function fcFieldOfJournal(a) {
     var tags = a.tags || [];
-    if (tags.indexOf('피부과 테스트') >= 0 || tags.indexOf('저자극') >= 0) return 'cosmetic';
-    if (tags.indexOf('비타민') >= 0 || tags.indexOf('엽산') >= 0 || tags.indexOf('활성형') >= 0) return 'supplement';
+    if (tags.some(function (t) { return ['피부과 테스트', '저자극', '비건', '자외선', '화장품', '피부'].indexOf(t) >= 0; })) return 'cosmetic';
+    if (tags.some(function (t) { return ['비타민', '엽산', '활성형', '영양제', '건강기능식품', '의약품', '식약처'].indexOf(t) >= 0; })) return 'supplement';
     return 'common';
   }
   function debateMatchesQuery(d, q) {
