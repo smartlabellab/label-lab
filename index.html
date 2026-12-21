@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E4E4A">
   <title>라벨 랩 · LABEL LAB — 약·영양제·스킨케어 자동 스케줄 & 상호작용 체크</title>
-  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. v2.0 식약처 화장품 원료성분 ~22,000건·사용제한 원료·식품안전나라 건강기능식품 원료 공식 사전과 전성분 복붙 파서·Open Beauty Facts 제품검색 추가. 모든 기록은 내 브라우저에만 저장됩니다.">
+  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. v2.1 통합 팩트체크(🔍)·국내 의약품 e약은요 검색·미국 직구 영양제(NIH DSLD) 검색·사진으로 전성분 읽기(브라우저 내 무료 OCR)·내 제품 등록과 식약처 공식 사전을 담았습니다. 모든 기록은 내 브라우저에만 저장됩니다.">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -47,24 +47,16 @@
         <span class="tab-label"><b>성분 백과</b><small>7대 분류·226종 성분</small></span>
       </button>
       <button class="tab" role="tab" id="tabbtn-factcheck" aria-controls="tab-factcheck" aria-selected="false" data-tab="factcheck">
-        <span class="tab-icon" aria-hidden="true">🔬</span>
-        <span class="tab-label"><b>진짜 효과 있을까?</b><small>근거·흡수율·제형 팩트체크</small></span>
+        <span class="tab-icon" aria-hidden="true">🔍</span>
+        <span class="tab-label"><b>팩트체크</b><small>광고·효과·논쟁·저널 통합</small></span>
       </button>
       <button class="tab" role="tab" id="tabbtn-formulations" aria-controls="tab-formulations" aria-selected="false" data-tab="formulations">
         <span class="tab-icon" aria-hidden="true">⚗️</span>
         <span class="tab-label"><b>제형 기술 백과</b><small>리포좀·나노·서방형 12종</small></span>
       </button>
-      <button class="tab" role="tab" id="tabbtn-debates" aria-controls="tab-debates" aria-selected="false" data-tab="debates">
-        <span class="tab-icon" aria-hidden="true">⚖️</span>
-        <span class="tab-label"><b>논쟁 &amp; 검증</b><small>9단계 과학 논쟁 33건</small></span>
-      </button>
-      <button class="tab" role="tab" id="tabbtn-journal" aria-controls="tab-journal" aria-selected="false" data-tab="journal">
-        <span class="tab-icon" aria-hidden="true">📰</span>
-        <span class="tab-label"><b>검증 저널</b><small>상식·광고 문구 12편</small></span>
-      </button>
       <button class="tab" role="tab" id="tabbtn-official" aria-controls="tab-official" aria-selected="false" data-tab="official">
         <span class="tab-icon" aria-hidden="true">📚</span>
-        <span class="tab-label"><b>공식 전체 사전</b><small>식약처·식품안전나라 원료 전체</small></span>
+        <span class="tab-label"><b>공식 전체 사전</b><small>식약처·e약은요·NIH DSLD·내 제품</small></span>
       </button>
     </nav>
 
@@ -78,8 +70,8 @@
           </div>
           <div class="panel-actions">
             <button class="btn primary" id="btn-example" type="button">✨ 예시 루틴 불러오기</button>
-            <button class="btn ghost" id="btn-backup" type="button">⬇ JSON 백업</button>
-            <label class="btn ghost" for="file-restore">⬆ JSON 복원<input id="file-restore" type="file" accept="application/json,.json" hidden></label>
+            <button class="btn ghost" id="btn-backup" type="button" title="폰을 바꾸거나 기기를 옮길 때 백업 파일(.json)로 저장해 두면 안전해요">⬇ 내 기록 백업</button>
+            <label class="btn ghost" for="file-restore" title="내 기록 백업 파일(.json)을 불러와 복구해요">⬆ 기록 불러오기<input id="file-restore" type="file" accept="application/json,.json" hidden></label>
             <button class="btn danger-ghost" id="btn-reset" type="button">초기화</button>
           </div>
         </div>
@@ -130,7 +122,7 @@
                 <span class="hint">함량을 바꾸면 영양소 %에 바로 반영됩니다.</span>
               </div>
               <div class="routine-list" id="routine-list"></div>
-              <p class="privacy-note">🔒 모든 기록은 이 브라우저(localStorage)에만 저장됩니다. JSON 백업·복원으로 다른 기기에 옮길 수 있어요.</p>
+              <p class="privacy-note">🔒 모든 기록은 이 브라우저(localStorage)에만 저장됩니다. <b>⬇ 내 기록 백업</b>으로 백업 파일을 만들어 두고, 폰을 바꾸거나 다른 기기에서 <b>⬆ 기록 불러오기</b>로 그대로 옮길 수 있어요.</p>
             </div>
           </div>
 
@@ -282,12 +274,12 @@
         <div id="enc-empty" class="empty-state" hidden>검색 결과가 없어요. 다른 검색어나 필터를 사용해 다시 찾아보세요.</div>
       </section>
 
-      <!-- ───────────── 5. 진짜 효과 있을까? ───────────── -->
+      <!-- ───────────── 5. 🔍 팩트체크 (v2.1 통합: 광고·효과 + 찬반 논쟁 + 최신 저널 + 매일 1편) ───────────── -->
       <section class="tab-panel" id="tab-factcheck" role="tabpanel" aria-labelledby="tabbtn-factcheck">
         <div class="panel-head">
           <div>
-            <h2>🔬 진짜 효과 있을까?</h2>
-            <p class="panel-sub">광고 문구를 공식 기관·동료심사 논문으로 검증합니다. 실시간 검색과 근거 수준 필터로 원하는 팩트체크를 바로 찾아보세요.</p>
+            <h2>🔍 팩트체크</h2>
+            <p class="panel-sub">광고·효과 팩트체크 · 찬반 논쟁(9단계) · 최신 검증 저널을 한 곳에서 찾아봅니다. PubMed·FDA·NIH 등 공식 출처 기반이며, 매일 1편 자동 발행 피드가 준비되면 이 맨 위에 최신순으로 추가됩니다.</p>
           </div>
           <div class="enc-count" id="fc-count"></div>
         </div>
@@ -295,17 +287,57 @@
         <div class="card fc-search-card" role="search">
           <div class="fc-search-row">
             <div class="search-wrap fc-search-wrap">
-              <input class="search-input" id="fc-search" type="search" autocomplete="off" placeholder="성분명·영문명·광고 문구·제형 키워드 검색 (예: 콜라겐, 설하, 마그네슘 오일, 흡수율)" aria-label="진짜 효과 있을까? 실시간 검색">
+              <input class="search-input" id="fc-search" type="search" autocomplete="off" placeholder="통합 검색 — 성분명·영문명·광고 문구·논쟁·저널 키워드 (예: 콜라겐, 설하, 멜라토닌, 흡수율)" aria-label="팩트체크 통합 검색">
             </div>
             <button class="btn tiny ghost fc-clear-btn" id="fc-search-clear" type="button" hidden>✕ 지우기</button>
           </div>
-          <div class="fc-search-meta"><span class="fc-live-count" id="fc-live-count" aria-live="polite">7건 표시</span><span class="fc-search-hint">성분명 · 영문명 · 광고 문구 · 제형 · 판정 요약 · 주의사항을 한 번에 검색합니다</span></div>
+          <div class="fc-kind" id="fc-kind" role="group" aria-label="팩트체크 종류 필터"></div>
+          <div class="fc-search-meta"><span class="fc-live-count" id="fc-live-count" aria-live="polite">불러오는 중…</span><span class="fc-search-hint">성분명 · 영문명 · 광고 문구 · 제형 · 판정 요약 · 9단계 논쟁 · 저널 · 매일 피드를 한 번에 검색합니다</span></div>
         </div>
-        <div class="fc-filter" id="fc-filter" role="group" aria-label="근거 수준 필터"></div>
-        <div class="fc-grid" id="fc-grid"></div>
+        <div class="fc-level-row">
+          <span class="chip-row-label">근거 등급</span>
+          <div class="fc-filter" id="fc-level" role="group" aria-label="근거 등급 필터"></div>
+          <button type="button" class="chip mini fc-reset-chip" data-fc-reset="1" id="fc-reset">↺ 필터 초기화</button>
+        </div>
+
+        <!-- 매일 1편 · 최신 논문 팩트체크 피드 (data/factcheck-feed.json 있을 때만 표시) -->
+        <div id="fc-feed-sec" class="fc-section fc-feed-sec" hidden>
+          <div class="fc-sec-head"><h3>📡 매일 1편 · 최신 논문 팩트체크</h3><span class="fc-sec-count" id="fc-feed-count"></span></div>
+          <div id="fc-feed" class="fc-feed-list"></div>
+        </div>
+
+        <!-- 🔥 광고·효과 팩트체크 -->
+        <div class="fc-section" id="fc-sec-ad" data-fc-section="ad">
+          <div class="fc-sec-head"><h3>🔥 광고·효과 팩트체크</h3><span class="fc-sec-count" id="fc-ad-count"></span></div>
+          <div class="fc-grid" id="fc-grid"></div>
+        </div>
+
+        <!-- ⚖️ 찬반 논쟁 9단계 -->
+        <div class="fc-section" id="fc-sec-debate" data-fc-section="debate">
+          <div class="fc-sec-head"><h3>⚖️ 찬반 논쟁 · 9단계 검증</h3><span class="fc-sec-count" id="debate-count"></span></div>
+          <div class="card enc-controls fc-sub-controls">
+            <div class="chip-row" id="debate-fields" role="group" aria-label="논쟁 분야 필터"></div>
+            <div class="chip-row small">
+              <button class="chip mini" id="debate-expand-all" type="button">▾ 모두 펼치기</button>
+              <button class="chip mini" id="debate-collapse-all" type="button">▴ 모두 접기</button>
+            </div>
+          </div>
+          <div class="deb-list" id="debate-list"></div>
+          <div id="debate-empty" class="empty-state" hidden>조건에 맞는 논쟁 항목이 없어요. 필터나 검색어를 바꿔 보세요.</div>
+        </div>
+
+        <!-- 📰 최신 검증 저널 -->
+        <div class="fc-section" id="fc-sec-journal" data-fc-section="journal">
+          <div class="fc-sec-head"><h3>📰 최신 검증 저널</h3><span class="fc-sec-count" id="journal-count"></span></div>
+          <div class="journal-note" id="journal-note"></div>
+          <div class="journal-filter" id="journal-tags" role="group" aria-label="저널 태그 필터"></div>
+          <div class="journal-grid" id="journal-grid"></div>
+          <div id="journal-empty" class="empty-state" hidden>선택한 조건의 글이 없어요. 태그나 검색어를 바꿔 보세요.</div>
+        </div>
+        <div id="fc-empty" class="empty-state" hidden>조건에 맞는 팩트체크·논쟁·저널이 없어요. 검색어나 필터를 바꿔 보세요.<br><button type="button" class="chip mini" data-fc-reset="1">↺ 검색·필터 초기화</button></div>
       </section>
 
-      <!-- ───────────── 6. 제형 기술 백과 (v1.3) ───────────── -->
+      <!-- ───────────── 6. 제형 기술 백과 ───────────── -->
       <section class="tab-panel" id="tab-formulations" role="tabpanel" aria-labelledby="tabbtn-formulations">
         <div class="panel-head">
           <div>
@@ -325,52 +357,12 @@
         <div id="form-empty" class="empty-state" hidden>검색 결과가 없어요. 다른 검색어나 카테고리를 선택해 다시 찾아보세요.</div>
       </section>
 
-      <!-- ───────────── 7. 논쟁 & 검증 9단계 (v1.3) ───────────── -->
-      <section class="tab-panel" id="tab-debates" role="tabpanel" aria-labelledby="tabbtn-debates">
-        <div class="panel-head">
-          <div>
-            <h2>⚖️ 논쟁 &amp; 검증</h2>
-            <p class="panel-sub">화장품·영양제 성분을 둘러싼 과학 논쟁을 9단계 표준 포맷으로 정리했습니다. 카드를 펼치면 배경부터 소비자 체크리스트까지 전 단계를 볼 수 있어요.</p>
-          </div>
-          <div class="enc-count" id="debate-count"></div>
-        </div>
-        <div class="card enc-controls">
-          <div class="search-wrap">
-            <input class="search-input" id="debate-search" type="search" autocomplete="off" placeholder="논쟁·성분명 검색 (예: 콜라겐, 레티놀, 멜라토닌, NMN)" aria-label="논쟁 검색">
-          </div>
-          <div class="chip-row" id="debate-fields" role="group" aria-label="분야 필터"></div>
-          <div class="chip-row small">
-            <span class="chip-row-label">근거 수준</span>
-            <div id="debate-levels" class="chip-inline" role="group" aria-label="근거 수준 필터"></div>
-            <button class="chip mini" id="debate-expand-all" type="button">▾ 모두 펼치기</button>
-            <button class="chip mini" id="debate-collapse-all" type="button">▴ 모두 접기</button>
-          </div>
-        </div>
-        <div class="deb-list" id="debate-list"></div>
-        <div id="debate-empty" class="empty-state" hidden>조건에 맞는 논쟁 항목이 없어요. 필터나 검색어를 바꿔 보세요.</div>
-      </section>
-
-      <!-- ───────────── 8. 상식 & 광고 문구 검증 저널 (v1.3) ───────────── -->
-      <section class="tab-panel" id="tab-journal" role="tabpanel" aria-labelledby="tabbtn-journal">
-        <div class="panel-head">
-          <div>
-            <h2>📰 상식 &amp; 광고 문구 검증 저널</h2>
-            <p class="panel-sub">소비자가 자주 속는 상식·광고 문구 12가지를 근거·실험 조건·함정 예시와 체크리스트로 정리한 정적 Evidence Review입니다.</p>
-          </div>
-          <div class="enc-count" id="journal-count"></div>
-        </div>
-        <div class="journal-note" id="journal-note"></div>
-        <div class="journal-filter" id="journal-tags" role="group" aria-label="저널 태그 필터"></div>
-        <div class="journal-grid" id="journal-grid"></div>
-        <div id="journal-empty" class="empty-state" hidden>선택한 태그의 글이 없어요. 다른 태그를 선택해 보세요.</div>
-      </section>
-
-      <!-- ───────────── 9. 📚 공식 전체 사전 (v2.0) ───────────── -->
+      <!-- ───────────── 7. 📚 공식 전체 사전 (v2.1: 화장품·건기식·e약은요·NIH DSLD·내 제품·OBF) ───────────── -->
       <section class="tab-panel" id="tab-official" role="tabpanel" aria-labelledby="tabbtn-official">
         <div class="panel-head">
           <div>
             <h2>📚 공식 전체 사전</h2>
-            <p class="panel-sub">식품의약품안전처 화장품 원료성분·사용제한 원료와 식품안전나라 건강기능식품 기능성 원료를 공식 데이터 그대로 검색합니다. 이 탭을 열거나 전성분 파서를 실행할 때만 데이터를 불러옵니다.</p>
+            <p class="panel-sub">식약처 화장품 원료·사용제한 원료, 식품안전나라 건강기능식품 원료, 식약처 <b>e약은요</b> 국내 의약품, 미국 NIH <b>DSLD</b> 직구 영양제 라벨을 공식 데이터 그대로 검색합니다. 필요한 데이터만 그때그때 불러오고(lazy-load), 내가 등록한 화장품은 이 브라우저에만 저장됩니다.</p>
           </div>
           <div class="enc-count" id="official-count">불러오기 전</div>
         </div>
@@ -381,18 +373,25 @@
         </div>
         <div class="official-error" id="official-error" hidden role="alert"></div>
 
-        <!-- 전성분 복붙 파서 -->
+        <!-- 전성분 복붙 파서 + 사진 OCR -->
         <div class="card cos-parser-card" id="cos-parser-card">
           <div class="card-head wrap">
             <div>
-              <h3 class="card-title">🧴 전성분 복붙 파서 <span class="pill-soft">v2.0</span></h3>
-              <p class="panel-sub small">올리브영·화해·쇼핑몰·제품 뒷면의 전성분을 그대로 붙여넣으면 쉼표·줄바꿈·가운뎃점으로 자동 분리해 ① 라벨 랩 심층 DB(226종) ② 식약처 화장품 공식 사전(~22,000건) ③ 배합금지/제한 원료와 대조합니다. 브라우저 안에서만 처리하며 서버에 저장하지 않습니다.</p>
+              <h3 class="card-title">🧴 전성분 파서 · 📷 사진으로 읽기 <span class="pill-soft">v2.1</span></h3>
+              <p class="panel-sub small">올리브영·화해·쇼핑몰·제품 뒷면의 전성분을 그대로 붙여넣으면 쉼표·줄바꿈·가운뎃점으로 자동 분리해 ① 라벨 랩 심층 DB(226종) ② 식약처 화장품 공식 사전(~22,000건) ③ 배합금지/제한 원료와 대조합니다. 사진 글자 읽기(OCR)는 버튼을 누를 때만 필요한 도구를 받아오며, 사진은 서버로 전송되지 않고 이 기기 브라우저 안에서만 처리됩니다.</p>
             </div>
           </div>
+          <div class="ocr-row">
+            <button class="btn primary" id="ocr-pick-btn" type="button">📷 사진으로 전성분 읽기</button>
+            <input id="ocr-file" type="file" accept="image/*" hidden aria-label="전성분 사진 선택">
+            <div class="ocr-hint">사진은 서버로 보내지 않고 <b>이 기기 브라우저 안에서만</b> 글자를 읽어요(무료·0원). 인식률이 낮으면 아이폰 사진 앱에서 글자를 길게 눌러 복사해 붙여 넣어도 돼요.</div>
+          </div>
+          <div id="ocr-status" class="ocr-status" hidden aria-live="polite"></div>
           <textarea id="cos-parser-text" class="parser-text" rows="5" placeholder="예)&#10;정제수, 글리세린, 나이아신아마이드, 판테놀, 레티놀,&#10;글라이콜릭애씨드, 소듐하이알루로네이트, 향료" aria-label="화장품 전성분 붙여넣기"></textarea>
           <div class="parser-actions">
             <button class="btn primary" id="cos-parser-run" type="button">🔍 전성분 분석하기</button>
             <button class="btn ghost" id="cos-parser-sample" type="button">예시 붙여넣기</button>
+            <button class="btn ghost" id="cos-parser-save" type="button">💾 내 제품에 저장</button>
             <button class="btn ghost" id="cos-parser-clear" type="button">지우기</button>
           </div>
           <div id="cos-parser-summary" class="cos-parse-summary" aria-live="polite"></div>
@@ -402,7 +401,10 @@
         <div class="pill-tabs official-subtabs" id="official-subtabs" role="tablist" aria-label="공식 사전 구분">
           <button class="pill-tab active" type="button" role="tab" data-off-tab="cosmetics" id="offtab-cosmetics" aria-selected="true">화장품 원료 전체 <span class="n" id="offtab-cos-n">~22,000</span></button>
           <button class="pill-tab" type="button" role="tab" data-off-tab="health" id="offtab-health" aria-selected="false">건강기능식품 원료 <span class="n" id="offtab-hf-n"></span></button>
+          <button class="pill-tab" type="button" role="tab" data-off-tab="otc" id="offtab-otc" aria-selected="false">💊 국내 의약품 (e약은요) <span class="n" id="offtab-otc-n"></span></button>
+          <button class="pill-tab" type="button" role="tab" data-off-tab="dsld" id="offtab-dsld" aria-selected="false">🇺🇸 직구 영양제 (NIH DSLD)</button>
           <button class="pill-tab" type="button" role="tab" data-off-tab="obf" id="offtab-obf" aria-selected="false">제품명 검색 (Open Beauty Facts)</button>
+          <button class="pill-tab" type="button" role="tab" data-off-tab="myprod" id="offtab-myprod" aria-selected="false">📝 내 제품 <span class="n" id="offtab-myprod-n">0</span></button>
         </div>
 
         <!-- 서브탭 1: 화장품 원료 전체 -->
@@ -441,7 +443,44 @@
           <div id="off-hf-pager" class="pager"></div>
         </div>
 
-        <!-- 서브탭 3: 제품명 검색 (Open Beauty Facts) -->
+        <!-- 서브탭 3: 국내 의약품 (e약은요) -->
+        <div class="official-pane" id="off-pane-otc" role="tabpanel" aria-labelledby="offtab-otc">
+          <div class="card enc-controls">
+            <div class="search-wrap">
+              <input class="search-input" id="off-otc-search" type="search" autocomplete="off" placeholder="제품명·업체명·효능 검색 (예: 타이레놀, 활명수, 소화불량, 감기)" aria-label="국내 의약품 e약은요 검색">
+            </div>
+            <div class="chip-row small off-cos-tools">
+              <span class="off-hint">공식 출처: 식품의약품안전처 의약품개요정보(e약은요, 공공데이터포털 15075057) · 처음 열 때 1회만 불러옵니다</span>
+            </div>
+          </div>
+          <div class="official-loading" id="otc-loading" hidden>
+            <span class="official-spin" aria-hidden="true"></span>
+            <span id="otc-loading-text">국내 의약품 공식 정보를 불러오는 중…</span>
+          </div>
+          <div class="official-error" id="otc-error" hidden role="alert"></div>
+          <div id="off-otc-count" class="off-count-line" aria-live="polite"></div>
+          <div id="off-otc-list" class="official-list otc-list"></div>
+          <div id="off-otc-pager" class="pager"></div>
+        </div>
+
+        <!-- 서브탭 4: 미국 직구 영양제 (NIH DSLD) -->
+        <div class="official-pane" id="off-pane-dsld" role="tabpanel" aria-labelledby="offtab-dsld">
+          <div class="card obf-card">
+            <div class="obf-search-row">
+              <div class="search-wrap obf-search-wrap">
+                <input class="search-input" id="dsld-search" type="search" autocomplete="off" placeholder="브랜드·제품명 검색 (예: NOW Magnesium, Thorne Vitamin D, Life Extension)" aria-label="NIH DSLD 직구 영양제 검색">
+              </div>
+              <button class="btn primary" id="dsld-search-btn" type="button">🔍 제품 검색</button>
+              <button class="btn ghost" id="dsld-clear-btn" type="button" hidden>✕ 지우기</button>
+            </div>
+            <p class="obf-note">🇺🇸 <b>NIH ODS Dietary Supplement Label Database (DSLD, CC0)</b> — 미국 국립보건원(NIH)의 영양보충제 라벨 공개 DB를 <b>실시간</b>으로 조회합니다. 제품명·브랜드명을 <b>영어</b>로 입력해 보세요. 제품을 누르면 라벨 상세(성분명·1회 섭취량·%DV)를 받아 ① 라벨 랩 심층 DB(226종) 자동 매칭 ② 상호작용 ③ 상한섭취량(UL) 주의까지 확인합니다. API 키가 필요 없고 비용은 0원입니다.</p>
+            <div id="dsld-status" class="obf-status" aria-live="polite">브랜드·제품명을 영어로 검색해 보세요. 예: NOW Magnesium · Thorne Vitamin D · Life Extension</div>
+            <div id="dsld-results" class="dsld-results"></div>
+            <div id="dsld-more" class="pager"></div>
+          </div>
+        </div>
+
+        <!-- 서브탭 5: 제품명 검색 (Open Beauty Facts) -->
         <div class="official-pane" id="off-pane-obf" role="tabpanel" aria-labelledby="offtab-obf">
           <div class="card obf-card">
             <div class="obf-search-row">
@@ -451,20 +490,54 @@
               <button class="btn primary" id="obf-search-btn" type="button">🔍 제품 검색</button>
               <button class="btn ghost" id="obf-clear-btn" type="button" hidden>✕ 지우기</button>
             </div>
-            <p class="obf-note">🌍 <b>Open Beauty Facts</b>는 해외·글로벌 유명 브랜드 위주의 무료 공개 제품 DB입니다. <b>국내 신제품·중소 브랜드는 없을 수 있습니다.</b> 제품을 고르면 등록된 전성분을 <b>전성분 복붙 파서</b>로 자동 분석합니다. 검색 결과가 없거나 네트워크 오류가 나면 제품 뒷면 전성분을 위 파서에 직접 붙여넣어 주세요.</p>
+            <p class="obf-note">🌍 <b>Open Beauty Facts</b>는 해외·글로벌 유명 브랜드 위주의 무료 공개 제품 DB입니다. <b>국내 신제품·중소 브랜드는 없을 수 있습니다.</b> 제품을 고르면 등록된 전성분을 <b>전성분 파서</b>로 자동 분석합니다. 검색 결과가 없거나 네트워크 오류가 나면 제품 뒷면 전성분을 위 파서에 직접 붙여넣어 주세요.</p>
             <div id="obf-status" class="obf-status" aria-live="polite"></div>
             <div id="obf-results" class="obf-results"></div>
             <div id="obf-more" class="pager"></div>
           </div>
         </div>
 
-        <p class="official-src-note">공식 출처: <b>식품의약품안전처</b> (공공데이터포털 data.go.kr · 식품안전나라) · <b>Open Beauty Facts</b> — 공개 데이터 기반 참고용이며 진단·처방을 대체하지 않습니다.</p>
+        <!-- 서브탭 6: 📝 내 제품 (localStorage) -->
+        <div class="official-pane" id="off-pane-myprod" role="tabpanel" aria-labelledby="offtab-myprod">
+          <div class="card myprod-card">
+            <div class="card-head wrap">
+              <div>
+                <h3 class="card-title">📝 내가 등록한 화장품</h3>
+                <p class="panel-sub small">내가 쓰는 제품의 이름·브랜드·전성분·메모를 <b>이 브라우저에만</b> 저장해 두고, 다음에 제품명으로 찾아 원클릭으로 다시 분석합니다. 서버 저장·스팸 위험 0원이며, 폰을 바꾸거나 기기를 옮길 때는 백업 파일(.json)로 저장·복구할 수 있어요.</p>
+              </div>
+              <div class="panel-actions">
+                <button class="btn ghost tiny" id="myprod-backup" type="button" title="폰을 바꾸거나 기기를 옮길 때 백업 파일(.json)로 저장해 두면 안전해요">⬇ 내 제품 백업</button>
+                <label class="btn ghost tiny" for="myprod-restore" title="내 제품 백업 파일(.json)을 불러와 복구해요">⬆ 내 제품 불러오기<input id="myprod-restore" type="file" accept="application/json,.json" hidden></label>
+              </div>
+            </div>
+            <div class="myprod-form">
+              <div class="myprod-form-row">
+                <input id="myprod-name" class="search-input" type="text" autocomplete="off" maxlength="80" placeholder="제품명 (필수) 예: 라로슈포제 시카플라스트 밤 B5" aria-label="내 제품 이름">
+                <input id="myprod-brand" class="search-input" type="text" autocomplete="off" maxlength="60" placeholder="브랜드 (선택)" aria-label="내 제품 브랜드">
+              </div>
+              <textarea id="myprod-ing" class="parser-text" rows="3" placeholder="전성분 (쉼표·줄바꿈으로 구분) &#10;예) 정제수, 글리세린, 나이아신아마이드, 판테놀, 레티놀" aria-label="내 제품 전성분"></textarea>
+              <div class="myprod-form-row">
+                <input id="myprod-memo" class="search-input" type="text" autocomplete="off" maxlength="120" placeholder="메모 (선택) 예: 건조할 때 발라요 · 향 없음" aria-label="내 제품 메모">
+                <button class="btn primary" id="myprod-add" type="button">＋ 내 제품에 저장</button>
+                <button class="btn ghost" id="myprod-from-parser" type="button">📋 파서 입력칸 가져오기</button>
+              </div>
+            </div>
+            <div class="search-wrap">
+              <input class="search-input" id="myprod-search" type="search" autocomplete="off" placeholder="내 제품 검색 (제품명·브랜드·메모·전성분)" aria-label="내 제품 검색">
+            </div>
+            <div id="myprod-list" class="myprod-list"></div>
+            <div id="myprod-status" class="myprod-status" aria-live="polite"></div>
+            <p class="privacy-note">🔒 내 제품 목록은 이 브라우저(localStorage)에만 저장돼요. 공유하고 싶은 제품이 있다면 각 제품의 <b>🌐 공개 사전에 제보하기(선택)</b> 버튼으로 GitHub 이슈에 미리 채워진 내용을 확인한 뒤 직접 올릴 수 있어요(서버 비용 0).</p>
+          </div>
+        </div>
+
+        <p class="official-src-note">공식 출처: <b>식품의약품안전처</b> (공공데이터포털 data.go.kr · 식약처 e약은요 15075057 · 식품안전나라) · <b>NIH ODS Dietary Supplement Label Database (DSLD, CC0)</b> · <b>Open Beauty Facts</b> — 공개 데이터 기반 참고용이며 진단·처방을 대체하지 않습니다.</p>
       </section>
     </main>
 
     <footer class="footer">
       <p id="footer-disclaimer"></p>
-      <p class="footer-meta">라벨 랩 LABEL LAB · v2.0.0 · 최종 데이터 검토 2026-12-20 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음 · 공식 출처: 식품의약품안전처(공공데이터포털 data.go.kr · 식품안전나라) · Open Beauty Facts</p>
+      <p class="footer-meta">라벨 랩 LABEL LAB · v2.1.0 · 최종 데이터 검토 2026-12-21 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음 · 공식 출처: 식품의약품안전처(공공데이터포털 data.go.kr · e약은요 · 식품안전나라) · NIH ODS DSLD (CC0) · Open Beauty Facts</p>
     </footer>
   </div>
 

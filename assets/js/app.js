@@ -87,6 +87,8 @@
     encTag: null,
     fcFilter: 'all',
     fcQuery: '',
+    fcKind: 'all',
+    fcLevel: 'all',
     productQuery: '',
     parsed: null,
     cyp: 'CYP3A4',
@@ -1423,41 +1425,107 @@
     return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
   }
 
-  function renderFactCheck() {
-    var hero = $('#fc-hero');
-    if (hero && !hero.innerHTML) {
-      hero.innerHTML = '<div class="fc-hero-in">' + '<b>🔬 광고 문구를 공식 근거로 검증합니다</b>' +
-        '<p>NIH ODS · NCCIH · FDA · EFSA · PubChem · 동료심사 논문을 기준으로 <b>근거 수준</b>, <b>흡수율·분자량</b>, <b>제형별 차이</b>, <b>광고 문구의 진위</b>를 정리했습니다.</p>' +
-        '<div class="fc-levels">' + Object.keys(EVIDENCE).map(function (k) { return '<span class="fc-badge lv-' + esc(k) + '">' + esc(EVIDENCE[k].icon) + ' ' + esc(EVIDENCE[k].label) + ' <small>' + esc(EVIDENCE[k].desc) + '</small></span>'; }).join('') + '</div>' +
-        '<p class="fc-hero-note">' + esc((D.meta && D.meta.factcheckNote) || '') + '</p></div>';
-    }
-    var q = state.fcQuery || '';
-    var byQuery = FACTCHECKS.filter(function (f) { return fcMatchesQuery(f, q); });
-    var counts = {};
-    byQuery.forEach(function (f) { counts[f.level] = (counts[f.level] || 0) + 1; });
-    var filter = $('#fc-filter');
-    if (filter) {
-      filter.innerHTML = '<button type="button" class="chip' + (state.fcFilter === 'all' ? ' active' : '') + '" data-fc-filter="all">전체<span class="n">' + byQuery.length + '</span></button>' +
-        Object.keys(EVIDENCE).map(function (k) {
-          return '<button type="button" class="chip' + (state.fcFilter === k ? ' active' : '') + '" data-fc-filter="' + esc(k) + '">' + esc(EVIDENCE[k].icon) + ' ' + esc(EVIDENCE[k].label) + '<span class="n">' + (counts[k] || 0) + '</span></button>';
-        }).join('') +
-        '<button type="button" class="chip mini fc-reset-chip' + ((q || state.fcFilter !== 'all') ? ' on' : '') + '" data-fc-reset="1" id="fc-reset">↺ 필터 초기화</button>';
-    }
-    var list = byQuery.filter(function (f) { return state.fcFilter === 'all' || f.level === state.fcFilter; });
-    list = list.slice().sort(function (a, b) { return a.num - b.num; });
-    var live = $('#fc-live-count');
-    if (live) live.textContent = list.length + '건 표시';
-    var clearBtn = $('#fc-search-clear');
-    if (clearBtn) clearBtn.hidden = !q;
-    var count = $('#fc-count');
-    if (count) count.textContent = '심층 팩트체크 ' + FACTCHECKS.length + '종 · ' + list.length + '건 표시' + (q ? ' · 검색 “' + q + '”' : '') + ' · 전 성분 모달에 근거 배지 표시';
-    var grid = $('#fc-grid');
-    if (grid) {
-      grid.innerHTML = list.length ? list.map(fcCardHtml).join('') : '<div class="empty-state">' + (q ? '“' + esc(q) + '” 검색 결과가 없어요. 다른 검색어를 입력하거나 ' : '이 근거 수준에 해당하는 팩트체크가 없어요. ') +
-        '<button type="button" class="chip mini" data-fc-reset="1">↺ 검색·필터 초기화</button></div>';
-    }
+  // ═══════════════ v2.1: 🔍 팩트체크 통합 (광고·효과 + 찬반 논쟁 + 최신 저널 + 매일 1편) ═══════════════
+  var FC_LEVEL_KEYS = ['high', 'moderate', 'limited', 'insufficient', 'hype'];
+  function fcLevelInfo(k) {
+    return DEBATE_LEVELS[k] || EVIDENCE[k] || { label: k, icon: '', desc: '' };
+  }
+  var _jnHay = {};
+  function journalHaystack(a) {
+    if (_jnHay[a.id]) return _jnHay[a.id];
+    var parts = [a.title, a.myth, a.verdictBadge, a.conclusion, a.levelLabel || '', a.publishedAt || ''];
+    (a.science || []).forEach(function (x) { parts.push(x.heading, x.text); });
+    (a.adTraps || []).forEach(function (x) { parts.push(x.quote, x.why); });
+    (a.checklist || []).forEach(function (x) { parts.push(x); });
+    (a.tags || []).forEach(function (x) { parts.push(x); });
+    var hay = parts.join(' ').toLowerCase().replace(/[“”"']/g, '');
+    _jnHay[a.id] = hay;
+    return hay;
+  }
+  function journalMatchesQuery(a, q) {
+    var s = String(q || '').trim().toLowerCase();
+    if (!s) return true;
+    var tokens = s.replace(/[“”"']/g, '').split(/\s+/).filter(Boolean);
+    var hay = journalHaystack(a);
+    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
   }
 
+  // 매일 1편 자동 발행 피드 (data/factcheck-feed.json · 있을 때만 맨 위에 표시)
+  var FEED = { loaded: false, loading: null, items: [], meta: null };
+  function ensureFeedData() {
+    if (FEED.loaded) return Promise.resolve(FEED.items);
+    if (FEED.loading) return FEED.loading;
+    FEED.loading = fetch('data/factcheck-feed.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      FEED.items = (j && Array.isArray(j.items)) ? j.items.filter(function (x) { return x && x.title; }) : [];
+      FEED.meta = (j && j.meta) || null;
+      FEED.loaded = true; FEED.loading = null;
+      if (state.tab === 'factcheck') renderFactCheck();
+      return FEED.items;
+    }).catch(function () {
+      FEED.items = []; FEED.loaded = true; FEED.loading = null;
+      return FEED.items;
+    });
+    return FEED.loading;
+  }
+  function onFactcheckTabEnter() {
+    ensureFeedData();
+    renderFactCheck();
+  }
+  var _feedHay = {};
+  function feedHaystack(it) {
+    if (_feedHay[it.id]) return _feedHay[it.id];
+    var parts = [it.title, it.topic, it.verdict, it.summary, it.journal, it.publishedAt, it.levelLabel];
+    (it.keyPoints || []).forEach(function (x) { parts.push(x); });
+    (it.cautions || []).forEach(function (x) { parts.push(x); });
+    (it.sources || []).forEach(function (x) { parts.push(x.label); });
+    _feedHay[it.id] = parts.join(' ').toLowerCase().replace(/[“”"']/g, '');
+    return _feedHay[it.id];
+  }
+  function feedMatchesQuery(it, q) {
+    var s = String(q || '').trim().toLowerCase();
+    if (!s) return true;
+    var tokens = s.replace(/[“”"']/g, '').split(/\s+/).filter(Boolean);
+    var hay = feedHaystack(it);
+    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+  }
+  function feedCardHtml(it) {
+    var lv = fcLevelInfo(it.level);
+    var pts = (it.keyPoints || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var caut = (it.cautions || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var srcs = (it.sources || []).map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + ' ↗</a>'; }).join('');
+    return '<article class="fc-feed-card" id="feed-' + esc(it.id) + '" data-feed-card="' + esc(it.id) + '">' +
+      '<div class="fc-feed-top"><span class="fc-feed-date">📅 ' + esc(it.publishedAt || it.generatedAt || '') + '</span>' +
+      (it.journal ? '<span class="fc-feed-jn">' + esc(it.journal) + '</span>' : '') +
+      '<span class="fc-badge lv-' + esc(it.level || 'limited') + '">' + esc(lv.icon) + ' ' + esc(it.levelLabel || lv.label) + '</span>' +
+      (it.topic ? '<span class="fc-feed-topic">#' + esc(it.topic) + '</span>' : '') + '</div>' +
+      '<h3>' + esc(it.title) + '</h3>' +
+      (it.verdict ? '<p class="fc-verdict">' + esc(it.verdict) + '</p>' : '') +
+      (it.summary ? '<p class="fc-feed-sum">' + esc(it.summary) + '</p>' : '') +
+      (pts ? '<div class="fc-sec"><h4>✅ 핵심 포인트</h4><ul>' + pts + '</ul></div>' : '') +
+      (caut ? '<div class="fc-sec"><h4>⚠️ 주의사항</h4><ul>' + caut + '</ul></div>' : '') +
+      (srcs ? '<div class="fc-src"><b>공식 출처</b> ' + srcs + '</div>' : '') +
+      '<div class="fc-feed-note">매일 1편 자동 발행(PubMed 논문 · 저빈도 배치) · 참고용 요약이며 진단·처방을 대체하지 않습니다.</div>' +
+      '</article>';
+  }
+
+  function filterDebates(qv, field, levelv) {
+    var s = String(qv || '').trim().toLowerCase();
+    var tokens = s ? s.split(/\s+/).filter(Boolean) : [];
+    return DEBATES.filter(function (d) {
+      if (field !== 'all' && d.field !== field) return false;
+      if (levelv !== 'all' && d.level !== levelv) return false;
+      if (!tokens.length) return true;
+      var ingNames = (d.ingredientIds || []).map(function (id) { var i = ING_BY_ID[id]; return i ? i.name + ' ' + i.nameEn : ''; }).join(' ');
+      var hay = [d.title, d.background, d.conclusion, d.mechanism, d.pro, d.con, d.humanTrials, d.preclinical, d.fieldLabel, d.levelLabel, ingNames]
+        .concat(d.checklist || [])
+        .concat((d.subDebates || []).map(function (sb) { return sb.title + ' ' + sb.summary + ' ' + sb.verdict; }))
+        .join(' ').toLowerCase();
+      return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+    });
+  }
   // ───────────────────────── 렌더: 성분 백과 ─────────────────────────
   function filteredIngredients() {
     var q = state.encQuery.trim().toLowerCase();
@@ -1655,19 +1723,138 @@
   }
 
   function filteredDebates() {
-    var q = state.debateQuery.trim().toLowerCase();
-    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-    return DEBATES.filter(function (d) {
-      if (state.debateField !== 'all' && d.field !== state.debateField) return false;
-      if (state.debateLevel !== 'all' && d.level !== state.debateLevel) return false;
-      if (!tokens.length) return true;
-      var ingNames = (d.ingredientIds || []).map(function (id) { var i = ING_BY_ID[id]; return i ? i.name + ' ' + i.nameEn : ''; }).join(' ');
-      var hay = [d.title, d.background, d.conclusion, d.mechanism, d.pro, d.con, d.humanTrials, d.preclinical, d.fieldLabel, d.levelLabel, ingNames]
-        .concat(d.checklist || [])
-        .concat((d.subDebates || []).map(function (s) { return s.title + ' ' + s.summary + ' ' + s.verdict; }))
-        .join(' ').toLowerCase();
-      return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
-    });
+    return filterDebates(state.fcQuery, state.debateField, state.fcLevel);
+  }
+
+  function renderFactCheck() {
+    var hero = $('#fc-hero');
+    if (hero && !hero.innerHTML) {
+      hero.innerHTML = '<div class="fc-hero-in"><b>🔍 광고 문구부터 9단계 논쟁까지, 한 곳에서 근거로 검증합니다</b>' +
+        '<p>NIH ODS · NCCIH · FDA · EFSA · PubChem · PubMed 동료심사 논문을 기준으로 <b>근거 수준</b>, <b>흡수율·분자량</b>, <b>제형별 차이</b>, <b>광고 문구의 진위</b>, <b>찬반 논쟁</b>, <b>검증 저널</b>을 한 탭에 정리했습니다.</p>' +
+        '<div class="fc-levels">' + FC_LEVEL_KEYS.map(function (k) { var lv = fcLevelInfo(k); return '<span class="fc-badge lv-' + esc(k) + '">' + esc(lv.icon) + ' ' + esc(lv.label) + ' <small>' + esc(lv.desc) + '</small></span>'; }).join('') + '</div>' +
+        '<p class="fc-hero-note">' + esc((D.meta && D.meta.factcheckNote) || '') + '</p></div>';
+    }
+    var q = state.fcQuery || '';
+    var kind = state.fcKind || 'all';
+    var level = state.fcLevel || 'all';
+
+    // 종류별 필터(검색·근거 등급 적용)
+    var adByQ = FACTCHECKS.filter(function (f) { return fcMatchesQuery(f, q); });
+    var adList = adByQ.filter(function (f) { return level === 'all' || f.level === level; })
+      .slice().sort(function (a, b) { return a.num - b.num; });
+    var debByQ = filterDebates(q, 'all', 'all');
+    var debList = filterDebates(q, state.debateField, level);
+    var jnByQ = JOURNAL.filter(function (a) { return journalMatchesQuery(a, q); });
+    var jnBase = jnByQ.filter(function (a) { return level === 'all' || a.level === level; });
+    var jnList = jnBase.filter(function (a) { return state.journalTag === 'all' || (a.tags || []).indexOf(state.journalTag) >= 0; });
+    var feedByQ = FEED.items.filter(function (it) { return feedMatchesQuery(it, q); });
+    var feedList = feedByQ.filter(function (it) { return level === 'all' || it.level === level; });
+
+    // 종류 칩
+    var kindCounts = { all: adList.length + debList.length + jnBase.length + feedList.length, ad: adList.length, debate: debList.length, journal: jnBase.length };
+    var kindBox = $('#fc-kind');
+    if (kindBox) {
+      kindBox.innerHTML =
+        '<button type="button" class="chip kind-chip' + (kind === 'all' ? ' active' : '') + '" data-fc-kind="all">전체<span class="n">' + kindCounts.all + '</span></button>' +
+        '<button type="button" class="chip kind-chip' + (kind === 'ad' ? ' active' : '') + '" data-fc-kind="ad">🔥 광고·효과<span class="n">' + kindCounts.ad + '</span></button>' +
+        '<button type="button" class="chip kind-chip' + (kind === 'debate' ? ' active' : '') + '" data-fc-kind="debate">⚖️ 찬반 논쟁<span class="n">' + kindCounts.debate + '</span></button>' +
+        '<button type="button" class="chip kind-chip' + (kind === 'journal' ? ' active' : '') + '" data-fc-kind="journal">📰 최신 저널<span class="n">' + kindCounts.journal + '</span></button>';
+    }
+
+    // 근거 등급 칩 (공통 필터)
+    var levelBase = [];
+    if (kind === 'all' || kind === 'ad') levelBase = levelBase.concat(adByQ);
+    if (kind === 'all' || kind === 'debate') levelBase = levelBase.concat(debByQ);
+    if (kind === 'all' || kind === 'journal') levelBase = levelBase.concat(jnByQ);
+    if (kind === 'all') levelBase = levelBase.concat(feedByQ);
+    var lvCounts = {};
+    levelBase.forEach(function (x) { var k = x.level || 'limited'; lvCounts[k] = (lvCounts[k] || 0) + 1; });
+    var levelBox = $('#fc-level');
+    if (levelBox) {
+      levelBox.innerHTML = '<button type="button" class="chip' + (level === 'all' ? ' active' : '') + '" data-fc-level="all">전체<span class="n">' + levelBase.length + '</span></button>' +
+        FC_LEVEL_KEYS.map(function (k) { var lv = fcLevelInfo(k); return '<button type="button" class="chip' + (level === k ? ' active' : '') + '" data-fc-level="' + esc(k) + '">' + esc(lv.icon) + ' ' + esc(lv.label) + '<span class="n">' + (lvCounts[k] || 0) + '</span></button>'; }).join('');
+    }
+
+    var showAd = kind === 'all' || kind === 'ad';
+    var showDeb = kind === 'all' || kind === 'debate';
+    var showJn = kind === 'all' || kind === 'journal';
+    var showFeed = kind === 'all';
+    var secAd = $('#fc-sec-ad'); if (secAd) secAd.hidden = !showAd;
+    var secDeb = $('#fc-sec-debate'); if (secDeb) secDeb.hidden = !showDeb;
+    var secJn = $('#fc-sec-journal'); if (secJn) secJn.hidden = !showJn;
+    var secFeed = $('#fc-feed-sec'); if (secFeed) secFeed.hidden = !(showFeed && feedList.length);
+
+    // 매일 1편 피드
+    var feedBox = $('#fc-feed');
+    if (feedBox) {
+      if (showFeed && feedList.length) {
+        var feedSorted = feedList.slice().sort(function (a, b) { return String(b.publishedAt || b.generatedAt || '').localeCompare(String(a.publishedAt || a.generatedAt || '')); });
+        feedBox.innerHTML = feedSorted.map(feedCardHtml).join('');
+        var fcFeedCount = $('#fc-feed-count'); if (fcFeedCount) fcFeedCount.textContent = feedSorted.length + '편 · 최신순';
+      } else {
+        feedBox.innerHTML = '';
+      }
+    }
+
+    // 🔥 광고·효과 팩트체크
+    var adCount = $('#fc-ad-count');
+    if (adCount) adCount.textContent = FACTCHECKS.length + '건 중 ' + adList.length + '건 표시';
+    var grid = $('#fc-grid');
+    if (grid) grid.innerHTML = adList.length ? adList.map(fcCardHtml).join('') : '';
+
+    // ⚖️ 찬반 논쟁 9단계
+    var fields = $('#debate-fields');
+    if (fields) {
+      var nAll = DEBATES.length;
+      var nCos = DEBATES.filter(function (d) { return d.field === 'cosmetic'; }).length;
+      var nSup = DEBATES.filter(function (d) { return d.field === 'supplement'; }).length;
+      fields.innerHTML = '<button type="button" class="chip' + (state.debateField === 'all' ? ' active' : '') + '" data-deb-field="all">전체<span class="n">' + nAll + '</span></button>' +
+        '<button type="button" class="chip' + (state.debateField === 'cosmetic' ? ' active' : '') + '" data-deb-field="cosmetic">' + esc(DEBATE_FIELDS.cosmetic.icon) + ' ' + esc(DEBATE_FIELDS.cosmetic.label) + '<span class="n">' + nCos + '</span></button>' +
+        '<button type="button" class="chip' + (state.debateField === 'supplement' ? ' active' : '') + '" data-deb-field="supplement">' + esc(DEBATE_FIELDS.supplement.icon) + ' ' + esc(DEBATE_FIELDS.supplement.label) + '<span class="n">' + nSup + '</span></button>';
+    }
+    var dCount = $('#debate-count');
+    if (dCount) dCount.textContent = '9단계 논쟁 ' + DEBATES.length + '건 중 ' + debList.length + '건 표시 · 화장품 15 · 영양제 18';
+    var dBox = $('#debate-list');
+    if (dBox) dBox.innerHTML = debList.length ? debList.map(debateCardHtml).join('') : '';
+    var dEmpty = $('#debate-empty');
+    if (dEmpty) dEmpty.hidden = debList.length > 0;
+
+    // 📰 최신 검증 저널
+    var note = $('#journal-note');
+    if (note) {
+      note.innerHTML = '<b>ℹ️ 정적 근거 리뷰 안내</b><p>' + esc((D.meta && D.meta.journalNote) || '편집자가 공식 기관·동료심사 문헌을 직접 검토해 작성한 정적(static) 근거 리뷰입니다. 방문자 브라우저에서 AI(제미나이)를 호출하지 않으며(호출 0회), 서버 저장도 없습니다.') + '</p>';
+    }
+    var tagBox = $('#journal-tags');
+    if (tagBox) {
+      var tags = journalTags();
+      var tCount = {};
+      jnBase.forEach(function (a) { (a.tags || []).forEach(function (t) { tCount[t] = (tCount[t] || 0) + 1; }); });
+      var barTags = tags.filter(function (t) { return tCount[t] >= 2; });
+      if (state.journalTag !== 'all' && barTags.indexOf(state.journalTag) < 0) barTags = [state.journalTag].concat(barTags);
+      tagBox.innerHTML = '<button type="button" class="chip mini' + (state.journalTag === 'all' ? ' active' : '') + '" data-journal-tag="all">전체<span class="n">' + jnBase.length + '</span></button>' +
+        barTags.map(function (t) {
+          return '<button type="button" class="chip mini' + (state.journalTag === t ? ' active' : '') + '" data-journal-tag="' + esc(t) + '">#' + esc(t) + '<span class="n">' + (tCount[t] || 0) + '</span></button>';
+        }).join('') +
+        '<span class="jn-filter-hint">글 안의 태그를 누르면 해당 주제만 모아 볼 수 있어요</span>';
+    }
+    var jCount = $('#journal-count');
+    if (jCount) jCount.textContent = '검증 저널 ' + JOURNAL.length + '편 중 ' + jnList.length + '편 표시 · 발행일 2026-12-20';
+    var jGrid = $('#journal-grid');
+    if (jGrid) jGrid.innerHTML = jnList.length ? jnList.map(journalCardHtml).join('') : '';
+    var jEmpty = $('#journal-empty');
+    if (jEmpty) jEmpty.hidden = jnList.length > 0;
+
+    var shown = (showFeed ? feedList.length : 0) + (showAd ? adList.length : 0) + (showDeb ? debList.length : 0) + (showJn ? jnList.length : 0);
+    var live = $('#fc-live-count');
+    if (live) live.textContent = '총 ' + kindCounts.all + '건 중 ' + shown + '건 표시' + (q ? ' · 검색 “' + q + '”' : '');
+    var clearBtn = $('#fc-search-clear');
+    if (clearBtn) clearBtn.hidden = !q;
+    var count = $('#fc-count');
+    if (count) count.textContent = '광고·효과 ' + FACTCHECKS.length + ' · 찬반 논쟁 ' + DEBATES.length + ' · 저널 ' + JOURNAL.length + '편' + (FEED.items.length ? ' · 매일 피드 ' + FEED.items.length + '편' : '');
+    var fEmpty = $('#fc-empty');
+    if (fEmpty) fEmpty.hidden = !((kind === 'ad' || kind === 'all') && shown === 0);
+    var rst = $('#fc-reset');
+    if (rst) rst.classList.toggle('on', !!(q || kind !== 'all' || level !== 'all' || state.debateField !== 'all' || state.journalTag !== 'all'));
   }
 
   function debateCardHtml(d) {
@@ -1714,34 +1901,6 @@
       '</article>';
   }
 
-  function renderDebates() {
-    var fields = $('#debate-fields');
-    if (fields) {
-      var nAll = DEBATES.length;
-      var nCos = DEBATES.filter(function (d) { return d.field === 'cosmetic'; }).length;
-      var nSup = DEBATES.filter(function (d) { return d.field === 'supplement'; }).length;
-      fields.innerHTML = '<button type="button" class="chip' + (state.debateField === 'all' ? ' active' : '') + '" data-deb-field="all">전체<span class="n">' + nAll + '</span></button>' +
-        '<button type="button" class="chip' + (state.debateField === 'cosmetic' ? ' active' : '') + '" data-deb-field="cosmetic">' + esc(DEBATE_FIELDS.cosmetic.icon) + ' ' + esc(DEBATE_FIELDS.cosmetic.label) + '<span class="n">' + nCos + '</span></button>' +
-        '<button type="button" class="chip' + (state.debateField === 'supplement' ? ' active' : '') + '" data-deb-field="supplement">' + esc(DEBATE_FIELDS.supplement.icon) + ' ' + esc(DEBATE_FIELDS.supplement.label) + '<span class="n">' + nSup + '</span></button>';
-    }
-    var levels = $('#debate-levels');
-    if (levels) {
-      var base = DEBATES.filter(function (d) { return state.debateField === 'all' || d.field === state.debateField; });
-      levels.innerHTML = '<button type="button" class="chip mini' + (state.debateLevel === 'all' ? ' active' : '') + '" data-deb-level="all">전체</button>' +
-        Object.keys(DEBATE_LEVELS).map(function (k) {
-          var n = base.filter(function (d) { return d.level === k; }).length;
-          return '<button type="button" class="chip mini' + (state.debateLevel === k ? ' active' : '') + '" data-deb-level="' + esc(k) + '">' + esc(DEBATE_LEVELS[k].icon) + ' ' + esc(DEBATE_LEVELS[k].label) + '<span class="n">' + n + '</span></button>';
-        }).join('');
-    }
-    var list = filteredDebates();
-    var count = $('#debate-count');
-    if (count) count.textContent = '9단계 논쟁 ' + DEBATES.length + '건 · ' + list.length + '건 표시 · 화장품 15 · 영양제 18';
-    var box = $('#debate-list');
-    if (box) box.innerHTML = list.length ? list.map(debateCardHtml).join('') : '';
-    var empty = $('#debate-empty');
-    if (empty) empty.hidden = list.length > 0;
-  }
-
   function journalTags() {
     var seen = {}, out = [];
     JOURNAL.forEach(function (a) { (a.tags || []).forEach(function (t) { if (!seen[t]) { seen[t] = 1; out.push(t); } }); });
@@ -1771,33 +1930,6 @@
       '<div class="fc-src"><b>공식 출처</b> ' + (a.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>'; }).join('') + '</div>' +
       '<div class="jn-tags">' + tags + '</div>' +
       '</article>';
-  }
-
-  function renderJournal() {
-    var note = $('#journal-note');
-    if (note) {
-      note.innerHTML = '<b>ℹ️ 정적 근거 리뷰 안내</b><p>' + esc((D.meta && D.meta.journalNote) || '편집자가 공식 기관·동료심사 문헌을 직접 검토해 작성한 정적(static) 근거 리뷰입니다. 방문자 브라우저에서 AI(제미나이)를 호출하지 않으며(호출 0회), 서버 저장도 없습니다.') + '</p>';
-    }
-    var tagBox = $('#journal-tags');
-    if (tagBox) {
-      var tags = journalTags();
-      var tCount = {};
-      JOURNAL.forEach(function (a) { (a.tags || []).forEach(function (t) { tCount[t] = (tCount[t] || 0) + 1; }); });
-      var barTags = tags.filter(function (t) { return tCount[t] >= 2; });
-      if (state.journalTag !== 'all' && barTags.indexOf(state.journalTag) < 0) barTags = [state.journalTag].concat(barTags);
-      tagBox.innerHTML = '<button type="button" class="chip mini' + (state.journalTag === 'all' ? ' active' : '') + '" data-journal-tag="all">전체<span class="n">' + JOURNAL.length + '</span></button>' +
-        barTags.map(function (t) {
-          return '<button type="button" class="chip mini' + (state.journalTag === t ? ' active' : '') + '" data-journal-tag="' + esc(t) + '">#' + esc(t) + '<span class="n">' + tCount[t] + '</span></button>';
-        }).join('') +
-        '<span class="jn-filter-hint">글 안의 태그를 누르면 해당 주제만 모아 볼 수 있어요</span>';
-    }
-    var list = filteredJournal();
-    var count = $('#journal-count');
-    if (count) count.textContent = '검증 저널 ' + JOURNAL.length + '편 · ' + list.length + '편 표시 · 발행일 2026-12-20';
-    var grid = $('#journal-grid');
-    if (grid) grid.innerHTML = list.length ? list.map(journalCardHtml).join('') : '';
-    var empty = $('#journal-empty');
-    if (empty) empty.hidden = list.length > 0;
   }
 
   function debateBlockHtml(ing) {
@@ -1841,7 +1973,7 @@
           return '<div class="fc-claim"><div class="fc-quote">' + esc(c.quote) + ' <span class="fc-verdict-tag">' + esc(c.verdict) + '</span></div><p>' + esc(c.analysis) + '</p></div>';
         }).join('') + '</div>' +
         '<div class="m-fc-deep-src">심층 출처: ' + srcLinks(deep.sources) + '</div>' +
-        '<button type="button" class="btn tiny ghost" data-goto-fc="' + esc(deep.id) + '">🔬 ‘진짜 효과 있을까?’ 탭에서 전체 카드 보기 →</button>';
+        '<button type="button" class="btn tiny ghost" data-goto-fc="' + esc(deep.id) + '">🔍 ‘팩트체크’ 탭에서 전체 카드 보기 →</button>';
     }
     html += '</div>';
     return html;
@@ -2010,7 +2142,8 @@
 
   // ───────────────────────── 탭 전환 ─────────────────────────
   function setTab(name, updateHash) {
-    if (['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal', 'official'].indexOf(name) < 0) name = 'schedule';
+    if (name === 'debates' || name === 'journal') name = 'factcheck';
+    if (['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'official'].indexOf(name) < 0) name = 'schedule';
     state.tab = name;
     $$('.tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
@@ -2023,6 +2156,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     if (name === 'official') onOfficialTabEnter();
+    if (name === 'factcheck') onFactcheckTabEnter();
   }
 
   // ───────────────────────── 예시·백업·초기화 ─────────────────────────
@@ -2065,7 +2199,7 @@
     a.href = url; a.download = 'label-lab-backup-' + stamp + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-    toast('JSON 백업 파일을 만들었어요 (다운로드 폴더 확인)');
+    toast('내 기록 백업 파일을 만들었어요 (다운로드 폴더 확인)');
   }
 
   function doRestore(file) {
@@ -2083,9 +2217,9 @@
         if (typeof d.includeWishlist === 'boolean') state.includeWishlist = d.includeWishlist;
         if (typeof d.wishlistSim === 'boolean') state.wishlistSim = d.wishlistSim;
         persist(); renderAll();
-        toast('복원 완료 · 루틴 ' + okRoutine.length + '개 · 위시리스트 ' + okWish.length + '개');
+        toast('기록 불러오기 완료 · 루틴 ' + okRoutine.length + '개 · 위시리스트 ' + okWish.length + '개');
       } catch (err) {
-        toast('복원 실패: 올바른 라벨 랩 JSON 백업 파일이 아니에요');
+        toast('불러오기 실패: 올바른 라벨 랩 기록 백업 파일이 아니에요');
       }
       $('#file-restore').value = '';
     };
@@ -2294,64 +2428,59 @@
       addParsedSelected(b.getAttribute('data-parser-add'));
     });
 
-    // v1.3 진짜 효과 있을까? — 필터에 항목이 있는 근거 수준만 표시
-    // v1.4 실시간 검색 + 근거 필터 + 초기화
+    // v2.1 🔍 팩트체크 통합 — 종류·근거 등급·통합 검색·논쟁 아코디언·저널 태그
     var fcSearchEl = $('#fc-search');
+    var resetFactCheckFilters = function () {
+      state.fcQuery = ''; state.fcKind = 'all'; state.fcLevel = 'all'; state.debateField = 'all'; state.journalTag = 'all';
+      if (fcSearchEl) fcSearchEl.value = '';
+      renderFactCheck();
+    };
     if (fcSearchEl) fcSearchEl.addEventListener('input', function (e) { state.fcQuery = e.target.value; renderFactCheck(); });
     var fcClearEl = $('#fc-search-clear');
     if (fcClearEl) fcClearEl.addEventListener('click', function () {
       state.fcQuery = ''; if (fcSearchEl) { fcSearchEl.value = ''; fcSearchEl.focus(); }
       renderFactCheck();
     });
-    $('#fc-filter').addEventListener('click', function (e) {
-      var rs = e.target.closest('[data-fc-reset]');
-      if (rs) {
-        state.fcQuery = ''; state.fcFilter = 'all';
-        if (fcSearchEl) fcSearchEl.value = '';
-        renderFactCheck(); return;
-      }
-      var b = e.target.closest('[data-fc-filter]'); if (!b) return;
-      state.fcFilter = b.getAttribute('data-fc-filter'); renderFactCheck();
+    var fcKindEl = $('#fc-kind');
+    if (fcKindEl) fcKindEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fc-kind]'); if (!b) return;
+      state.fcKind = b.getAttribute('data-fc-kind'); renderFactCheck();
     });
-    $('#fc-grid').addEventListener('click', function (e) {
-      var rs = e.target.closest('[data-fc-reset]');
-      if (rs) {
-        state.fcQuery = ''; state.fcFilter = 'all';
-        if (fcSearchEl) fcSearchEl.value = '';
-        renderFactCheck(); return;
-      }
-      var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
+    var fcLevelEl = $('#fc-level');
+    if (fcLevelEl) fcLevelEl.addEventListener('click', function (e) {
+      var rs = e.target.closest('[data-fc-reset]'); if (rs) { resetFactCheckFilters(); return; }
+      var b = e.target.closest('[data-fc-level]'); if (!b) return;
+      state.fcLevel = b.getAttribute('data-fc-level'); renderFactCheck();
     });
-
-    // v1.3 제형 기술 백과
-    $('#form-search').addEventListener('input', function (e) { state.formQuery = e.target.value; renderFormulations(); });
-    $('#form-cats').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-form-cat]'); if (!b) return;
-      state.formCat = b.getAttribute('data-form-cat'); renderFormulations();
-    });
-    $('#form-grid').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
+    var fcResetEl = $('#fc-reset');
+    if (fcResetEl) fcResetEl.addEventListener('click', resetFactCheckFilters);
+    var fcEmptyEl = $('#fc-empty');
+    if (fcEmptyEl) fcEmptyEl.addEventListener('click', function (e) { if (e.target.closest('[data-fc-reset]')) resetFactCheckFilters(); });
+    var fcSectionEl = $('#tab-factcheck');
+    if (fcSectionEl) fcSectionEl.addEventListener('click', function (e) {
+      if (e.target.closest('#fc-reset')) { resetFactCheckFilters(); return; }
+      var rs = e.target.closest('#fc-empty [data-fc-reset]'); if (rs) { resetFactCheckFilters(); return; }
+      var oing = e.target.closest('[data-open-ing]'); if (oing) openModal(oing.getAttribute('data-open-ing'));
     });
 
-    // v1.3 9단계 논쟁 & 검증
-    $('#debate-search').addEventListener('input', function (e) { state.debateQuery = e.target.value; renderDebates(); });
-    $('#debate-fields').addEventListener('click', function (e) {
+    // ⚖️ 찬반 논쟁 아코디언 (통합 탭 내부)
+    var debFieldsEl = $('#debate-fields');
+    if (debFieldsEl) debFieldsEl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-deb-field]'); if (!b) return;
-      state.debateField = b.getAttribute('data-deb-field'); renderDebates();
+      state.debateField = b.getAttribute('data-deb-field'); renderFactCheck();
     });
-    $('#debate-levels').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-deb-level]'); if (!b) return;
-      state.debateLevel = b.getAttribute('data-deb-level'); renderDebates();
-    });
-    $('#debate-expand-all').addEventListener('click', function () {
+    var debExpandEl = $('#debate-expand-all');
+    if (debExpandEl) debExpandEl.addEventListener('click', function () {
       filteredDebates().forEach(function (d) { state.debateOpen[d.id] = true; });
-      renderDebates();
+      renderFactCheck();
     });
-    $('#debate-collapse-all').addEventListener('click', function () {
+    var debCollapseEl = $('#debate-collapse-all');
+    if (debCollapseEl) debCollapseEl.addEventListener('click', function () {
       state.debateOpen = {};
-      renderDebates();
+      renderFactCheck();
     });
-    $('#debate-list').addEventListener('click', function (e) {
+    var debListEl = $('#debate-list');
+    if (debListEl) debListEl.addEventListener('click', function (e) {
       var tg = e.target.closest('[data-deb-toggle]');
       if (tg) {
         var id = tg.getAttribute('data-deb-toggle');
@@ -2369,15 +2498,27 @@
       var ing = e.target.closest('[data-open-ing]'); if (ing) openModal(ing.getAttribute('data-open-ing'));
     });
 
-    // v1.3 검증 저널
-    $('#journal-tags').addEventListener('click', function (e) {
+    // 📰 최신 검증 저널 태그 필터
+    var jnTagsEl = $('#journal-tags');
+    if (jnTagsEl) jnTagsEl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-journal-tag]'); if (!b) return;
-      state.journalTag = b.getAttribute('data-journal-tag'); renderJournal();
+      state.journalTag = b.getAttribute('data-journal-tag'); renderFactCheck();
     });
-    $('#journal-grid').addEventListener('click', function (e) {
+    var jnGridEl = $('#journal-grid');
+    if (jnGridEl) jnGridEl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-journal-tag]'); if (!b) return;
-      state.journalTag = b.getAttribute('data-journal-tag'); renderJournal();
+      state.journalTag = b.getAttribute('data-journal-tag'); renderFactCheck();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // v1.3 제형 기술 백과
+    $('#form-search').addEventListener('input', function (e) { state.formQuery = e.target.value; renderFormulations(); });
+    $('#form-cats').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-form-cat]'); if (!b) return;
+      state.formCat = b.getAttribute('data-form-cat'); renderFormulations();
+    });
+    $('#form-grid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
     });
 
     // 성분 백과
@@ -2430,7 +2571,10 @@
       var gfc = e.target.closest('[data-goto-fc]');
       if (gfc) {
         var fcid = gfc.getAttribute('data-goto-fc');
-        closeModal(); state.fcFilter = 'all'; renderFactCheck(); setTab('factcheck');
+        closeModal();
+        state.fcKind = 'ad'; state.fcLevel = 'all'; state.fcQuery = ''; state.debateField = 'all'; state.journalTag = 'all';
+        var fcs = $('#fc-search'); if (fcs) fcs.value = '';
+        renderFactCheck(); setTab('factcheck', false);
         var card = document.getElementById('fc-' + fcid);
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
@@ -2439,10 +2583,10 @@
       if (gdb) {
         var dbid = gdb.getAttribute('data-goto-debate');
         closeModal();
-        state.debateField = 'all'; state.debateLevel = 'all'; state.debateQuery = '';
-        var dsearch = $('#debate-search'); if (dsearch) dsearch.value = '';
+        state.fcKind = 'debate'; state.debateField = 'all'; state.fcLevel = 'all'; state.fcQuery = ''; state.journalTag = 'all';
+        var dsearch = $('#fc-search'); if (dsearch) dsearch.value = '';
         state.debateOpen = {}; state.debateOpen[dbid] = true;
-        renderDebates(); setTab('debates');
+        renderFactCheck(); setTab('factcheck', false);
         var dcard = document.getElementById('deb-' + dbid);
         if (dcard) {
           dcard.classList.add('deb-hit');
@@ -2469,6 +2613,7 @@
   // ═══════════════════════════════════════════════════════════════
   var OFF = {
     cos: null, res: null, hf: null,
+    otc: null, otcHay: null, otcLoading: null, otcError: null,
     loading: null, error: null,
     cosHay: null, cosDeep: null, cosRes: null, cosKeyMap: null,
     resByKo: null, resByEn: null, resByCas: null,
@@ -2478,9 +2623,11 @@
   var OFF_SUB = 'cosmetics';
   var OFF_COS_PAGE_SIZE = 48;
   var OFF_HF_PAGE_SIZE = 24;
+  var OFF_OTC_PAGE_SIZE = 24;
   var offState = {
     cosQuery: '', cosRestrict: false, cosPage: 1,
     hfQuery: '', hfPage: 1,
+    otcQuery: '', otcPage: 1,
     obfQuery: '', obfPage: 1, obfCount: 0, obfPageCount: 1, obfResults: null,
     obfLoading: false, obfError: null, obfLive: null,
     parsed: null, parsedProduct: '', parsedText: ''
@@ -2723,7 +2870,7 @@
     }
     if (count) {
       if (OFF.cos && OFF.hf) {
-        count.textContent = '화장품 ' + offNumComma(OFF.cos.items.length) + ' · 제한 ' + offNumComma(OFF.res.items.length) + ' · 건기식 ' + offNumComma(OFF.hf.items.length);
+        count.textContent = '화장품 ' + offNumComma(OFF.cos.items.length) + ' · 제한 ' + offNumComma(OFF.res.items.length) + ' · 건기식 ' + offNumComma(OFF.hf.items.length) + (OFF.otc ? ' · 의약품 ' + offNumComma(OFF.otc.items.length) : '');
       } else if (OFF.loading) {
         count.textContent = '공식 사전 불러오는 중…';
       } else if (OFF.error) {
@@ -2774,6 +2921,14 @@
     $$('#tab-official .official-pane').forEach(function (p) {
       p.classList.toggle('active', p.id === 'off-pane-' + OFF_SUB);
     });
+  }
+  function onOfficialSubEnter() {
+    if (OFF_SUB === 'cosmetics') { renderOfficialCos(); }
+    else if (OFF_SUB === 'health') { renderOfficialHf(); }
+    else if (OFF_SUB === 'otc') { ensureOtcData(); }
+    else if (OFF_SUB === 'dsld') { renderDsld(); }
+    else if (OFF_SUB === 'obf') { renderObf(); }
+    else if (OFF_SUB === 'myprod') { renderMyProducts(); }
   }
 
   // ── 공통: 제한/금지 원료 디코딩 ──
@@ -3357,7 +3512,7 @@
         if (!b) return;
         OFF_SUB = b.getAttribute('data-off-tab');
         updateOfficialSubtabs();
-        if (OFF_SUB === 'obf') renderObf();
+        onOfficialSubEnter();
       });
     }
     var sec = $('#tab-official');
@@ -3370,10 +3525,27 @@
           var kind = pg.getAttribute('data-pg-kind'), n = Number(pg.getAttribute('data-pg'));
           if (kind === 'cos' && n >= 1) { offState.cosPage = n; renderOfficialCos(); scrollToList('#off-cos-list'); }
           if (kind === 'hf' && n >= 1) { offState.hfPage = n; renderOfficialHf(); scrollToList('#off-hf-list'); }
+          if (kind === 'otc' && n >= 1) { offState.otcPage = n; renderOfficialOtc(); scrollToList('#off-otc-list'); }
           return;
         }
         var pick = e.target.closest('[data-obf-pick]');
         if (pick) { obfPick(Number(pick.getAttribute('data-obf-pick'))); return; }
+        var otcOpen = e.target.closest('[data-otc-open]');
+        if (otcOpen) { openOtcModal(Number(otcOpen.getAttribute('data-otc-open'))); return; }
+        var dsldOpen = e.target.closest('[data-dsld-open]');
+        if (dsldOpen) { openDsldLabel(dsldOpen.getAttribute('data-dsld-open')); return; }
+        var mpAn = e.target.closest('[data-myprod-analyze]');
+        if (mpAn) { myProdAnalyze(mpAn.getAttribute('data-myprod-analyze')); return; }
+        var mpDel = e.target.closest('[data-myprod-del]');
+        if (mpDel) {
+          var did = mpDel.getAttribute('data-myprod-del');
+          var dp = MY_PRODUCTS.filter(function (x) { return x.id === did; })[0];
+          if (!dp) return;
+          if (!window.confirm('내 제품 목록에서 “' + dp.name + '”을(를) 삭제할까요?')) return;
+          MY_PRODUCTS = MY_PRODUCTS.filter(function (x) { return x.id !== did; });
+          saveMyProducts(); renderMyProducts(); toast('내 제품에서 삭제했어요');
+          return;
+        }
       });
     }
     var cosSearch = $('#off-cos-search');
@@ -3419,6 +3591,60 @@
       renderObf();
       if (obfInput) obfInput.focus();
     });
+
+    // v2.1 — 파서: 내 제품에 저장
+    var saveToMp = $('#cos-parser-save');
+    if (saveToMp) saveToMp.addEventListener('click', saveParserToMyProduct);
+
+    // v2.1 — 📷 사진 OCR (버튼 → 이미지 선택 후에만 tesseract.js lazy-load)
+    var ocrPick = $('#ocr-pick-btn');
+    var ocrFile = $('#ocr-file');
+    if (ocrPick && ocrFile) {
+      ocrPick.addEventListener('click', function () { ocrFile.click(); });
+      ocrFile.addEventListener('change', function () {
+        var f = ocrFile.files && ocrFile.files[0];
+        if (f) runOcrFile(f);
+        ocrFile.value = '';
+      });
+    }
+
+    // v2.1 — 💊 e약은요 검색
+    var otcTimer = null;
+    var otcSearch = $('#off-otc-search');
+    if (otcSearch) otcSearch.addEventListener('input', function () {
+      clearTimeout(otcTimer);
+      otcTimer = setTimeout(function () { offState.otcQuery = otcSearch.value; offState.otcPage = 1; if (OFF.otc) renderOfficialOtc(); }, 140);
+    });
+
+    // v2.1 — 🇺🇸 NIH DSLD 검색
+    var dsldBtn = $('#dsld-search-btn');
+    var dsldInput = $('#dsld-search');
+    if (dsldBtn) dsldBtn.addEventListener('click', function () { dsldFetch(dsldInput ? dsldInput.value : '', 0, false); });
+    if (dsldInput) dsldInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); dsldFetch(dsldInput.value, 0, false); } });
+    var dsldClear = $('#dsld-clear-btn');
+    if (dsldClear) dsldClear.addEventListener('click', function () {
+      DS.query = ''; DS.items = []; DS.count = 0; DS.error = null; DS.loading = false; DS.lastParams = null; DS.from = 0;
+      if (dsldInput) { dsldInput.value = ''; dsldInput.focus(); }
+      renderDsld();
+    });
+
+    // v2.1 — 📝 내 제품
+    var mpAdd = $('#myprod-add'); if (mpAdd) mpAdd.addEventListener('click', addMyProduct);
+    var mpFromParser = $('#myprod-from-parser');
+    if (mpFromParser) mpFromParser.addEventListener('click', function () {
+      var ta = $('#cos-parser-text'); var val = ta ? ta.value.trim() : '';
+      var ingEl = $('#myprod-ing');
+      if (!val) { toast('파서 입력칸이 비어 있어요. 먼저 전성분을 붙여넣거나 사진으로 읽어 주세요'); if (ta) ta.focus(); return; }
+      if (ingEl) ingEl.value = val;
+      toast('파서 입력칸의 전성분을 가져왔어요');
+    });
+    var mpSearch = $('#myprod-search'); if (mpSearch) mpSearch.addEventListener('input', renderMyProducts);
+    var mpBackup = $('#myprod-backup'); if (mpBackup) mpBackup.addEventListener('click', myProductsBackup);
+    var mpRestore = $('#myprod-restore');
+    if (mpRestore) mpRestore.addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) myProductsRestore(e.target.files[0]);
+      mpRestore.value = '';
+    });
   }
   function scrollToList(sel) {
     var el = $(sel);
@@ -3430,13 +3656,608 @@
     if (!OFF.cos) { renderOfficialLoadState(); return; }
     var ct = $('#offtab-cos-n'); if (ct) ct.textContent = offNumComma(OFF.cos.items.length);
     var ht = $('#offtab-hf-n'); if (ht) ht.textContent = offNumComma(OFF.hf.items.length);
+    var ot = $('#offtab-otc-n'); if (ot && OFF.otc) ot.textContent = offNumComma(OFF.otc.items.length);
     renderOfficialLoadState();
     renderOfficialCos();
     renderOfficialHf();
     renderObf();
+    renderMyProducts();
+    if (OFF.otc) renderOfficialOtc();
     updateOfficialSubtabs();
+    onOfficialSubEnter();
   }
 
+
+  // ═══════════════════════════════════════════════════════════════
+  // v2.1 — 💊 국내 의약품(e약은요) · 🇺🇸 NIH DSLD 직구 영양제
+  //        · 📷 사진 OCR(브라우저 내 무료) · 📝 내 제품(localStorage)
+  // ═══════════════════════════════════════════════════════════════
+
+  // ── 💊 국내 의약품 (e약은요) — 서브탭 처음 열 때 1회 lazy-load ──
+  function ensureOtcData() {
+    if (OFF.otc) return Promise.resolve();
+    if (OFF.otcLoading) return OFF.otcLoading;
+    OFF.otcError = null;
+    OFF.otcLoading = fetchOfficialJson('data/official-otc-drugs.json').then(function (j) {
+      OFF.otc = j;
+      OFF.otcHay = (j.items || []).map(function (x) {
+        return [x.entp, x.name, x.seq, x.efcy, x.use, x.atpn, x.warn, x.intrc, x.se, x.storage].join(' ').toLowerCase();
+      });
+      OFF.otcLoading = null;
+      renderOtcLoadState();
+      var nt = $('#offtab-otc-n'); if (nt) nt.textContent = offNumComma(OFF.otc.items.length);
+      renderOfficialOtc();
+      renderOfficialLoadState();
+      return true;
+    }).catch(function (err) {
+      OFF.otcError = err; OFF.otcLoading = null;
+      renderOtcLoadState();
+      return false;
+    });
+    renderOtcLoadState();
+    return OFF.otcLoading;
+  }
+  function renderOtcLoadState() {
+    var ld = $('#otc-loading'), err = $('#otc-error'), cnt = $('#off-otc-count');
+    if (ld) ld.hidden = !OFF.otcLoading;
+    if (err) {
+      if (OFF.otcError && !OFF.otc) {
+        err.hidden = false;
+        err.innerHTML = '⚠️ 국내 의약품 데이터를 불러오지 못했어요. (' + esc(String(OFF.otcError.message || OFF.otcError)) + ')<br><small>네트워크 연결을 확인하거나 잠시 후 다시 시도해 주세요.</small><br><button type="button" class="btn tiny primary" id="otc-retry">↻ 다시 시도</button>';
+        var rb = $('#otc-retry'); if (rb) rb.addEventListener('click', function () { OFF.otcError = null; ensureOtcData(); });
+      } else { err.hidden = true; err.innerHTML = ''; }
+    }
+    if (cnt && !OFF.otc) cnt.textContent = OFF.otcLoading ? '국내 의약품 공식 정보를 불러오는 중…' : '';
+  }
+  function otcFiltered() {
+    if (!OFF.otc) return [];
+    var q = (offState.otcQuery || '').trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    var hay = OFF.otcHay, out = [];
+    for (var i = 0; i < hay.length; i++) {
+      if (!tokens.length) { out.push(i); continue; }
+      var h = hay[i], ok = true;
+      for (var t = 0; t < tokens.length; t++) { if (h.indexOf(tokens[t]) < 0) { ok = false; break; } }
+      if (ok) out.push(i);
+    }
+    return out;
+  }
+  function otcCardHtml(i) {
+    var x = OFF.otc.items[i];
+    return '<article class="off-card otc-card" data-otc-idx="' + i + '">' +
+      '<div class="off-card-head"><b class="off-name">' + esc(x.name) + '</b></div>' +
+      '<div class="off-meta"><span>🏭 ' + esc(x.entp || '업체명 미기재') + '</span><span>품목기준코드 ' + esc(x.seq) + '</span></div>' +
+      (x.efcy ? '<p class="off-origin">💊 ' + esc(x.efcy.length > 110 ? x.efcy.slice(0, 110) + '…' : x.efcy) + '</p>' : '') +
+      '<div class="off-badges"><button type="button" class="off-deep-btn" data-otc-open="' + i + '">📄 복용법·주의사항·낱알 사진 보기 →</button></div>' +
+      '</article>';
+  }
+  function renderOfficialOtc() {
+    if (!OFF.otc) return;
+    var list = otcFiltered();
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / OFF_OTC_PAGE_SIZE));
+    if (offState.otcPage > pages) offState.otcPage = pages;
+    if (offState.otcPage < 1) offState.otcPage = 1;
+    var start = (offState.otcPage - 1) * OFF_OTC_PAGE_SIZE;
+    var pageItems = list.slice(start, start + OFF_OTC_PAGE_SIZE);
+    var q = (offState.otcQuery || '').trim();
+    var cnt = $('#off-otc-count');
+    if (cnt) cnt.innerHTML = '국내 의약품(e약은요) <b>' + offNumComma(OFF.otc.items.length) + '건</b> 중 <b>' + offNumComma(total) + '건</b>' +
+      (q ? ' · 검색 “' + esc(q) + '”' : '') + ' · ' + offState.otcPage + '/' + pages + '페이지' +
+      (OFF.otc.meta && OFF.otc.meta.totalCount ? ' <span class="off-hint">(원천 ' + offNumComma(OFF.otc.meta.totalCount) + '건)</span>' : '');
+    var box = $('#off-otc-list');
+    if (box) {
+      box.innerHTML = pageItems.length ? pageItems.map(otcCardHtml).join('') :
+        '<div class="empty-state off-empty">조건에 맞는 의약품이 없어요. 다른 검색어(제품명·업체명·효능)를 입력해 보세요.<br><button type="button" class="chip mini" id="otc-reset2">↺ 검색 초기화</button></div>';
+      var r2 = $('#otc-reset2');
+      if (r2) r2.addEventListener('click', function () {
+        offState.otcQuery = ''; offState.otcPage = 1;
+        var si = $('#off-otc-search'); if (si) si.value = '';
+        renderOfficialOtc();
+      });
+    }
+    renderPager('#off-otc-pager', offState.otcPage, pages, 'otc');
+  }
+  function otcTextBlock(title, text) {
+    if (!text) return '';
+    return '<div class="m-block otc-block"><h4>' + title + '</h4><p>' + esc(text) + '</p></div>';
+  }
+  function openOtcModal(i) {
+    var x = OFF.otc && OFF.otc.items[i];
+    if (!x) return;
+    var html = '<div class="m-top"><span class="cat-badge major drug">💊 국내 의약품 · 식약처 e약은요</span>' +
+      (x.img ? '<span class="mini-badge guide">낱알 사진 있음</span>' : '') + '</div>' +
+      '<h3 class="m-name" id="modal-title">' + esc(x.name) + '</h3>' +
+      '<div class="m-en">' + esc(x.entp || '업체명 미기재') + ' · 품목기준코드 ' + esc(x.seq) + (x.updateDe ? ' · 최종 변경 ' + esc(x.updateDe) : '') + '</div>' +
+      '<div class="otc-photo-row">' +
+      (x.img ? '<img class="otc-photo" src="' + esc(x.img) + '" alt="' + esc(x.name) + ' 낱알 사진" loading="lazy" referrerpolicy="no-referrer">' : '<div class="otc-noimg">공식 데이터에 낱알 사진이 없어요</div>') +
+      '<p class="otc-photo-note">낱알 사진 출처: 식품의약품안전처 의약품개요정보(e약은요). 사진이 보이지 않으면 공식 원문(data.go.kr 15075057)을 확인하세요.</p></div>' +
+      otcTextBlock('💊 효능 · 효과', x.efcy) +
+      otcTextBlock('🥄 사용법 · 용법 · 용량', x.use) +
+      otcTextBlock('⚠️ 주의사항 경고 (복용 전 꼭 확인)', x.warn) +
+      otcTextBlock('⚠️ 주의사항', x.atpn) +
+      otcTextBlock('🧬 상호작용 (다른 약·음식과 함께)', x.intrc) +
+      otcTextBlock('💥 부작용', x.se) +
+      otcTextBlock('🧊 보관법', x.storage) +
+      '<div class="m-reviewed">공식 출처: 식품의약품안전처 의약품개요정보(e약은요 · 공공데이터포털 data.go.kr 15075057). 공개 허가사항 개요 기반 참고용이며 진단·처방·복용 변경을 대체하지 않습니다. 복용 전 제품 설명서와 의사·약사 상담을 우선하세요.</div>' +
+      '<div class="m-actions"><a class="btn ghost tiny" href="https://www.data.go.kr/data/15075057/fileData.do" target="_blank" rel="noopener noreferrer">↗ 공식 원문 보기 (data.go.kr)</a></div>';
+    $('#modal-body').innerHTML = html;
+    var modal = $('#modal');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-panel').scrollTop = 0;
+  }
+
+  // ── 🇺🇸 NIH DSLD (CC0 · 키 불필요 · CORS *) 실시간 검색 & 라벨 상세 ──
+  var DS_BASE = 'https://api.ods.od.nih.gov/dsld/v9';
+  var DS_PAGE = 12;
+  var DS = { query: '', from: 0, size: DS_PAGE, count: 0, items: [], loading: false, error: null, lastParams: null, lastId: null };
+
+  function renderDsldStatus() {
+    var st = $('#dsld-status'); if (!st) return;
+    if (DS.loading) { st.className = 'obf-status loading'; st.textContent = '🇺🇸 NIH DSLD에서 “' + DS.query + '” 제품을 찾는 중…'; return; }
+    if (DS.error) { st.className = 'obf-status error'; st.textContent = '⚠️ NIH DSLD에 연결하지 못했어요 (' + (DS.error.message || DS.error) + '). 잠시 후 다시 검색해 보세요.'; return; }
+    if (!DS.query) { st.className = 'obf-status'; st.textContent = '브랜드·제품명을 영어로 검색해 보세요. 예: NOW Magnesium · Thorne Vitamin D · Life Extension'; return; }
+    if (!DS.items.length) { st.className = 'obf-status none'; st.textContent = '“' + DS.query + '” 검색 결과가 없어요. 브랜드·제품명을 영어로 다시 입력해 보세요. 예: NOW Magnesium · Thorne Vitamin D · Life Extension'; return; }
+    st.className = 'obf-status';
+    st.textContent = '🇺🇸 NIH ODS Dietary Supplement Label Database (DSLD, CC0) · 전체 ' + offNumComma(DS.count) + '개 중 ' + DS.items.length + '개 표시 · 제품을 누르면 라벨 상세와 심층 DB 매칭·상호작용·UL 확인을 보여줍니다.';
+  }
+  function dsldCardHtml(p, idx) {
+    var brand = p.brandName || '';
+    var name = p.fullName || '(제품명 없음)';
+    var net = (p.netContents || []).map(function (n) { return n.display || ''; }).filter(Boolean).join(' · ');
+    return '<article class="obf-card-item dsld-card" data-dsld-idx="' + idx + '" data-dsld-id="' + esc(p._id || p.id || '') + '">' +
+      '<span class="obf-brand">' + esc(brand || '브랜드 미상') + '</span>' +
+      '<div class="obf-name">' + esc(name) + '</div>' +
+      (net ? '<div class="obf-qty">' + esc(net) + '</div>' : '') +
+      (p.offMarket ? '<span class="dsld-off">판매 중지(off market) 라벨</span>' : '') +
+      (p.entryDate ? '<div class="dsld-date">등록 ' + esc(p.entryDate) + '</div>' : '') +
+      '<button type="button" class="obf-pick" data-dsld-open="' + esc(p._id || p.id || '') + '">🇺🇸 라벨 상세 보기 →</button>' +
+      '</article>';
+  }
+  function renderDsld() {
+    renderDsldStatus();
+    var box = $('#dsld-results'); if (!box) return;
+    box.innerHTML = (DS.items || []).map(dsldCardHtml).join('');
+    var more = $('#dsld-more');
+    if (more) {
+      more.innerHTML = (DS.items.length > 0 && DS.items.length < DS.count)
+        ? '<button type="button" class="chip mini" id="dsld-more-btn">＋ 더 보기 (' + DS.items.length + ' / ' + offNumComma(DS.count) + ')</button>'
+        : '';
+      var mb = $('#dsld-more-btn');
+      if (mb) mb.addEventListener('click', function () {
+        if (DS.loading || !DS.lastParams) return;
+        dsldFetchAppend();
+      });
+    }
+    var clear = $('#dsld-clear-btn'); if (clear) clear.hidden = !DS.query && !DS.items.length;
+  }
+  function dsldRequest(params) {
+    var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(DS_BASE + '/search-filter?' + qs, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function dsldRun(params) {
+    return dsldRequest(params).then(function (j) {
+      var hits = (j && j.hits) || [];
+      var cnt = j && j.stats ? Number(j.stats.count || 0) : hits.length;
+      return { hits: hits, count: cnt };
+    });
+  }
+  function dsldFetch(query, from, append) {
+    query = String(query || '').trim();
+    if (!query) { toast('검색할 제품명·브랜드명을 영어로 입력해 주세요'); var inp = $('#dsld-search'); if (inp) inp.focus(); return; }
+    if (append) { dsldFetchAppend(); return; }
+    DS.query = query; DS.error = null; DS.loading = true; DS.from = 0; DS.items = []; DS.count = 0; DS.lastParams = null;
+    renderDsld();
+    var tokens = query.split(/\s+/).filter(Boolean);
+    var size = DS_PAGE;
+    var cands = [];
+    if (tokens.length >= 2) {
+      cands.push({ label: 'brand+product', params: { q: '*', brand: tokens[0], product_name: tokens.slice(1).join(' '), status: 1, from: 0, size: size } });
+      cands.push({ label: 'product', params: { q: '*', product_name: query, status: 1, from: 0, size: size } });
+      cands.push({ label: 'brand', params: { q: '*', brand: query, status: 1, from: 0, size: size } });
+      cands.push({ label: 'q', params: { q: query, status: 1, sort_by: '_score', sort_order: 'desc', from: 0, size: size } });
+    } else {
+      cands.push({ label: 'product', params: { q: '*', product_name: query, status: 1, from: 0, size: size } });
+      cands.push({ label: 'brand', params: { q: '*', brand: query, status: 1, from: 0, size: size } });
+      cands.push({ label: 'q', params: { q: query, status: 1, sort_by: '_score', sort_order: 'desc', from: 0, size: size } });
+    }
+    function attempt(idx) {
+      if (idx >= cands.length) return Promise.resolve({ hits: [], count: 0, params: cands[cands.length - 1].params });
+      var c = cands[idx];
+      return dsldRun(c.params).then(function (res) {
+        res.params = c.params; res.label = c.label;
+        if (res.hits.length || idx === cands.length - 1) return res;
+        return attempt(idx + 1);
+      });
+    }
+    attempt(0).then(function (res) {
+      DS.loading = false; DS.error = null;
+      DS.lastParams = res.params;
+      DS.items = res.hits.map(function (h) { var src = h._source || {}; src._id = h._id; return src; });
+      DS.count = res.count || DS.items.length;
+      DS.from = DS.items.length;
+      renderDsld();
+    }).catch(function (err) {
+      DS.loading = false; DS.error = err; renderDsld();
+    });
+  }
+  function dsldFetchAppend() {
+    if (!DS.lastParams || DS.loading) return;
+    DS.loading = true; DS.error = null;
+    renderDsldStatus();
+    var more = $('#dsld-more'); if (more) more.innerHTML = '<span class="pager-info">불러오는 중…</span>';
+    var p = {};
+    Object.keys(DS.lastParams).forEach(function (k) { p[k] = DS.lastParams[k]; });
+    p.from = DS.items.length;
+    dsldRun(p).then(function (res) {
+      DS.loading = false;
+      var incoming = res.hits.map(function (h) { var src = h._source || {}; src._id = h._id; return src; });
+      var seen = {};
+      DS.items.forEach(function (x) { seen[x._id] = 1; });
+      incoming.forEach(function (x) { if (!seen[x._id]) { seen[x._id] = 1; DS.items.push(x); } });
+      DS.count = res.count || DS.count;
+      DS.from = DS.items.length;
+      renderDsld();
+    }).catch(function (err) {
+      DS.loading = false; DS.error = err; renderDsld();
+    });
+  }
+  function dsldUnit(unitRaw) {
+    var u = String(unitRaw || '').toLowerCase().trim();
+    if (u.indexOf('mcg') === 0 || u === 'ug' || u.indexOf('µg') === 0 || u.indexOf('㎍') === 0) return 'mcg';
+    if (u.indexOf('mg') === 0 || u.indexOf('㎎') === 0) return 'mg';
+    if (u === 'g' || u.indexOf('gram') === 0) return 'g';
+    if (u === 'iu') return 'IU';
+    return unitRaw;
+  }
+  function dsldServingText(label) {
+    var ss = (label.servingSizes || [])[0];
+    if (!ss) return '';
+    var qty = ss.minQuantity === ss.maxQuantity ? String(ss.minQuantity) : (ss.minQuantity + '~' + ss.maxQuantity);
+    var per = '';
+    if (ss.minDailyServings != null) per = ss.minDailyServings === ss.maxDailyServings ? (' · 1일 ' + ss.minDailyServings + '회') : (' · 1일 ' + ss.minDailyServings + '~' + ss.maxDailyServings + '회');
+    return '1회 ' + qty + ' ' + (ss.unit || '') + per;
+  }
+  function dsldMatchIngredient(row) {
+    var names = [];
+    if (row.name) names.push(row.name);
+    if (row.notes) names.push(String(row.notes).replace(/\(Form:[^)]*\)/i, '').replace(/Note:.*$/i, '').trim());
+    for (var i = 0; i < names.length; i++) {
+      var ing = matchParsedIngredient(names[i]);
+      if (ing) return ing;
+    }
+    if (row.ingredientGroup) {
+      var g = matchParsedIngredient(row.ingredientGroup);
+      if (g) return g;
+    }
+    return null;
+  }
+  function dsldUlCheck(ing, q) {
+    if (!ing || !ing.nutrients || !ing.nutrients.length || !q || q.quantity == null) return null;
+    var spec = ing.nutrients[0];
+    var nut = NUT_BY_ID[spec.nutrient];
+    if (!nut) return null;
+    var conv = convertParsedAmount(ing, Number(q.quantity), dsldUnit(q.unit));
+    if (conv.value == null || isNaN(conv.value)) return null;
+    var value = conv.value;
+    var ul = ulFor(nut);
+    var target = nut[state.ref] ? nut[state.ref][state.sex] : null;
+    return {
+      value: value, unit: nut.unit, conv: conv,
+      ul: ul, ulPct: ul ? Math.round((value / ul) * 100) : null,
+      target: target, rdaPct: target ? Math.round((value / target) * 100) : null,
+      over: !!(ul && value > ul), isRef: !!nut.ulIsReference
+    };
+  }
+  function rulesBetween(idSet) {
+    var hits = [];
+    RULES.forEach(function (r) {
+      if (r.a === r.b) return;
+      if (idSet[r.a] && idSet[r.b]) hits.push(r);
+    });
+    hits.sort(function (a, b) { return SEV[a.severity].order - SEV[b.severity].order || a.id.localeCompare(b.id); });
+    return hits;
+  }
+  function openDsldLabel(id) {
+    DS.lastId = id;
+    var body = $('#modal-body');
+    body.innerHTML = '<div class="m-top"><span class="cat-badge major supp">🇺🇸 NIH DSLD 라벨</span></div><h3 class="m-name" id="modal-title">라벨 #' + esc(id) + ' 불러오는 중…</h3><p class="parse-empty">NIH ODS Dietary Supplement Label Database에서 라벨 상세를 받아오고 있어요…</p>';
+    var modal = $('#modal'); modal.hidden = false; document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-panel').scrollTop = 0;
+    fetch(DS_BASE + '/label/' + encodeURIComponent(id), { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (label) { renderDsldLabelModal(label); })
+      .catch(function (err) {
+        body.innerHTML = '<div class="m-top"><span class="cat-badge major supp">🇺🇸 NIH DSLD 라벨</span></div><h3 class="m-name" id="modal-title">🇺🇸 NIH DSLD 라벨 #' + esc(id) + '</h3><p class="parse-empty">라벨을 불러오지 못했어요. (' + esc(String(err && err.message ? err.message : err)) + ') 잠시 후 다시 시도해 주세요.</p>';
+      });
+  }
+  function renderDsldLabelModal(label) {
+    var rows = label.ingredientRows || [];
+    var matchedIds = [];
+    var rowInfo = rows.map(function (r) {
+      var ing = dsldMatchIngredient(r);
+      var qs = (r.quantity || []).map(function (q) {
+        var dv = (q.dailyValueTargetGroup || [])[0];
+        return { raw: q, qty: q.quantity, unit: q.unit, text: (q.quantity != null ? (fmtAmount(q.quantity) + ' ' + (q.unit || '')) : ''), percent: dv && dv.percent != null ? dv.percent : null, servingQty: q.servingSizeQuantity, servingUnit: q.servingSizeUnit };
+      });
+      var check = qs.length ? dsldUlCheck(ing, qs[0].raw) : null;
+      if (ing && matchedIds.indexOf(ing.id) < 0) matchedIds.push(ing.id);
+      return { row: r, ing: ing, qs: qs, check: check };
+    });
+    // 상호작용: 라벨 성분끼리 + 내 루틴과
+    var idSet = {};
+    matchedIds.forEach(function (id) { idSet[id] = 1; });
+    var routineIds = [];
+    state.routine.forEach(function (e) { if (!e.custom && ING_BY_ID[e.id]) { routineIds.push(e.id); idSet[e.id] = 1; } });
+    var hits = rulesBetween(idSet);
+    var ulLines = [];
+    rowInfo.forEach(function (ri) {
+      if (!ri.ing) return;
+      if (ri.check) {
+        var c = ri.check;
+        ulLines.push('<li class="' + (c.over ? 'over' : 'ok') + '"><b>1회 ' + esc(fmtAmount(c.value)) + ' ' + esc(c.unit) + '</b>' +
+          (c.rdaPct != null ? ' · 권장량의 ' + c.rdaPct + '%' : '') +
+          (c.ul ? ' · ' + (c.isRef ? '참고 경고선' : '상한섭취량(UL)') + ' ' + esc(fmtAmount(c.ul)) + ' ' + esc(c.unit) + '의 ' + c.ulPct + '%' + (c.over ? ' ⚠️ 초과!' : '') : ' · UL 미설정') +
+          ' <small>(' + esc(ri.ing.name.split(' (')[0]) + ' · ' + (state.ref === 'kr' ? 'KDRIs 2025' : 'NIH ODS') + ' ' + (state.sex === 'f' ? '여성' : '남성') + ' 기준)</small></li>');
+      } else if (!ri.ing.nutrients || !ri.ing.nutrients.length) {
+        // 영양소 게이지 비추적 성분은 생략
+      }
+    });
+    var rowHtml = rowInfo.map(function (ri) {
+      var r = ri.row;
+      var name = r.name || (r.notes ? String(r.notes).slice(0, 80) : '(성분명 없음)');
+      var qText = ri.qs.map(function (q) { return q.text; }).filter(Boolean).join(' / ') || '<span class="dsld-na">수량 미기재</span>';
+      var pct = ri.qs.map(function (q) { return q.percent != null ? (q.percent + '%') : null; }).filter(Boolean).join(' / ');
+      var sub = [];
+      if (r.notes) sub.push(String(r.notes).slice(0, 90));
+      if (r.forms && r.forms.length) sub.push('형태: ' + r.forms.map(function (f) { return f.name; }).filter(Boolean).slice(0, 3).join(', '));
+      return '<li class="dsld-ing-row' + (ri.ing ? ' matched' : '') + '">' +
+        '<div class="dsld-ing-main"><b>' + esc(name) + '</b>' + (ri.ing ? '<button type="button" class="dsld-deep-btn" data-open-ing="' + esc(ri.ing.id) + '">🔬 ' + esc(ri.ing.name.split(' (')[0]) + ' 심층 보기 →</button>' : '') + '</div>' +
+        (sub.length ? '<div class="dsld-ing-sub">' + esc(sub.join(' · ')) + '</div>' : '') +
+        '<div class="dsld-ing-amt"><span>1회 섭취량 <b>' + qText + '</b></span>' + (pct ? '<span>%DV <b>' + esc(pct) + '</b></span>' : '') + '</div>' +
+        (ri.check ? '<div class="dsld-ul-line' + (ri.check.over ? ' over' : '') + '">' + (ri.check.over ? '⚠️ ' : '📏 ') + '권장량의 ' + ri.check.rdaPct + '%' + (ri.check.ul ? ' · ' + (ri.check.isRef ? '참고선' : 'UL') + '의 ' + ri.check.ulPct + '%' + (ri.check.over ? ' — 상한 초과 주의!' : '') : '') + '</div>' : '') +
+        '</li>';
+    }).join('');
+    var hitsHtml = hits.length ? hits.map(function (r) {
+      var a = ING_BY_ID[r.a], b = ING_BY_ID[r.b];
+      var aR = routineIds.indexOf(r.a) >= 0, bR = routineIds.indexOf(r.b) >= 0;
+      var where = (aR && bR) ? '내 루틴 성분끼리' : ((aR || bR) ? '내 루틴과 라벨 성분' : '이 라벨 성분끼리');
+      return '<div class="sim-alert ' + (r.severity === 'critical' ? '' : (r.severity === 'synergy' ? 'good' : 'warn')) + '">' + SEV[r.severity].emoji + ' <b>' + esc((a ? a.name.split(' (')[0] : r.a) + ' × ' + (b ? b.name.split(' (')[0] : r.b)) + '</b> — ' + esc(r.advice || r.title || '') + ' <small>(' + where + ')</small></div>';
+    }).join('') : '<div class="sim-alert good">이 라벨 성분과 내 루틴 사이에 확인된 상호작용 규칙은 없어요.</div>';
+    var others = (label.otheringredients && label.otheringredients.ingredients) || [];
+    var otherHtml = others.length ? others.map(function (o) { return '<span class="m-chip">' + esc(o.name) + '</span>'; }).join('') : '';
+    var net = (label.netContents || []).map(function (n) { return n.display || ''; }).filter(Boolean).join(' · ');
+    var serving = dsldServingText(label);
+    var srcUrl = 'https://dsld.od.nih.gov/label/' + encodeURIComponent(label.id || '');
+    var html = '<div class="m-top"><span class="cat-badge major supp">🇺🇸 NIH ODS DSLD · CC0</span>' +
+      (label.productType && label.productType.langualCodeDescription ? '<span class="mini-badge guide">' + esc(label.productType.langualCodeDescription) + '</span>' : '') +
+      '<span class="mini-badge guide">라벨 #' + esc(label.id || '') + '</span></div>' +
+      '<h3 class="m-name" id="modal-title">' + esc(label.brandName || '브랜드 미상') + ' · ' + esc(label.fullName || '제품명 미상') + '</h3>' +
+      '<div class="m-en">' + (net ? '내용량 ' + esc(net) + ' · ' : '') + (serving ? esc(serving) : '1회 섭취량 정보 없음') + (label.upcSku ? ' · UPC ' + esc(label.upcSku) : '') + '</div>' +
+      '<div class="m-block"><h4>🧾 라벨 성분 · 1회 섭취량 · %DV <small class="form-hint">(' + rowInfo.length + '개 행 · 심층 DB 매칭 ' + matchedIds.length + '종)</small></h4>' +
+      '<ul class="dsld-ing-list">' + (rowHtml || '<li class="dsld-na">성분 행 정보가 없어요</li>') + '</ul>' +
+      '<p class="dsld-note">%DV는 미국 FDA 일일영양소 기준비율이며, 라벨 원문의 1회 섭취량 기준입니다.</p></div>' +
+      '<div class="m-block"><h4>🔎 심층 DB 226종 자동 매칭 · 상한섭취량(UL) 확인</h4>' +
+      (ulLines.length ? '<ul class="dsld-ul-list">' + ulLines.join('') + '</ul>' : '<p class="dsld-note">UL 확인이 가능한 영양소 성분이 매칭되지 않았어요.</p>') +
+      (matchedIds.length ? '<div class="m-chips">' + matchedIds.map(function (id) { var ing = ING_BY_ID[id]; return '<button type="button" class="supp-link" data-open-ing="' + esc(id) + '">🔬 ' + esc(ing.name) + ' →</button>'; }).join('') + '</div>' : '') +
+      '</div>' +
+      '<div class="m-block"><h4>🧬 상호작용 주의 (' + hits.length + '건)</h4><div class="sim-inter-list">' + hitsHtml + '</div>' +
+      (routineIds.length ? '' : '<p class="dsld-note">내 루틴이 비어 있어 이 라벨 성분끼리만 검사했어요. 내 스케줄에 약·영양제를 담으면 내 루틴과의 상호작용도 함께 확인합니다.</p>') + '</div>' +
+      (otherHtml ? '<div class="m-block"><h4>🌿 기타 원료</h4><div class="m-chips">' + otherHtml + '</div></div>' : '') +
+      '<div class="m-block"><h4>📎 출처</h4><div class="m-sources"><a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">NIH ODS Dietary Supplement Label Database (DSLD) 라벨 #' + esc(label.id || '') + ' ↗</a> <a href="https://dsld.od.nih.gov/" target="_blank" rel="noopener noreferrer">DSLD 소개 ↗</a></div></div>' +
+      '<div class="m-reviewed">출처: NIH ODS Dietary Supplement Label Database (DSLD, CC0) — 미국 라벨 원문 기반이며 국내 허가사항과 다를 수 있습니다. 참고용이며 진단·처방·복용 변경을 대체하지 않습니다. 복용 전 의사·약사와 상담하세요.</div>';
+    var body = $('#modal-body');
+    body.innerHTML = html;
+    var modal = $('#modal'); modal.hidden = false; document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-panel').scrollTop = 0;
+  }
+
+  // ── 📷 사진으로 전성분 읽기 (tesseract.js · 버튼으로 사진을 고른 뒤에만 CDN에서 lazy-load · 브라우저 내 처리) ──
+  var TESS_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  var OCR = { scriptPromise: null, busy: false };
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (OCR.scriptPromise) return OCR.scriptPromise;
+    OCR.scriptPromise = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = TESS_CDN; sc.async = true;
+      sc.onload = function () { if (window.Tesseract) resolve(window.Tesseract); else reject(new Error('Tesseract 객체 없음')); };
+      sc.onerror = function () { OCR.scriptPromise = null; reject(new Error('CDN 연결 실패')); };
+      document.head.appendChild(sc);
+    });
+    return OCR.scriptPromise;
+  }
+  function setOcrStatus(text, kind) {
+    var el = $('#ocr-status'); if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; el.className = 'ocr-status'; return; }
+    el.hidden = false; el.className = 'ocr-status' + (kind ? ' ' + kind : ''); el.textContent = text;
+  }
+  function formatOcrText(raw) {
+    return String(raw || '').replace(/\r/g, '\n')
+      .split('\n').map(function (l) { return l.replace(/[ \t]+/g, ' ').trim(); })
+      .filter(function (l) { return l.length >= 1; }).join('\n');
+  }
+  function runOcrFile(file) {
+    if (!file) return;
+    if (OCR.busy) { toast('사진을 읽는 중이에요. 잠시만 기다려 주세요'); return; }
+    OCR.busy = true;
+    setOcrStatus('📷 사진 준비 중…', 'loading');
+    var btn = $('#ocr-pick-btn'); if (btn) btn.disabled = true;
+    var worker = null;
+    function finish() { OCR.busy = false; if (btn) btn.disabled = false; }
+    loadTesseract().then(function (T) {
+      setOcrStatus('로딩 중... 글자 읽기 도구를 준비하는 중이에요 (처음 한 번만 받아요)', 'loading');
+      var logger = function (m) {
+        if (!m) return;
+        if (m.status === 'recognizing text') {
+          setOcrStatus('글자 읽는 중 ' + Math.round((m.progress || 0) * 100) + '%', 'loading');
+        } else if (m.status && /loading|initializing/i.test(m.status)) {
+          setOcrStatus('로딩 중... ' + m.status + (m.progress ? ' ' + Math.round(m.progress * 100) + '%' : ''), 'loading');
+        }
+      };
+      return Promise.resolve(T.createWorker('kor+eng', 1, { logger: logger })).then(function (w) {
+        worker = w;
+        setOcrStatus('글자 읽는 중 0%', 'loading');
+        return worker.recognize(file);
+      }).then(function (res) {
+        if (worker && worker.terminate) { try { worker.terminate(); } catch (e) {} }
+        finish();
+        var text = formatOcrText(res && res.data ? res.data.text : '');
+        if (!text) {
+          setOcrStatus('글자를 찾지 못했어요. 글자가 더 선명하게 나오게 다시 찍거나, 아이폰 사진 앱에서 글자를 길게 눌러 복사해 붙여 넣어 주세요.', 'error');
+          return;
+        }
+        var ta = $('#cos-parser-text'); if (ta) ta.value = text;
+        offState.parsedProduct = '📷 사진 OCR · ' + (file.name || '사진');
+        setOcrStatus('✅ 글자 읽기 완료 — 전성분 입력칸에 채웠어요. 필요 없는 글자는 지운 뒤 다시 분석해 보세요.', 'ok');
+        runCosParser();
+        var card = $('#cos-parser-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        toast('사진에서 글자를 읽어 전성분 칸에 채웠어요');
+      });
+    }).catch(function (err) {
+      if (worker && worker.terminate) { try { worker.terminate(); } catch (e2) {} }
+      finish();
+      setOcrStatus('⚠️ 사진 글자 읽기에 실패했어요 (' + String(err && err.message ? err.message : err) + '). 인식률이 낮으면 아이폰 사진 앱에서 글자를 길게 눌러 복사해 붙여 넣어도 돼요.', 'error');
+    });
+  }
+
+  // ── 📝 내 제품 (localStorage + 백업 파일 · 서버 저장 0) ──
+  var MYPROD_KEY = 'label-lab-myproducts-v1';
+  var MY_PRODUCTS = [];
+  function cleanMyProduct(x) {
+    if (!x || typeof x.name !== 'string' || typeof x.ingredients !== 'string') return null;
+    if (!x.name.trim() || !x.ingredients.trim()) return null;
+    return {
+      id: String(x.id || ('mp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6))),
+      name: String(x.name).trim().slice(0, 80), brand: String(x.brand || '').trim().slice(0, 60),
+      ingredients: String(x.ingredients).trim().slice(0, 6000), memo: String(x.memo || '').trim().slice(0, 200),
+      savedAt: String(x.savedAt || new Date().toISOString())
+    };
+  }
+  function loadMyProducts() {
+    try {
+      var raw = localStorage.getItem(MYPROD_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      MY_PRODUCTS = Array.isArray(arr) ? arr.map(cleanMyProduct).filter(Boolean) : [];
+    } catch (e) { MY_PRODUCTS = []; }
+    var nt = $('#offtab-myprod-n'); if (nt) nt.textContent = MY_PRODUCTS.length;
+  }
+  function saveMyProducts() {
+    try { localStorage.setItem(MYPROD_KEY, JSON.stringify(MY_PRODUCTS)); } catch (e) { /* 저장 불가 환경 무시 */ }
+    var nt = $('#offtab-myprod-n'); if (nt) nt.textContent = MY_PRODUCTS.length;
+  }
+  function myProdFiltered() {
+    var el = $('#myprod-search');
+    var q = (el && el.value || '').trim().toLowerCase();
+    if (!q) return MY_PRODUCTS;
+    return MY_PRODUCTS.filter(function (p) { return [p.name, p.brand, p.memo, p.ingredients].join(' ').toLowerCase().indexOf(q) >= 0; });
+  }
+  function myProdIssueUrl(p) {
+    var title = '[제품 제보] ' + (p.brand ? p.brand + ' · ' : '') + p.name;
+    var body = '라벨 랩 "내 제품" 목록에서 제보해요.\n\n- 제품명: ' + p.name + '\n- 브랜드: ' + (p.brand || '') + '\n- 전성분: ' + p.ingredients + (p.memo ? '\n- 메모: ' + p.memo : '') + '\n\n(공개 사전에 반영되면 좋겠어요. 이 내용은 GitHub 이슈에만 올라가며 라벨 랩 서버에는 저장되지 않아요.)';
+    return 'https://github.com/smartlabellab/label-lab/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  }
+  function renderMyProducts() {
+    var box = $('#myprod-list'); if (!box) return;
+    var list = myProdFiltered();
+    var st = $('#myprod-status');
+    var nt = $('#offtab-myprod-n'); if (nt) nt.textContent = MY_PRODUCTS.length;
+    if (st) st.textContent = MY_PRODUCTS.length ? ('내 제품 ' + MY_PRODUCTS.length + '개 저장됨' + (list.length !== MY_PRODUCTS.length ? ' · 검색 결과 ' + list.length + '개' : '')) : '';
+    if (!MY_PRODUCTS.length) {
+      box.innerHTML = '<div class="routine-empty">아직 등록한 제품이 없어요. 위에서 제품명·전성분을 입력해 저장하거나, 파서에서 “💾 내 제품에 저장”을 눌러 보세요.</div>';
+      return;
+    }
+    if (!list.length) { box.innerHTML = '<div class="routine-empty">검색어에 맞는 내 제품이 없어요.</div>'; return; }
+    box.innerHTML = list.map(function (p) {
+      var ingCount = splitCosmeticList(p.ingredients).length;
+      return '<article class="myprod-item" data-myprod-id="' + esc(p.id) + '">' +
+        '<div class="myprod-item-top"><div><span class="myprod-brand">' + esc(p.brand || '브랜드 미상') + '</span>' +
+        '<b class="myprod-name">' + esc(p.name) + '</b></div><span class="myprod-date">' + esc(String(p.savedAt || '').slice(0, 10)) + '</span></div>' +
+        (p.memo ? '<p class="myprod-memo">📝 ' + esc(p.memo) + '</p>' : '') +
+        '<p class="myprod-ing">🧴 전성분 ' + ingCount + '개 · ' + esc(p.ingredients.length > 120 ? p.ingredients.slice(0, 120) + '…' : p.ingredients) + '</p>' +
+        '<div class="myprod-actions">' +
+        '<button type="button" class="btn tiny primary" data-myprod-analyze="' + esc(p.id) + '">🔍 다시 분석</button>' +
+        '<a class="btn tiny ghost" href="' + esc(myProdIssueUrl(p)) + '" target="_blank" rel="noopener noreferrer">🌐 공개 사전에 제보하기(선택)</a>' +
+        '<button type="button" class="btn tiny danger-ghost" data-myprod-del="' + esc(p.id) + '">🗑 삭제</button>' +
+        '</div></article>';
+    }).join('');
+  }
+  function addMyProduct() {
+    var nameEl = $('#myprod-name'), brandEl = $('#myprod-brand'), ingEl = $('#myprod-ing'), memoEl = $('#myprod-memo');
+    var name = (nameEl && nameEl.value || '').trim();
+    var ing = (ingEl && ingEl.value || '').trim();
+    if (!name) { toast('제품명을 입력해 주세요'); if (nameEl) nameEl.focus(); return; }
+    if (!ing) { toast('전성분을 입력해 주세요 (붙여넣기 또는 파서 입력칸 가져오기)'); if (ingEl) ingEl.focus(); return; }
+    var p = cleanMyProduct({
+      id: 'mp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name, brand: brandEl ? brandEl.value : '', ingredients: ing, memo: memoEl ? memoEl.value : '', savedAt: new Date().toISOString()
+    });
+    if (!p) return;
+    MY_PRODUCTS.unshift(p); saveMyProducts();
+    if (nameEl) nameEl.value = ''; if (brandEl) brandEl.value = ''; if (ingEl) ingEl.value = ''; if (memoEl) memoEl.value = '';
+    renderMyProducts(); toast('내 제품에 저장했어요 (이 브라우저에만 저장)');
+  }
+  function myProdAnalyze(id) {
+    var p = MY_PRODUCTS.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    var ta = $('#cos-parser-text'); if (ta) ta.value = p.ingredients;
+    offState.parsedProduct = '📝 내 제품 · ' + (p.brand ? p.brand + ' · ' : '') + p.name;
+    runCosParser();
+    var card = $('#cos-parser-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('“' + p.name + '” 전성분을 파서에 다시 불러왔어요');
+  }
+  function saveParserToMyProduct() {
+    var ta = $('#cos-parser-text'); var text = ta ? ta.value.trim() : '';
+    if (!text) { toast('먼저 전성분을 붙여넣거나 사진으로 읽어 주세요'); if (ta) ta.focus(); return; }
+    OFF_SUB = 'myprod'; updateOfficialSubtabs(); onOfficialSubEnter();
+    var ingEl = $('#myprod-ing'); if (ingEl) ingEl.value = text;
+    var nameEl = $('#myprod-name');
+    var pane = $('#off-pane-myprod'); if (pane) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (nameEl) nameEl.focus();
+    toast('전성분을 내 제품 칸에 채웠어요 — 제품명을 입력하고 저장해 주세요');
+  }
+  function myProductsBackup() {
+    var payload = { app: 'label-lab', kind: 'my-products', version: D.meta.version, exportedAt: new Date().toISOString(), products: MY_PRODUCTS };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var now = new Date();
+    var stamp = '' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+    var a = document.createElement('a');
+    a.href = url; a.download = 'label-lab-my-products-' + stamp + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('내 제품 백업 파일을 만들었어요 (다운로드 폴더 확인)');
+  }
+  function myProductsRestore(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var obj = JSON.parse(String(reader.result));
+        var arr = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.products) ? obj.products : null);
+        if (!arr) throw new Error('bad format');
+        var valid = arr.map(cleanMyProduct).filter(Boolean);
+        if (!valid.length) throw new Error('empty');
+        var keys = {};
+        MY_PRODUCTS.forEach(function (p) { keys[(p.name + '|' + p.brand).toLowerCase()] = 1; });
+        var added = 0;
+        valid.forEach(function (p) {
+          var k = (p.name + '|' + p.brand).toLowerCase();
+          if (keys[k]) return;
+          keys[k] = 1;
+          p.id = 'mp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          MY_PRODUCTS.unshift(p); added++;
+        });
+        saveMyProducts(); renderMyProducts();
+        toast('내 제품 불러오기 완료 · ' + added + '개 추가' + (valid.length - added ? ' (' + (valid.length - added) + '개는 이미 있어 건너뜀)' : ''));
+      } catch (err) {
+        toast('불러오기 실패: 라벨 랩 내 제품 백업 파일이 아니에요');
+      }
+    };
+    reader.readAsText(file);
+  }
 
   // ───────────────────────── 전체 렌더 & 시작 ─────────────────────────
   function syncStatic() {
@@ -3458,18 +4279,18 @@
     renderEnc();
     renderFactCheck();
     renderFormulations();
-    renderDebates();
-    renderJournal();
+    renderMyProducts();
     syncStatic();
   }
 
   function init() {
     load();
+    loadMyProducts();
     bindEvents();
     bindOfficialEvents();
     renderAll();
     var h = (location.hash || '').replace('#', '');
-    setTab(['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'debates', 'journal', 'official'].indexOf(h) >= 0 ? h : 'schedule', false);
+    setTab(['schedule', 'interactions', 'nutrition', 'encyclopedia', 'factcheck', 'formulations', 'official'].indexOf(h) >= 0 ? h : 'schedule', false);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

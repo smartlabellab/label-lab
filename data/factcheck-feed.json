@@ -1,0 +1,9 @@
+{
+ "meta": {
+  "source": "PubMed E-utilities + Gemini (GitHub Actions 매일 1편 · 저빈도)",
+  "note": "매일 1편 자동 발행 피드입니다. 지금은 비어 있고, smartlabellab 전용 무료 Gemini 키를 GitHub Secrets(GEMINI_API_KEY)에 넣고 workflows/daily_factcheck.yml을 활성화하면 매일 1편씩 추가됩니다.",
+  "updatedAt": null,
+  "count": 0
+ },
+ "items": []
+}
