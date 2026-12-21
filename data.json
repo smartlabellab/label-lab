@@ -3,7 +3,7 @@
   "appName": "라벨 랩",
   "appNameEn": "LABEL LAB",
   "tagline": "약 · 영양제 · 스킨케어를 한눈에 정리하는 나만의 라벨 실험실",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "reviewed": "2026-12-21",
   "disclaimer": "본 도구는 식약처·NIH ODS·FDA 등 공식 근거 기반의 교육·정리 참고용이며 의학적 진단·처방을 대체하지 않습니다. 실제 복용/중단/용량 변경은 반드시 의사·약사와 상담하세요.",
   "disclaimerShort": "본 도구는 공식 근거 기반의 교육·정리 참고용이며, 의학적 진단·처방을 대체하지 않습니다. 실제 복용·중단·용량 변경은 반드시 의사·약사와 상담하세요.",
@@ -17,7 +17,9 @@
   "journalNote": "검증 저널은 편집자가 공식 기관·동료심사 문헌을 직접 검토해 작성한 정적(static) 근거 리뷰입니다. 방문자 브라우저에서 AI(제미나이)를 호출하지 않으며(호출 0회), 서버 저장도 없습니다. 향후 선택적으로 별도 저빈도 GitHub Actions 파이프라인으로 새 글을 정기 발행할 수 있도록 설계했습니다.",
   "v15Note": "v1.5 대백과 확장 — 성분 226종(105종 신규 추가), 상호작용 룰 303개, CYP450·P-gp 132항목. 기존 7대 대분류·28개 소분류 체계와 28종 영양소 기준은 그대로 유지했습니다.",
   "v20Note": "v2.0 공식 전체 사전 — 식약처 화장품 원료성분(~22,000건)·사용제한 원료·식품안전나라 건강기능식품 기능성 원료(개별인정형)를 별도 JSON으로 분리 로딩(lazy-load)하고, 전성분 복붙 파서와 Open Beauty Facts 제품명 검색을 추가했습니다. 기존 심층 DB·스케줄·상호작용·영양소 데이터는 그대로 유지합니다.",
-  "v21Note": "v2.1 통합 팩트체크(🔍) — 광고·효과 팩트체크 7건, 9단계 찬반 논쟁 33건, 검증 저널 12편을 한 탭(종류·근거 등급 필터·통합 검색)으로 합치고 매일 1편 자동 발행 피드(data/factcheck-feed.json)를 맨 위에 연결했습니다. 국내 의약품 e약은요 검색, 미국 NIH DSLD 직구 영양제 실시간 검색(심층 DB 매칭·상호작용·UL), 사진으로 전성분 읽기(브라우저 내 무료 OCR), 내 제품 등록(localStorage)을 추가했고 기존 데이터는 100% 유지합니다."
+  "v21Note": "v2.1 통합 팩트체크(🔍) — 광고·효과 팩트체크 7건, 9단계 찬반 논쟁 33건, 검증 저널 12편을 한 탭(종류·근거 등급 필터·통합 검색)으로 합치고 매일 1편 자동 발행 피드(data/factcheck-feed.json)를 맨 위에 연결했습니다. 국내 의약품 e약은요 검색, 미국 NIH DSLD 직구 영양제 실시간 검색(심층 DB 매칭·상호작용·UL), 사진으로 전성분 읽기(브라우저 내 무료 OCR), 내 제품 등록(localStorage)을 추가했고 기존 데이터는 100% 유지합니다.",
+  "v22Note": "v2.2 제형 기술 백과 23종 확장 + 내 영양소 누적 막대·부족분·음식 환산 — 기존 제형 12종에 11종(킬레이트·사이클로덱스트린 포접·자체 유화 시스템·전구약물·활성형 유도체·발포정·츄어블·구강필름·스피큘·니오좀·에토좀·하이드로겔·밀폐 전달·캡슐화 레티놀·이중 방출)을 추가했습니다. foodSources 28종 영양소의 음식 환산 데이터를 추가했고 기존 데이터는 100% 유지합니다.",
+  "foodSourceNote": "음식 영양소 함량은 USDA FoodData Central(SR Legacy)·NIH ODS Fact Sheet를 바탕으로 한 1회 섭취량 평균값이며, 조리법·산지·브랜드에 따라 달라집니다. 식물성 철·칼슘처럼 흡수율이 낮은 성분은 실제 보충 효과가 표보다 작을 수 있습니다."
  },
  "majorCategories": [
   {
@@ -28540,6 +28542,741 @@
      "url": "https://pubmed.ncbi.nlm.nih.gov/36169040/"
     }
    ]
+  },
+  {
+   "id": "chelated",
+   "num": 13,
+   "name": "킬레이트",
+   "nameEn": "Chelated Mineral (Amino Acid Chelate)",
+   "category": "경구",
+   "summary": "미네랄 이온을 아미노산(글리신 등)과 고리 모양으로 결합시켜 위장관에서 덜 해리되고 흡수·위장 불편 개선을 노린 미네랄 형태.",
+   "mechanism": "철·아연·마그네슘 같은 미네랄 이온을 글리신 등 아미노산 리간드가 고리 모양으로 감싸 안정한 화합물(킬레이트)을 만듭니다. 일반 산화물·황산염처럼 장에서 자유 이온으로 쉽게 해리되지 않아 피트산·탄닌 등 식사 성분과 결합해 흡수를 막는 간섭을 줄일 수 있고, 점막 자극이 적어 위장 불편이 덜하다고 설명됩니다. 대표적으로 철분의 비스글리시네이트(철 1개에 글리신 2개), 아연 글리시네이트, 마그네슘 비스글리시네이트가 널리 쓰입니다.",
+   "delivery": {
+    "level": "moderate",
+    "headline": "철분 비스글리시네이트는 위장 불편 감소·혈색소 개선 근거가 있으나, 미네랄 종류·비교 대상에 따라 결과가 다름",
+    "text": "철분 비스글리시네이트는 무작위 대조시험 17건 메타분석에서 다른 철분제보다 임신부의 혈색소를 더 높이고 위장관 이상반응을 줄였습니다(발생률비 0.36). 다만 소아에서는 혈색소·페리틴 차이가 없었고, 비임신 성인 근거도 적습니다. 아연은 글리시네이트·글루콘산염이 다른 형태보다 흡수가 좋다는 서술적 리뷰가 있는 한편, NIH ODS는 아직 어떤 형태가 더 좋은지 분명하지 않다고 안내합니다. 마그네슘 비스글리시네이트는 40명 교차시험에서 6시간 내 혈장 마그네슘의 유의한 증가가 관찰되지 않아, '킬레이트 = 무조건 높은 흡수'로 일반화하기 어렵습니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "iron",
+     "note": "철분 비스글리시네이트 — 위장 불편 감소·혈색소 개선(임신부 메타분석)"
+    },
+    {
+     "ingredientId": "zinc",
+     "note": "아연 글리시네이트 — 글루콘산염과 함께 흡수 양호 보고"
+    },
+    {
+     "ingredientId": "magnesium",
+     "note": "마그네슘 비스글리시네이트 — 위장 불편 적음(흡수 우위는 연구별 차이)"
+    },
+    {
+     "ingredientId": "chromium",
+     "note": "크롬 피콜리네이트 — 피콜린산 결합 형태(흡수 비교 근거 제한)"
+    }
+   ],
+   "limitations": [
+    "킬레이트 표기만으로 흡수율이 높아진다고 일반화할 수 없고, 미네랄·리간드·제조 방식에 따라 차이가 큽니다.",
+    "아미노산 결합은 같은 미네랄의 산화물·황산염보다 원소 함량이 낮아, 같은 무게 기준 미네랄 양은 오히려 적을 수 있습니다.",
+    "과량의 아연·철분은 구리 등 다른 미네랄 흡수와 상호작용하므로 NIH ODS 등 상한섭취량(UL)을 함께 확인해야 합니다.",
+    "철분 킬레이트도 변비·메스꺼움·어두운 변 등 위장 불편이 전혀 없는 것은 아닙니다."
+   ],
+   "marketing": [
+    "“킬레이트 기술로 흡수율 3~5배” — 비교 대상·시험 조건(시험관·동물·인체)이 없으면 근거 없는 주장입니다.",
+    "“킬레이트 미네랄은 위장장애 0” — 개인차가 있고, 철분제는 위장관 이상반응 보고가 남아 있습니다.",
+    "“아미노산 킬레이트 = 의약품급 흡수” — 같은 미네랄이라도 인체 흡수 차이는 연구와 비교 대상에 따라 다릅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – The effects of oral ferrous bisglycinate supplementation on hemoglobin and ferritin concentrations in adults and children: a systematic review and meta-analysis (Nutr Rev 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36728680/"
+    },
+    {
+     "label": "PubMed – Comparative Absorption and Bioavailability of Various Chemical Forms of Zinc in Humans: A Narrative Review (Nutrients 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39770891/"
+    },
+    {
+     "label": "PubMed – Zinc absorption from supplemental zinc citrate vs zinc gluconate vs zinc oxide (J Nutr 2014)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24259556/"
+    },
+    {
+     "label": "PubMed – Magnesium Absorption and Side Effects: Microencapsulated Magnesium Versus Other Magnesium Sources (Nutrients 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39770988/"
+    },
+    {
+     "label": "NIH ODS – Magnesium Consumer Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/"
+    },
+    {
+     "label": "NIH ODS – Zinc Consumer Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/Zinc-Consumer/"
+    }
+   ]
+  },
+  {
+   "id": "cyclodextrin",
+   "num": 14,
+   "name": "사이클로덱스트린 포접",
+   "nameEn": "Cyclodextrin Inclusion Complex",
+   "category": "공통",
+   "summary": "고리 모양 올리고당 사이클로덱스트린의 빈 공간에 난용성 성분을 넣어(포접) 용해도와 안정성을 높이는 제형 기술.",
+   "mechanism": "α·β·γ-사이클로덱스트린은 포도당이 고리처럼 연결된 올리고당으로, 바깥은 친수성이고 안쪽은 친유성인 원뿔 모양 빈 공간이 있습니다. 커큐민·레스베라트롤·CoQ10·레티노이드처럼 물에 잘 안 녹는 분자가 이 빈 공간에 비공유결합으로 들어가면 결정성이 낮아지고 물에 녹는 양이 늘며, 빛·산소·열에 의한 분해도 줄어듭니다. 의약품에서는 난용성 약물의 가용화·흡수 개선에 쓰이고, 식품·영양제에서는 유화·안정화 부형제로도 쓰입니다.",
+   "delivery": {
+    "level": "moderate",
+    "headline": "난용성 항산화 성분의 용해·안정화 근거는 있으나, 인체 흡수 개선 폭은 성분·제형마다 크게 다름",
+    "text": "12명 교차시험에서 커큐민-γ-사이클로덱스트린 복합체는 일반 커큐민보다 혈중 노출(AUC)이 약 30배 높았지만, 미셀 커큐민(약 57배)보다는 낮았습니다. 레스베라트롤·CoQ10 등 지용성 항산화제에서도 용해도·안정성 개선이 보고되었으나 대부분 시험관·동물 연구이고 인체 생체이용률 비교 자료는 적습니다. 트레티노인을 사이클로덱스트린으로 포접한 제품은 8주 소규모 이중맹검 임상에서 일반 트레티노인과 주름 개선 효과는 비슷하면서 자극이 덜했습니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "curcumin",
+     "note": "커큐민-γ-사이클로덱스트린 — 인체 AUC 약 30배(교차시험)"
+    },
+    {
+     "ingredientId": "resveratrol",
+     "note": "레스베라트롤 포접 — 용해도·안정성 개선 보고"
+    },
+    {
+     "ingredientId": "coq10",
+     "note": "CoQ10 포접 — 난용성·광분해 완화 연구"
+    },
+    {
+     "ingredientId": "retinol",
+     "note": "레티노이드 포접 — 안정화·자극 감소(트레티노인 소규모 임상)"
+    },
+    {
+     "ingredientId": "astaxanthin",
+     "note": "아스타잔틴 등 카로티노이드 — 지용성 가용화"
+    }
+   ],
+   "limitations": [
+    "사이클로덱스트린 종류(α·β·γ·유도체)와 포접 비율이 제품마다 달라 실제 담긴 양을 라벨에서 알기 어렵습니다.",
+    "포접은 화학 결합이 아니라서 물·위장액에서 성분이 다시 빠져나올 수 있고, 방출 속도 조절에는 별도 설계가 필요합니다.",
+    "β-사이클로덱스트린은 고용량에서 위장 불편·설사가 보고되고 신장 기능 저하자는 축적 우려가 있어 의약품에서도 종류·용량을 제한합니다.",
+    "포접 비율을 높이려면 부형제 양이 늘어나 정제·캡슐 크기가 커질 수 있습니다."
+   ],
+   "marketing": [
+    "“사이클로덱스트린 기술로 흡수율 10배” — 성분별 인체 비교 자료가 없으면 과장입니다.",
+    "“포접 = 서서히 방출되는 서방형” — 포접은 가용화 기술이고, 서방형 방출은 별도의 방출 조절 설계가 필요합니다.",
+    "“천연 올리고당이라 부작용 없음” — 위장 불편이 보고되고 고용량·신장질환에서는 주의가 필요합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Exploring Cyclodextrin Complexes of Lipophilic Antioxidants: Benefits and Challenges in Nutraceutical Development (Int J Mol Sci 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41373830/"
+    },
+    {
+     "label": "PubMed – Cyclodextrin-mediated delivery of resveratrol: Recent advances, therapeutic potential, and future perspectives (Carbohydr Polym 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42493097/"
+    },
+    {
+     "label": "PubMed – Mechanisms and Therapeutic Applications of β-Cyclodextrin in Drug Solubilisation and Delivery Systems (Chem Biodivers 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40616835/"
+    },
+    {
+     "label": "PubMed – Increasing Post-Digestive Solubility of Curcumin Is the Most Successful Strategy to Improve its Oral Bioavailability (Mol Nutr Food Res 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34665507/"
+    },
+    {
+     "label": "PubMed – Tretinoin cyclodextrin complex causes less irritation with an equal antiwrinkle effect (Aesthetic Plast Surg 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22538278/"
+    }
+   ]
+  },
+  {
+   "id": "sedds",
+   "num": 15,
+   "name": "자체 유화 시스템",
+   "nameEn": "Self-Emulsifying Drug Delivery System (SEDDS / SMEDDS)",
+   "category": "경구",
+   "summary": "오일·계면활성제·보조계면활성제 혼합물이 물·위장액과 만나 스스로 미세한 에멀션을 이뤄 지용성 성분 흡수를 돕는 제형.",
+   "mechanism": "지용성 약물을 오일·계면활성제(때로는 보조용매)에 녹여 만든 무수 혼합물입니다. 캡슐이 위장관에서 녹으면 약한 운동만으로 물과 섞여 수십~수백 nm 크기의 유화 입자(SMEDDS는 보통 100 nm 미만)를 스스로 만듭니다. 입자 표면적이 커져 난용성 성분이 이미 녹은 상태로 소장에 도달하고, 소화효소·담즙의 도움을 덜 받아도 흡수되며, 지질과 함께 림프관으로 흡수되는 양이 늘 수 있습니다.",
+   "delivery": {
+    "level": "moderate",
+    "headline": "난용성 의약품에서는 가용화·흡수 개선이 입증되어 허가 제품이 있고, 영양제는 소규모 인체 연구 중심",
+    "text": "리토나비르 제제·셀레콕시브 경구액처럼 SMEDDS 기술을 적용한 허가 의약품이 있으며, 난용성 BCS 2군 약물의 생체이용률을 높입니다. 영양제에서는 오메가-3 에틸에스터를 자체 유화 제형으로 만든 제품이 저지방 식사 조건의 인체 연구에서 EPA·DHA 최고혈중농도와 AUC를 대조군보다 각각 3.7배·7.1배 높였습니다. CoQ10은 동물 연구에서 Cmax·AUC가 유의하게 늘었으나 인체 혈중 농도 비교 자료는 제한적입니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "omega3",
+     "note": "SEDDS 오메가-3 — 저지방 식사에서 EPA·DHA 흡수 증가(인체 연구)"
+    },
+    {
+     "ingredientId": "coq10",
+     "note": "CoQ10 자체유화 제형 — 동물에서 흡수 증가"
+    },
+    {
+     "ingredientId": "vit_d3",
+     "note": "비타민 D3 — 지용성 가용화로 흡수 변동 감소 기대"
+    },
+    {
+     "ingredientId": "curcumin",
+     "note": "커큐민 — 난용성 가용화(제품별 자료)"
+    },
+    {
+     "ingredientId": "vit_e",
+     "note": "비타민 E — 지용성 영양소 자체유화"
+    }
+   ],
+   "limitations": [
+    "계면활성제 함량이 높아 고용량·장기 복용 시 설사·복통 등 위장 불편이 생길 수 있습니다.",
+    "제품마다 오일·계면활성제 종류와 유화 입자 크기가 달라 흡수 증진 폭이 크게 다릅니다.",
+    "흡수율이 높다고 해서 총량이 적은 제품이 더 좋은 것은 아니므로, EPA·DHA 등 성분의 총 mg을 라벨로 확인해야 합니다.",
+    "연질캡슐 보관 중 오일 산패·계면활성제 분리 가능성이 있어 밀봉·유효기간을 확인해야 합니다."
+   ],
+   "marketing": [
+    "“자체 유화 기술로 흡수율 7배” — 특정 제품의 저지방 식사 조건 수치를 모든 제품에 일반화할 수 없습니다.",
+    "“물에 녹으니 위장 부담 0” — 계면활성제가 들어가 오히려 위장 불편 사례가 있습니다.",
+    "“나노화 = 세포까지 전달” — 장에서 흡수되는 형태와 입자 크기는 별개입니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Self-Micro-Emulsifying Drug Delivery Systems: In-Depth Review on Enhancing Solubility and Therapeutic Efficacy of BCS Class II Drugs (Curr Drug Saf 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40143393/"
+    },
+    {
+     "label": "PubMed – Celecoxib Oral Solution and the Benefits of Self-Microemulsifying Drug Delivery Systems (SMEDDS) Technology: A Narrative Review (Pain Ther 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37329440/"
+    },
+    {
+     "label": "PubMed – A self-emulsifying Omega-3 ethyl ester formulation significantly improves EPA and DHA bioavailability in healthy adults (Eur J Nutr 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31637467/"
+    },
+    {
+     "label": "PubMed – Enhanced oral bioavailability of Coenzyme Q10 by self-emulsifying drug delivery systems (Int J Pharm 2009)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19446761/"
+    }
+   ]
+  },
+  {
+   "id": "prodrug",
+   "num": 16,
+   "name": "전구약물 · 활성형 유도체",
+   "nameEn": "Prodrug / Active Metabolite Form",
+   "category": "경구",
+   "summary": "체내 효소로 전환되어야 작용하는 전구체(전구약물)나 이미 활성형으로 만든 유도체로, 흡수·대사 단계를 우회하도록 설계한 형태.",
+   "mechanism": "전구약물은 활성 성분에 화학 그룹을 붙여 흡수·안정성을 높인 뒤, 체내 효소가 그 그룹을 떼어 내 본래 약을 방출하는 방식입니다(예: 항바이러스제 아시클로비르에 발린을 붙인 발라시클로비르). 반대로 '활성형' 보충제는 피리독살-5-인산(P5P), 5-메틸테트라하이드로엽산(5-MTHF), 메틸코발라민처럼 체내에서 쓰이는 형태를 미리 넣어 전환 효소의 부담을 줄이려는 접근입니다. 다만 인산형 비타민 B6는 장에서 탈인산화된 뒤 흡수되므로 '활성형이 그대로 흡수된다'고 보기 어렵습니다.",
+   "delivery": {
+    "level": "moderate",
+    "headline": "의약품 전구약물은 흡수·바이오이용률 개선이 입증, 활성형 비타민은 흡수 차이는 있으나 임상 효과 우위는 제한적",
+    "text": "발라시클로비르는 아시클로비르보다 경구 생체이용률이 크게 높아 복용 횟수를 줄인 허가 의약품입니다. 활성형 엽산(5-MTHF)은 동일 용량의 엽산보다 혈중 5-MTHF 노출이 약 1.6~2.6배 높았고, 미대사 엽산이 일시적으로 쌓이는 현상도 적었습니다. 그러나 이런 혈중 농도 차이가 빈혈·신경관 결손 예방 같은 임상 결과의 우위로 이어진다는 대규모 근거는 부족하며, 신경관 결손 예방은 일반 엽산의 무작위 임상 근거가 가장 확실합니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "vit_b6",
+     "note": "피리독살-5-인산(P5P) — 활성 조효소형이지만 장에서 탈인산화 후 흡수"
+    },
+    {
+     "ingredientId": "folate",
+     "note": "5-MTHF(메틸엽산) — 혈중 노출 높음·미대사 엽산 적음"
+    },
+    {
+     "ingredientId": "vit_b12",
+     "note": "메틸코발라민·아데노실코발라민 — 활성형 B12"
+    },
+    {
+     "ingredientId": "vit_b2",
+     "note": "리보플라빈 5'-인산(R5P) — 활성 조효소형"
+    }
+   ],
+   "limitations": [
+    "활성형이 흡수는 더 잘 될 수 있지만, 결핍·질환 치료에서 일반형보다 효능이 더 낫다는 근거는 제한적입니다.",
+    "활성형은 보통 가격이 높고, 제품에 표기된 양이 실제 활성형 함량인지 확인이 필요합니다.",
+    "MTHFR 유전자 변이에 따라 활성형이 필요하다는 주장은 변이 종류·효소 활성 저하 정도에 따라 다르며 과장되기 쉽습니다.",
+    "전구약물은 간·신장·효소 기능이나 다른 약물과의 상호작용에 따라 활성화 정도가 달라질 수 있습니다."
+   ],
+   "marketing": [
+    "“활성형이라 몸에 100% 바로 흡수” — 활성형도 소화·흡수 단계를 거치며 흡수율이 100%가 아닙니다.",
+    "“MTHFR 변이 있으면 일반 엽산은 효과 0” — 과장이며, 일반 엽산의 신경관 결손 예방 근거는 확립되어 있습니다.",
+    "“P5P·메틸폴레이트가 일반형보다 몇 배 좋다” — 혈중 농도 차이와 임상 효과 차이는 다릅니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Prodrugs: design and clinical applications (Nat Rev Drug Discov 2008)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18219308/"
+    },
+    {
+     "label": "PubMed – Valaciclovir. A review of its antiviral activity, pharmacokinetic properties and therapeutic efficacy in herpesvirus infections (Drugs 1996)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/9118821/"
+    },
+    {
+     "label": "PubMed – Pharmacokinetics of (6S)-5-Methyltetrahydrofolate dicholine salt compared to folic acid: a randomized double-blind single dose cross-over study (Food Nutr Res 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41059007/"
+    },
+    {
+     "label": "PubMed – Pharmacokinetics of Sodium and Calcium Salts of (6S)-5-Methyltetrahydrofolic Acid Compared to Folic Acid (Nutrients 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33255787/"
+    },
+    {
+     "label": "PubMed – Comparative Analysis of Treatment With Folate Forms in Clinical Practice (Nutr Rev 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41277701/"
+    },
+    {
+     "label": "NIH ODS – Vitamin B6 Health Professional Fact Sheet",
+     "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/"
+    }
+   ]
+  },
+  {
+   "id": "effervescent_chewable",
+   "num": 17,
+   "name": "발포정 · 츄어블",
+   "nameEn": "Effervescent / Chewable",
+   "category": "경구",
+   "summary": "물에 녹일 때 이산화탄소가 생겨 빠르게 풀리는 발포정과, 씹어서 먹는 츄어블 제형. 복용 편의성과 빠른 용해가 장점.",
+   "mechanism": "발포정은 유기산(시트르산 등)과 탄산수소염이 물과 만나 이산화탄소를 내며 수십 초~수분 안에 정제를 부수고 분산시킵니다. 이 과정에서 나트륨(탄산수소나트륨)이 위 배출을 촉진해 약물이 빠르게 용해·흡수되도록 돕습니다. 츄어블 정은 씹어 부수어 표면적을 넓혀 물 없이도 삼킬 수 있게 한 형태로, 소아·노인·삼킴 장애가 있는 사람에게 유용합니다.",
+   "delivery": {
+    "level": "moderate",
+    "headline": "복용 편의성과 빠른 용해는 명확하나, 효과 자체의 우위는 약물에 따라 다르고 나트륨·산성 부형제 주의",
+    "text": "발포성 파라세타몰(아세트아미노펜)은 일반 정제보다 흡수가 빠르고 진통 시작이 빨랐다는 연구들이 있으며, 다층 발포정은 기존 유럽산 발포정과 생동성이 확인되었습니다. 그러나 발포정 한 알에는 나트륨이 평균 약 284 mg(비타민 제품 최대 378 mg) 들어 있어, 고혈압·저염 식이자나 신장질환자는 나트륨 섭취를 고려해야 합니다. 츄어블 비타민 보충제는 pH 2.99~4.77의 산성으로 치아 에나멜을 침식할 수 있어 물로 헹구거나 빨대 사용 등 관리가 필요합니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "vit_c_supp",
+     "note": "발포 비타민 C — 빠른 용해(나트륨·산성 주의)"
+    },
+    {
+     "ingredientId": "calcium",
+     "note": "발포 칼슘 — 나트륨 함량 확인"
+    },
+    {
+     "ingredientId": "magnesium",
+     "note": "발포 마그네슘 — 위장 불편·나트륨 함량 확인"
+    },
+    {
+     "ingredientId": "acetaminophen",
+     "note": "발포 아세트아미노펜 — 일반 정제보다 빠른 흡수"
+    },
+    {
+     "ingredientId": "vit_d3",
+     "note": "츄어블·발포 비타민 D — 복용 편의성"
+    }
+   ],
+   "limitations": [
+    "발포정은 나트륨 함량이 높아 하루 한두 알만으로도 권장 나트륨의 상당 비율을 차지할 수 있습니다.",
+    "습기에 약해 개별 포장·밀봉이 필요하고, 개봉 후에는 되도록 빨리 먹어야 합니다.",
+    "츄어블의 산성·당류·산미료가 치아 에나멜과 잇몸을 자극할 수 있습니다.",
+    "발포정을 물 없이 그대로 삼키지 말고 반드시 물에 완전히 녹여 복용해야 합니다."
+   ],
+   "marketing": [
+    "“발포 = 흡수율 100%, 위 부담 0” — 빠른 용해와 흡수율 100%는 다르고 나트륨 부담이 있습니다.",
+    "“츄어블 비타민은 어린이도 안심” — 산성으로 치아 침식 위험이 있어 어린이 손이 닿지 않는 곳에 보관하고 물로 헹구세요.",
+    "“물 없이 간편” — 발포정은 물이 필요하고, 츄어블도 과량·장기 복용은 주의합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – From the pharmaceutical to the clinical: the case for effervescent paracetamol in pain management. A narrative review (Curr Med Res Opin 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33819115/"
+    },
+    {
+     "label": "PubMed – Hidden sodium in effervescent-tablet dietary supplements and over-the-counter drugs: a comparative cross-sectional study (BMJ Open 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38011966/"
+    },
+    {
+     "label": "PubMed – Pharmacokinetic profile of novel multi-layer stable effervescent tablet: a cross-over study (BMC Pharmacol Toxicol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39501380/"
+    },
+    {
+     "label": "PubMed – Erosive potential of children's chewable vitamin supplements: An in vitro investigation (J Dent Res Dent Clin Dent Prospects 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39895684/"
+    }
+   ]
+  },
+  {
+   "id": "odf",
+   "num": 18,
+   "name": "구강필름",
+   "nameEn": "Oral Dissolving Film (ODF)",
+   "category": "경구",
+   "summary": "입안에 올리면 침으로 빠르게 녹는 얇은 고분자 필름으로, 물 없이 복용하며 일부는 구강 점막으로 흡수되는 제형.",
+   "mechanism": "풀루란·HPMC·말토덱스트린 같은 친수성 고분자에 활성 성분을 분산시켜 두께 수십~수백 µm의 얇은 필름으로 만듭니다. 입에 닿으면 침에 의해 수초~수십 초 안에 녹아 약물을 방출하며, 일부는 구강 점막·볼을 통해 흡수될 수 있지만 상당 부분은 침과 함께 삼켜져 위장관에서 흡수됩니다. 구강 점막은 얇고 혈관이 많아 초회통과를 피할 수 있어, 삼킴 장애 환자·소아·노인을 위한 편의성 제형으로 주목받습니다.",
+   "delivery": {
+    "level": "limited",
+    "headline": "복약 편의성·순응도 근거는 명확하나, 구강 점막 흡수로 효과가 더 빠르거나 크다는 근거는 제품별로 제한적",
+    "text": "구강필름은 물이 없어도 복용할 수 있어 삼킴 장애 환자와 소아에서 순응도를 높이는 제형으로 인정받고 있습니다. 그러나 필름의 일부만 점막으로 흡수되고 나머지는 삼켜져 위장관에서 흡수되므로, 일반 정제보다 흡수율이 높다고 단정할 수 없습니다. 멜라토닌·비타민 B12 같은 영양제 필름은 인체 생체이용률 비교 자료가 매우 적고, 얇은 필름 한 장에 담을 수 있는 성분량에는 한계가 있습니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "melatonin",
+     "note": "구강필름 멜라토닌 — 물 없이 취침 전 복용(흡수 비교 자료 적음)"
+    },
+    {
+     "ingredientId": "vit_b12",
+     "note": "구강필름 비타민 B12 — 점막 흡수 가능하나 경구 대비 우위 근거 제한"
+    },
+    {
+     "ingredientId": "l_theanine",
+     "note": "구강필름 테아닌 — 편의성 제형"
+    },
+    {
+     "ingredientId": "vit_d3",
+     "note": "구강필름 비타민 D — 소용량 제품 중심"
+    }
+   ],
+   "limitations": [
+    "필름 한 장에 담을 수 있는 활성 성분량이 적어 고용량 성분에는 한계가 있습니다.",
+    "대부분은 삼켜져 위장관에서 흡수되므로 '설하·점막 흡수'를 기대한 효과는 제한적일 수 있습니다.",
+    "점막 자극·맛·점착감이 제품마다 다르고, 입안에 두는 동안 불편할 수 있습니다.",
+    "습기에 약해 포장 개봉 후 변형·달라붙음이 생길 수 있습니다."
+   ],
+   "marketing": [
+    "“입안에서 녹아 바로 혈관으로 100% 흡수” — 상당 부분은 삼켜져 위장관에서 흡수됩니다.",
+    "“구강필름 = 설하정보다 강력” — 점막 투과는 성분·농도·접촉 시간에 따라 다릅니다.",
+    "“물 없이 먹으니 위장 부담 0” — 편의성이지 위장 부담이 없는 것은 아닙니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Orodispersible Films: Current Innovations and Emerging Trends (Pharmaceutics 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38140094/"
+    },
+    {
+     "label": "PubMed – A review on orally disintegrating films (ODFs) made from natural polymers (Int J Biol Macromol 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33647337/"
+    },
+    {
+     "label": "PubMed – Innovative strategies in the formulation and applications of mouth dissolving films for enhanced oral drug delivery (Drug Dev Ind Pharm 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40411319/"
+    }
+   ]
+  },
+  {
+   "id": "spicule",
+   "num": 19,
+   "name": "스피큘",
+   "nameEn": "Spicule (Hydrolyzed Sponge)",
+   "category": "피부",
+   "summary": "해면(스폰지) 골격에서 얻은 미세한 침 모양 구조로, 각질층에 일시적인 미세 통로를 만들어 다른 성분의 피부 전달을 돕는 원료.",
+   "mechanism": "담수·해양 해면의 골격을 이루는 이산화규소(실리카) 미세침을 분리·가공한 원료로, 화장품 성분명은 보통 '하이드롤라이즈드스폰지(가수분해 해면)'입니다. 길이 수십~수백 µm의 침이 피부 표면에 물리적으로 박혀 각질층을 뚫고 미세 채널을 만든 뒤, 각질 대사와 세안으로 며칠에 걸쳐 탈락합니다. 이 채널을 통해 펩타이드·성장인자·나이아신아마이드 같은 성분의 침투가 늘고, 미세 자극이 피부 재생 신호를 유발할 수 있다고 연구됩니다. '리들샷' 같은 스피큘 앰플이 대표적인 K-뷰티 제품입니다.",
+   "delivery": {
+    "level": "limited",
+    "headline": "각질층을 뚫는 물리적 전달 촉진은 시험관·동물 근거가 있으나, 인체 임상은 소규모·단기뿐",
+    "text": "해면 스피큘은 시험관·동물 피부에서 인슐린·항균펩타이드 같은 큰 분자의 침투를 수 배에서 수십 배 높였습니다. 인체 자료는 14일 사용으로 색소·탄력·보습을 본 소규모 시험, 1회 적용 후 모공 변화를 본 단일군 임상, 14일 사용으로 여드름 병변 감소를 본 시험 등이 있으나 대조군·장기 추적이 부족합니다. 스피큘 자체의 미용 효과보다 '다른 성분의 전달을 돕는 물리적 보조'로 보는 것이 정확하고, 스피큘만 단독으로 분리한 인체 임상은 드뭅니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "niacinamide",
+     "note": "스피큘 + 나이아신아마이드 — 전달 촉진 목적 조합"
+    },
+    {
+     "ingredientId": "retinol",
+     "note": "스피큘 + 레티놀 — 자극·건조 위험 커 병용 주의"
+    },
+    {
+     "ingredientId": "peptides",
+     "note": "스피큘 + 펩타이드 — 큰 분자 침투 촉진 연구"
+    },
+    {
+     "ingredientId": "pdrn",
+     "note": "스피큘 + PDRN — K-뷰티 스피큘 앰플 조합"
+    },
+    {
+     "ingredientId": "hyaluronic_acid",
+     "note": "스피큘 + 히알루론산 — 보습·전달 보조"
+    }
+   ],
+   "limitations": [
+    "각질층을 물리적으로 뚫어 장벽 손상·홍조·따끔거림·각질 들뜸이 생길 수 있고, 민감·건조·염증성 피부는 피하는 것이 좋습니다.",
+    "길이가 긴 스피큘 원료는 통증·홍조 등 자극이 보고되어 짧게 분쇄한 형태가 주로 쓰이며, 제품별 입자 크기·농도 차이가 큽니다.",
+    "미세 통로가 열린 상태에서 레티노이드·산(AHA·BHA)·스크럽을 같이 쓰면 자극이 겹칠 수 있습니다.",
+    "상처·활성 염증성 여드름 피부에서는 감염 위험이 있고, 장기 반복 사용 시 미세침 잔류·염증에 대한 인체 장기 자료가 부족합니다."
+   ],
+   "marketing": [
+    "“리들샷 = 병원 마이크로니들 시술과 같은 효과” — 침 길이·깊이·멸균·효과가 전혀 다릅니다.",
+    "“스피큘이 콜라겐을 직접 재생” — 대부분 다른 성분 전달 보조이며, 콜라겐 재생을 입증한 대규모 임상은 없습니다.",
+    "“매일 사용해도 자극 0” — 장벽 손상이 누적될 수 있어 사용 빈도를 지켜야 합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Enhanced Skin Delivery of Therapeutic Peptides Using Spicule-Based Topical Delivery Systems (Pharmaceutics 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34959402/"
+    },
+    {
+     "label": "PubMed – Development of Sponge Microspicule Cream as a Transdermal Delivery System for Protein and Growth Factors from Deer Antler Velvet Extract (Biol Pharm Bull 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31257296/"
+    },
+    {
+     "label": "PubMed – Nano-Encapsulated Spicule System Enhances Delivery of Wharton's Jelly MSC Secretome and Promotes Skin Rejuvenation: Preclinical and Clinical Evaluation (Int J Mol Sci 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41155317/"
+    },
+    {
+     "label": "PubMed – The topical application of Sphistin12-38 in combination with sponge spicules for the acne treatment (Drug Deliv Transl Res 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39107673/"
+    }
+   ]
+  },
+  {
+   "id": "niosome",
+   "num": 20,
+   "name": "니오좀",
+   "nameEn": "Niosome",
+   "category": "피부",
+   "summary": "비이온성 계면활성제와 콜레스테롤이 이룬 이중층 소포체로, 리포좀처럼 활성 성분을 감싸 피부 전달을 돕는 제형.",
+   "mechanism": "인지질 대신 비이온성 계면활성제(예: 스팬·트윈 계열)와 콜레스테롤이 물에서 자기 조립해 이중층 소포체를 만듭니다. 친수성 성분은 내부 수상에, 지용성 성분은 이중층에 담기며, 리포좀보다 원료가 저렴하고 산화·가수분해에 비교적 안정해 보관 안정성이 낫다고 알려져 있습니다. 피부에 바르면 각질층 지질과 합쳐지거나 모낭을 통해 성분을 전달하고 일부는 천천히 방출됩니다.",
+   "delivery": {
+    "level": "limited",
+    "headline": "시험관·동물에서 피부 전달·안정성 근거가 쌓였고 소규모 임상이 일부 있으나, 화장품 제형으로서 우위는 제품별로 제한적",
+    "text": "트레티노인·비타민 C 유도체 등을 담은 니오좀 제형은 동물·시험관에서 피부 축적과 안정성이 개선되었습니다. 기미 환자 99명을 대상으로 한 무작위 임상에서는 니오좀 트라넥사믹애씨드 2%·나이아신아마이드 2% 크림이 하이드로퀴논 4%와 비슷한 효과를 보이면서 부작용이 적었습니다(일반 크림은 더 높은 농도). 다만 이는 특정 산업용 제품의 결과이고, 일반 화장품 니오좀 제품의 인체 효능을 입증한 대규모 연구는 거의 없습니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "retinol",
+     "note": "니오좀 트레티노인 — 안정성·모낭 전달 연구"
+    },
+    {
+     "ingredientId": "vit_c_derivative",
+     "note": "니오좀 비타민 C 유도체 — 피부 잔류 증가 보고"
+    },
+    {
+     "ingredientId": "niacinamide",
+     "note": "니오좀 나이아신아마이드 — 기미 임상(트라넥사믹애씨드 복합)"
+    },
+    {
+     "ingredientId": "tranexamic_acid",
+     "note": "니오좀 트라넥사믹애씨드 — 기미 무작위 임상"
+    },
+    {
+     "ingredientId": "curcumin",
+     "note": "니오좀 커큐민 — 난용성 성분 가용화"
+    }
+   ],
+   "limitations": [
+    "비이온성 계면활성제 자체가 피부 자극·건조를 유발할 수 있어, 농도·종류에 따라 민감 피부에 맞지 않을 수 있습니다.",
+    "리포좀보다 안정하다고 알려졌지만 제품 보관 중 입자 응집·약물 누출이 생길 수 있습니다.",
+    "입자 크기·포접률(담긴 양)이 라벨에 표시되지 않아 제품 품질을 소비자가 판단하기 어렵습니다.",
+    "인체 피부 효능 근거는 대부분 소규모·단기 연구로, 일반 화장품 제품의 대규모 임상은 부족합니다."
+   ],
+   "marketing": [
+    "“리포좀의 업그레이드판, 흡수율 2배” — 니오좀이 리포좀보다 항상 우수한 것은 아닙니다.",
+    "“천연 계면활성제라 자극 없음” — 비이온성 계면활성제도 자극·건조 사례가 있습니다.",
+    "“니오좀 = 병원 시술급 전달” — 대부분 시험관·동물 자료이며 인체 임상은 소수입니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – A Comprehensive Review of Niosomes: Composition, Structure, Formation, Characterization, and Applications in Bioactive Molecule Delivery Systems (Molecules 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40941995/"
+    },
+    {
+     "label": "PubMed – Niosomes for oral drug delivery: factors affecting pharmacokinetics and intestinal transport mechanisms (Int J Pharm 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41730376/"
+    },
+    {
+     "label": "PubMed – Safety and efficacy of niosomal and conventional tranexamic acid/niacinamide vs. hydroquinone creams in melasma: A randomized, double-blind, case-controlled clinical trial (Sci Rep 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41315336/"
+    },
+    {
+     "label": "PubMed – Development and evaluation of multifunctional niosomal cream encapsulating tretinoin and integrated with hyaluronic acid and ceramides (Naunyn Schmiedebergs Arch Pharmacol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42118154/"
+    },
+    {
+     "label": "PubMed – Optimization, characterization, and follicular targeting assessment of tretinoin and bicalutamide loaded niosomes (Sci Rep 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37973805/"
+    },
+    {
+     "label": "PubMed – Magnesium ascorbyl phosphate vesicular carriers for topical delivery: ethosomes and niosomes, clinical assessment in melasma (Drug Deliv 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35156490/"
+    }
+   ]
+  },
+  {
+   "id": "ethosome",
+   "num": 21,
+   "name": "에토좀",
+   "nameEn": "Ethosome",
+   "category": "피부",
+   "summary": "인지질에 에탄올 20~45%를 넣어 만든 유연한 소포체로, 각질층 지질을 유동화해 활성 성분의 피부 침투를 높이는 제형.",
+   "mechanism": "포스파티딜콜린 같은 인지질과 에탄올(보통 20~45%), 물로 만든 소포체입니다. 에탄올이 각질층 지질의 유동성을 높이고 소포막을 유연·변형 가능하게 만들어, 소포가 각질층 사이를 따라 깊이 침투하거나 융합해 성분을 방출합니다. 같은 인지질의 일반 리포좀보다 피부 침투·축적이 높다는 시험관·동물 자료가 많으며, 미녹시딜·테스토스테론 같은 약물과 비타민 C 유도체 전달에 연구되었습니다.",
+   "delivery": {
+    "level": "limited",
+    "headline": "시험관·동물에서 리포좀보다 높은 피부 침투가 일관되게 보고되나, 인체 임상은 소규모·제품별 차이",
+    "text": "에탄올이 피부 장벽을 일시적으로 흐리게 해 전달을 높이는 원리는 여러 연구에서 확인되었고, 아시클로비르 에토좀 제제의 이중맹검 임상, 비타민 C 유도체 에토좀 겔의 기미 분할 안면 임상(1개월 유의 감소) 같은 소규모 인체 연구가 있습니다. 그러나 임상 대부분이 인원이 적고 단기간이며, 에탄올 함량이 높아 자극·건조감이 생길 수 있어 민감 피부에는 적합하지 않을 수 있습니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "vit_c_derivative",
+     "note": "에토좀 비타민 C 유도체 — 기미 분할 안면 임상"
+    },
+    {
+     "ingredientId": "retinol",
+     "note": "에토좀 레티놀 — 안정성·피부 침투 연구"
+    },
+    {
+     "ingredientId": "tranexamic_acid",
+     "note": "에토좀 트라넥사믹애씨드 — 색소 침착 전달"
+    },
+    {
+     "ingredientId": "minoxidil",
+     "note": "에토좀 미녹시딜 — 모낭 전달 연구(동물)"
+    }
+   ],
+   "limitations": [
+    "에탄올 20~45%가 들어가 건조·따끔거림·홍조를 유발할 수 있고, 습진·장벽 손상 피부에는 자극이 큽니다.",
+    "에탄올이 휘발되면 제형 안정성이 변할 수 있어 밀폐 용기·보관 조건이 중요합니다.",
+    "인체 임상은 소규모이고, 리포좀 제품과의 직접 비교·장기 안전성 자료가 부족합니다.",
+    "각질층을 유동화하므로 같은 제품에 자극 성분이 들어 있으면 그 성분의 침투도 함께 늘어날 수 있습니다."
+   ],
+   "marketing": [
+    "“에토좀으로 피부 속 깊숙이 100% 전달” — 침투 깊이·정도는 성분과 제형에 따라 다릅니다.",
+    "“리포좀보다 무조건 좋은 차세대 제형” — 에탄올 자극이라는 단점이 있어 피부 타입을 가립니다.",
+    "“에탄올이 들어가 소독까지” — 20~45% 에탄올은 전달 보조·용매 성분이지 살균 효과를 보장하지 않습니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Ethosomes - novel vesicular carriers for enhanced delivery: characterization and skin penetration properties (J Control Release 2000)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10699298/"
+    },
+    {
+     "label": "PubMed – Ethosomes as Nanocarriers for the Development of Skin Delivery Formulations (Pharm Res 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34036520/"
+    },
+    {
+     "label": "PubMed – Ethosomes as dermal/transdermal drug delivery systems: applications, preparation and characterization (J Liposome Res 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35695714/"
+    },
+    {
+     "label": "PubMed – Ethosomes: new prospects in transdermal delivery (Crit Rev Ther Drug Carrier Syst 2003)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12911264/"
+    },
+    {
+     "label": "PubMed – Magnesium ascorbyl phosphate vesicular carriers: ethosomes and niosomes, clinical assessment in melasma (Drug Deliv 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35156490/"
+    },
+    {
+     "label": "PubMed – TPGS Modified Phospholipid-free and Cholesterol-free Ethosomes Enhance Chemical Stability and Transdermal Permeation Of Retinol (AAPS PharmSciTech 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41981221/"
+    }
+   ]
+  },
+  {
+   "id": "hydrogel",
+   "num": 22,
+   "name": "하이드로겔 · 밀폐 전달",
+   "nameEn": "Hydrogel / Occlusion",
+   "category": "피부",
+   "summary": "물을 많이 머금은 고분자 겔·시트·패치로 피부를 밀폐·수화시켜 각질층 투과를 일시적으로 높이고 수분 손실을 줄이는 방법.",
+   "mechanism": "히알루론산·알지네이트·폴리비닐피롤리돈 같은 친수성 고분자가 물을 붙잡아 만든 겔을 시트·패치·도포제로 피부에 덮습니다. 덮인 부위는 수분 증발이 막혀 각질층 수분이 최대 50%까지 늘고 경표피 수분 손실(TEWL)이 줄며, 각질층 지질·단백질 구조가 느슨해져 일시적으로 성분 침투가 쉬워집니다. 여드름 패치·습윤 창상 드레싱처럼 상처를 보호하고 상피 회복을 돕는 의료용 제품도 같은 원리입니다.",
+   "delivery": {
+    "level": "moderate",
+    "headline": "일시적 수화·TEWL 감소와 성분 침투 보조는 근거가 있으나, 효과는 사용 직후 일시적이며 과도한 밀폐는 자극 위험",
+    "text": "폐쇄(밀폐)는 각질층 수분을 늘려 많은 성분의 경피 흡수를 높이지만 모든 성분에서 일관되게 나타나지는 않으며, 친유성이 매우 높은 성분에서 더 두드러집니다. 6주간 하이드로겔 마스크를 쓴 소규모 시험에서 보습·탄력은 개선되고 장벽 지표는 나빠지지 않았습니다. 반면 마스크를 하루 6시간 이상 오래 쓴 경우 각질층 수화가 오히려 줄고 TEWL이 늘었다는 연구도 있어, 과도한 밀폐는 장벽을 약화시킬 수 있습니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "hyaluronic_acid",
+     "note": "히알루론산 겔·마스크 — 보습·수화"
+    },
+    {
+     "ingredientId": "ceramide",
+     "note": "세라마이드 — 밀폐·장벽 보습 보조"
+    },
+    {
+     "ingredientId": "panthenol",
+     "note": "판테놀 — 습윤 패치·겔의 진정 성분"
+    },
+    {
+     "ingredientId": "pdrn",
+     "note": "PDRN — 재생 목적 겔·패치(의료 제품 포함)"
+    },
+    {
+     "ingredientId": "madecassoside",
+     "note": "마데카소사이드 — 습윤 진정 패치"
+    }
+   ],
+   "limitations": [
+    "수화·침투 증가는 보통 사용 직후 일시적이며, 마른 뒤 원래 수준으로 돌아갑니다.",
+    "너무 오래 밀폐하면 땀·피지·세균이 고여 뾰루지·접촉성 피부염·짓무름이 생길 수 있습니다.",
+    "패치·마스크를 뜯을 때 각질이 함께 떨어지거나 접착제 성분에 알레르기·자극이 생길 수 있습니다.",
+    "겔·시트에 든 보존제·향료가 밀폐 환경에서 더 자극적으로 작용할 수 있습니다."
+   ],
+   "marketing": [
+    "“밀폐 마스크로 성분 흡수율 10배” — 일시적 침투 증가는 성분에 따라 다르고 배수 표현은 과장입니다.",
+    "“하이드로겔 패치 = 병원 드레싱” — 일반 화장품 패치는 의료용 습윤 드레싱과 규격·용도가 다릅니다.",
+    "“자고 일어나면 장벽 재생” — 장벽 회복은 며칠~몇 주가 걸리고 과도한 밀폐는 오히려 해가 될 수 있습니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Occlusion effect on in vivo percutaneous penetration of chemicals in man and monkey: partition coefficient effects (Skin Pharmacol Physiol 2013)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23327987/"
+    },
+    {
+     "label": "PubMed – Occlusion and hydration of scars: moisturizers versus silicone gels (Burns 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35550830/"
+    },
+    {
+     "label": "PubMed – Hydrogel facial mask for sensitive skin: A pilot study of long-term effects on hydration, barrier function and mechanical properties (Int J Cosmet Sci 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42521242/"
+    },
+    {
+     "label": "PubMed – Compromised skin barrier induced by prolonged face mask usage and its remedy with proper moisturization (Skin Res Technol 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36428277/"
+    }
+   ]
+  },
+  {
+   "id": "encapsulated_retinol",
+   "num": 23,
+   "name": "캡슐화 레티놀 · 이중 방출",
+   "nameEn": "Encapsulated Retinol / Dual-Release",
+   "category": "피부",
+   "summary": "레티놀을 리포좀·마이크로스피어·고분자 입자 안에 담아 산화를 막고 천천히 방출시켜 자극을 줄이도록 설계한 제형.",
+   "mechanism": "레티놀은 빛·산소·열에 매우 불안정하고 피부에 고농도로 닿으면 홍조·각질·따끔거림을 일으킵니다. 레티놀을 리포좀·다층 소포체·실리콘 마이크로입자·고분자 마이크로스피어에 캡슐화하면 외부 자극으로부터 보호되고, 입자가 풀리거나 확산되는 속도에 따라 성분이 서서히 방출됩니다. '이중 방출'은 캡슐 안에 빠르게 방출되는 부분과 늦게 방출되는 부분을 함께 설계해 초기 자극을 줄이고 작용 시간을 늘리는 방식입니다.",
+   "delivery": {
+    "level": "moderate",
+    "headline": "캡슐화로 레티놀 안정성이 높아지고 자극이 줄었다는 근거가 있으나, 장기 효능 우위 대규모 데이터는 제한적",
+    "text": "실리콘 마이크로입자에 레티놀을 담으면 분해 반감기가 약 9배 길어지고, 이중맹검 인체 시험에서 미세캡슐 제형이 일반 제형보다 자극이 12~23% 적었습니다. 트레티노인을 사이클로덱스트린으로 포접한 제품은 8주 소규모 임상에서 같은 주름 개선 효과에 자극이 덜했고, 레티날을 엑소좀에 담은 제품의 12주 개방 임상(20명)에서도 자극은 경미했습니다. 반면 캡슐화가 일반 레티놀보다 최종 주름 개선 효과가 더 크다는 대규모 비교 임상은 부족합니다."
+   },
+   "suitable": [
+    {
+     "ingredientId": "retinol",
+     "note": "캡슐화 레티놀 — 산화 안정화·서방 방출로 자극 완화"
+    },
+    {
+     "ingredientId": "retinal",
+     "note": "캡슐화 레티날 — 엑소좀 제형 개방 임상(20명)"
+    },
+    {
+     "ingredientId": "retinyl_palmitate",
+     "note": "레티닐 팔미테이트 — 캡슐화로 분해 완화"
+    },
+    {
+     "ingredientId": "hpr",
+     "note": "HPR — 캡슐화·서방형 조합 제품"
+    },
+    {
+     "ingredientId": "tretinoin",
+     "note": "트레티노인 포접 — 같은 효과에 자극 감소(소규모 임상)"
+    }
+   ],
+   "limitations": [
+    "캡슐에 담긴 총량과 실제 방출 속도가 라벨에 표시되지 않아 제품 간 비교가 어렵습니다.",
+    "캡슐화했다고 레티놀의 기본 자극·건조가 사라지는 것은 아니며, 고농도·매일 사용 시 자극이 생길 수 있습니다.",
+    "제형 안정성이 개선되어도 개봉 후 빛·공기 노출·고온 보관에 따라 분해될 수 있습니다.",
+    "임신·수유부, 피부 시술 직후 등 레티노이드 주의 대상에는 캡슐화 여부와 관계없이 사용을 피해야 합니다."
+   ],
+   "marketing": [
+    "“캡슐 레티놀은 자극 0, 효과 2배” — 자극 감소 근거는 소규모이고 효과 우위의 대규모 근거는 없습니다.",
+    "“이중 방출 = 24시간 지속” — 실제 방출 시간·지속 효과는 제품별 시험 자료가 필요합니다.",
+    "“순수 레티놀 100% 캡슐” — 라벨에는 총 레티놀 함량과 캡슐화율이 구분되어 표시되지 않는 경우가 많습니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Encapsulation and controlled release of retinol from silicone particles for topical delivery (J Control Release 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29604311/"
+    },
+    {
+     "label": "PubMed – Multilayered collagen-lipid hybrid nanovesicles for retinol stabilization and efficient skin delivery (Int J Pharm 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38955241/"
+    },
+    {
+     "label": "PubMed – Tretinoin cyclodextrin complex causes less irritation with an equal antiwrinkle effect (Aesthetic Plast Surg 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22538278/"
+    },
+    {
+     "label": "PubMed – Tailored dual release of retinol and salicylic acid from salicylate-based poly(anhydride-ester) microspheres (Int J Pharm 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42025657/"
+    },
+    {
+     "label": "PubMed – Retinal Encapsulated in a Novel Biomimetic Exosome for Mild-To-Moderate Facial Photodamage: Open-Label Study (J Cosmet Dermatol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41735774/"
+    }
+   ]
   }
  ],
  "formulationCategories": [
@@ -28558,6 +29295,1338 @@
   {
    "id": "피부",
    "label": "피부"
+  }
+ ],
+ "foodSources": [
+  {
+   "nutrientId": "vitamin_a",
+   "unit": "µg RAE",
+   "note": "동물성 레티놀과 식물성 베타카로틴 RAE 환산을 합산한 USDA 값. UL 3,000 µg RAE는 레티놀 전용입니다.",
+   "foods": [
+    {
+     "name": "당근",
+     "servingLabel": "당근 생것 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 835,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 170393 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170393/nutrients"
+    },
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 524,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    },
+    {
+     "name": "고구마",
+     "servingLabel": "구운 고구마 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 961,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 168483 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168483/nutrients"
+    },
+    {
+     "name": "단호박",
+     "servingLabel": "삶은 단호박 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 288,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 168449 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168449/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "beta_carotene",
+   "unit": "µg RAE",
+   "note": "식품 베타카로틴 µg ÷ 12 = µg RAE(비타민 A 환산). 지방과 함께 조리하면 흡수율이 높아집니다.",
+   "foods": [
+    {
+     "name": "당근",
+     "servingLabel": "당근 생것 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 690,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 170393 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170393/nutrients"
+    },
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 524,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    },
+    {
+     "name": "고구마",
+     "servingLabel": "구운 고구마 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 959,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 168483 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168483/nutrients"
+    },
+    {
+     "name": "단호박",
+     "servingLabel": "삶은 단호박 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 175,
+     "unit": "µg RAE",
+     "sourceLabel": "USDA FoodData Central (FDC 168449 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168449/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_d",
+   "unit": "µg",
+   "note": "자연 식품 함량은 계절·양식 방식에 따라 달라집니다. 우유 값은 비타민 D 강화 우유(USDA) 기준입니다.",
+   "foods": [
+    {
+     "name": "연어",
+     "servingLabel": "구운 연어 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 13.1,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 175168 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
+     "note": "양식 대서양연어 기준"
+    },
+    {
+     "name": "정어리",
+     "servingLabel": "정어리 통조림 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 4.8,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 175139 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175139/nutrients",
+     "note": "뼈째 먹는 기름진 통조림 기준"
+    },
+    {
+     "name": "우유",
+     "servingLabel": "우유 1컵 (200mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 200,
+     "amountPerServing": 2.6,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 171265 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
+     "note": "비타민 D 강화 기준"
+    },
+    {
+     "name": "달걀",
+     "servingLabel": "달걀 노른자 1개 (17g)",
+     "portionUnit": "개",
+     "gramPerServing": 17,
+     "amountPerServing": 0.9,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 172184 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/172184/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_e",
+   "unit": "mg α-TE",
+   "note": "α-토코페롤 기준(mg α-TE). 견과·씨앗은 1줌을 28g으로 계산했습니다.",
+   "foods": [
+    {
+     "name": "아몬드",
+     "servingLabel": "아몬드 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 7.2,
+     "unit": "mg α-TE",
+     "sourceLabel": "USDA FoodData Central (FDC 170567 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170567/nutrients"
+    },
+    {
+     "name": "해바라기씨",
+     "servingLabel": "해바라기씨 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 9.8,
+     "unit": "mg α-TE",
+     "sourceLabel": "USDA FoodData Central (FDC 170562 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170562/nutrients"
+    },
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 2.1,
+     "unit": "mg α-TE",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    },
+    {
+     "name": "아보카도",
+     "servingLabel": "아보카도 반 개 (100g)",
+     "portionUnit": "개",
+     "gramPerServing": 100,
+     "amountPerServing": 2.0,
+     "unit": "mg α-TE",
+     "sourceLabel": "USDA FoodData Central (FDC 171706 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171706/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_k",
+   "unit": "µg",
+   "note": "USDA의 필로퀴논(비타민 K1) 기준입니다. 낫토·발효식품의 K2(MK-7)는 별도 분석값이라 여기 포함하지 않았습니다.",
+   "foods": [
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 494,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    },
+    {
+     "name": "케일",
+     "servingLabel": "데친 케일 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 419,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 169238 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/169238/nutrients"
+    },
+    {
+     "name": "브로콜리",
+     "servingLabel": "데친 브로콜리 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 141,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 169967 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/169967/nutrients"
+    },
+    {
+     "name": "아보카도",
+     "servingLabel": "아보카도 반 개 (100g)",
+     "portionUnit": "개",
+     "gramPerServing": 100,
+     "amountPerServing": 21,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 171706 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171706/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_c",
+   "unit": "mg",
+   "note": "열·물에 녹아 조리 중 손실되므로 생것이나 데치는 시간이 짧은 쪽이 유리합니다.",
+   "foods": [
+    {
+     "name": "파프리카",
+     "servingLabel": "빨간 파프리카 100g",
+     "portionUnit": "개",
+     "gramPerServing": 100,
+     "amountPerServing": 128,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170108 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170108/nutrients"
+    },
+    {
+     "name": "키위",
+     "servingLabel": "키위 1개 (75g)",
+     "portionUnit": "개",
+     "gramPerServing": 75,
+     "amountPerServing": 70,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168153 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168153/nutrients"
+    },
+    {
+     "name": "오렌지",
+     "servingLabel": "오렌지 1개 (140g)",
+     "portionUnit": "개",
+     "gramPerServing": 140,
+     "amountPerServing": 75,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 169097 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/169097/nutrients"
+    },
+    {
+     "name": "브로콜리",
+     "servingLabel": "데친 브로콜리 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 65,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 169967 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/169967/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_b1",
+   "unit": "mg",
+   "note": "티아민 염산염 기준. 돼지고기는 지방을 뺀 등심·안심 부위가 상대적으로 높습니다.",
+   "foods": [
+    {
+     "name": "돼지고기",
+     "servingLabel": "돼지고기 등심 구이 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 0.99,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 167821 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/167821/nutrients"
+    },
+    {
+     "name": "해바라기씨",
+     "servingLabel": "해바라기씨 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 0.41,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170562 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170562/nutrients"
+    },
+    {
+     "name": "현미밥",
+     "servingLabel": "현미밥 1공기 (210g)",
+     "portionUnit": "공기",
+     "gramPerServing": 210,
+     "amountPerServing": 0.37,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 169704 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/169704/nutrients"
+    },
+    {
+     "name": "렌틸콩",
+     "servingLabel": "삶은 렌틸콩 1컵 (198g)",
+     "portionUnit": "컵",
+     "gramPerServing": 198,
+     "amountPerServing": 0.33,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 172421 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_b2",
+   "unit": "mg",
+   "note": "우유 1컵은 200mL(약 200g)로 계산했습니다.",
+   "foods": [
+    {
+     "name": "우유",
+     "servingLabel": "우유 1컵 (200mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 200,
+     "amountPerServing": 0.34,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171265 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171265/nutrients"
+    },
+    {
+     "name": "달걀",
+     "servingLabel": "달걀 1개 (50g)",
+     "portionUnit": "개",
+     "gramPerServing": 50,
+     "amountPerServing": 0.23,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171287 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+    },
+    {
+     "name": "소간",
+     "servingLabel": "소간 구이 50g",
+     "portionUnit": "인분",
+     "gramPerServing": 50,
+     "amountPerServing": 1.71,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168627 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168627/nutrients"
+    },
+    {
+     "name": "아몬드",
+     "servingLabel": "아몬드 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 0.32,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170567 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170567/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "niacin",
+   "unit": "mg NE",
+   "note": "USDA 나이아신(mg) 기준 근사치로 트립토판 환산분은 제외했습니다 — 실제 NE는 이보다 다소 높을 수 있습니다.",
+   "foods": [
+    {
+     "name": "닭가슴살",
+     "servingLabel": "구운 닭가슴살 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 13.7,
+     "unit": "mg NE",
+     "sourceLabel": "USDA FoodData Central (FDC 171477 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+    },
+    {
+     "name": "참치",
+     "servingLabel": "참치 통조림 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 13.3,
+     "unit": "mg NE",
+     "sourceLabel": "USDA FoodData Central (FDC 171986 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171986/nutrients"
+    },
+    {
+     "name": "쇠고기",
+     "servingLabel": "쇠고기 등심 구이 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 9.0,
+     "unit": "mg NE",
+     "sourceLabel": "USDA FoodData Central (FDC 168649 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168649/nutrients"
+    },
+    {
+     "name": "땅콩",
+     "servingLabel": "땅콩 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 4.0,
+     "unit": "mg NE",
+     "sourceLabel": "USDA FoodData Central (FDC 173806 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/173806/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "pantothenic_acid",
+   "unit": "mg",
+   "note": "판토텐산은 널리 분포해 결핍이 드뭅니다. 값은 USDA 판토텐산(mg) 기준입니다.",
+   "foods": [
+    {
+     "name": "닭가슴살",
+     "servingLabel": "구운 닭가슴살 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 0.97,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171477 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+    },
+    {
+     "name": "소간",
+     "servingLabel": "소간 구이 50g",
+     "portionUnit": "인분",
+     "gramPerServing": 50,
+     "amountPerServing": 3.47,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168627 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168627/nutrients"
+    },
+    {
+     "name": "아보카도",
+     "servingLabel": "아보카도 반 개 (100g)",
+     "portionUnit": "개",
+     "gramPerServing": 100,
+     "amountPerServing": 1.46,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171706 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171706/nutrients"
+    },
+    {
+     "name": "달걀",
+     "servingLabel": "달걀 1개 (50g)",
+     "portionUnit": "개",
+     "gramPerServing": 50,
+     "amountPerServing": 0.77,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171287 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_b6",
+   "unit": "mg",
+   "note": "값은 USDA 비타민 B6(mg) 기준입니다.",
+   "foods": [
+    {
+     "name": "닭가슴살",
+     "servingLabel": "구운 닭가슴살 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 0.6,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171477 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+    },
+    {
+     "name": "연어",
+     "servingLabel": "구운 연어 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 0.65,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 175168 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+    },
+    {
+     "name": "바나나",
+     "servingLabel": "바나나 1개 (118g)",
+     "portionUnit": "개",
+     "gramPerServing": 118,
+     "amountPerServing": 0.43,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 173944 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+    },
+    {
+     "name": "감자",
+     "servingLabel": "구운 감자 100g",
+     "portionUnit": "개",
+     "gramPerServing": 100,
+     "amountPerServing": 0.3,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170033 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170033/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "biotin",
+   "unit": "µg",
+   "note": "USDA FoodData Central에는 비오틴 분석값이 없어 NIH ODS Fact Sheet 식품 표를 사용했습니다. 생달걀 흰자의 아비딘은 비오틴 흡수를 막으므로 달걀은 익혀 드세요.",
+   "foods": [
+    {
+     "name": "소간",
+     "servingLabel": "소간 구이 85g (3 oz)",
+     "portionUnit": "인분",
+     "gramPerServing": 85,
+     "amountPerServing": 30.8,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Biotin Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/"
+    },
+    {
+     "name": "달걀",
+     "servingLabel": "달걀 1개 (조리)",
+     "portionUnit": "개",
+     "gramPerServing": 50,
+     "amountPerServing": 10.0,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Biotin Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/"
+    },
+    {
+     "name": "연어",
+     "servingLabel": "연어 통조림 85g (3 oz)",
+     "portionUnit": "인분",
+     "gramPerServing": 85,
+     "amountPerServing": 5.0,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Biotin Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/"
+    },
+    {
+     "name": "고구마",
+     "servingLabel": "삶은 고구마 1/2컵",
+     "portionUnit": "컵",
+     "gramPerServing": 100,
+     "amountPerServing": 2.4,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Biotin Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/"
+    }
+   ]
+  },
+  {
+   "nutrientId": "folate",
+   "unit": "µg DFE",
+   "note": "USDA 식이엽산 당량(DFE) 기준. 합성 엽산(보충제·강화식품)의 DFE 환산은 별도입니다.",
+   "foods": [
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 146,
+     "unit": "µg DFE",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    },
+    {
+     "name": "아스파라거스",
+     "servingLabel": "데친 아스파라거스 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 149,
+     "unit": "µg DFE",
+     "sourceLabel": "USDA FoodData Central (FDC 168390 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168390/nutrients"
+    },
+    {
+     "name": "렌틸콩",
+     "servingLabel": "삶은 렌틸콩 1컵 (198g)",
+     "portionUnit": "컵",
+     "gramPerServing": 198,
+     "amountPerServing": 358,
+     "unit": "µg DFE",
+     "sourceLabel": "USDA FoodData Central (FDC 172421 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+    },
+    {
+     "name": "아보카도",
+     "servingLabel": "아보카도 반 개 (100g)",
+     "portionUnit": "개",
+     "gramPerServing": 100,
+     "amountPerServing": 89,
+     "unit": "µg DFE",
+     "sourceLabel": "USDA FoodData Central (FDC 171706 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171706/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "vitamin_b12",
+   "unit": "µg",
+   "note": "값은 USDA 비타민 B12(µg) 기준입니다. B12는 주로 동물성 식품에 들어 있습니다.",
+   "foods": [
+    {
+     "name": "조개",
+     "servingLabel": "조개 삶은 것 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 98.9,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 171975 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171975/nutrients"
+    },
+    {
+     "name": "연어",
+     "servingLabel": "구운 연어 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 2.8,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 175168 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+    },
+    {
+     "name": "쇠고기",
+     "servingLabel": "쇠고기 등심 구이 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 2.3,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 168649 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168649/nutrients"
+    },
+    {
+     "name": "우유",
+     "servingLabel": "우유 1컵 (200mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 200,
+     "amountPerServing": 0.9,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 171265 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171265/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "choline",
+   "unit": "mg",
+   "note": "값은 USDA 총 콜린(mg) 기준입니다.",
+   "foods": [
+    {
+     "name": "달걀",
+     "servingLabel": "달걀 1개 (50g)",
+     "portionUnit": "개",
+     "gramPerServing": 50,
+     "amountPerServing": 147,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171287 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+    },
+    {
+     "name": "소간",
+     "servingLabel": "소간 구이 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 418,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168627 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168627/nutrients"
+    },
+    {
+     "name": "닭가슴살",
+     "servingLabel": "구운 닭가슴살 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 85,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171477 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+    },
+    {
+     "name": "콩",
+     "servingLabel": "삶은 콩 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 48,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 174271 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/174271/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "calcium",
+   "unit": "mg",
+   "note": "식품별 흡수율 차이가 큽니다. 시금치는 옥살산 때문에 실제 흡수율이 낮고, 두부 값은 황산칼슘(간수) 응고 두부 기준이라 국내 제품 함량 차이가 큽니다.",
+   "foods": [
+    {
+     "name": "우유",
+     "servingLabel": "우유 1컵 (200mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 200,
+     "amountPerServing": 226,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171265 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171265/nutrients"
+    },
+    {
+     "name": "두부",
+     "servingLabel": "두부 반 모 (150g)",
+     "portionUnit": "모",
+     "gramPerServing": 150,
+     "amountPerServing": 1025,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 172475 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/172475/nutrients",
+     "note": "황산칼슘 응고 두부 기준 · 제품별 차이 큼"
+    },
+    {
+     "name": "정어리",
+     "servingLabel": "정어리 통조림 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 382,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 175139 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175139/nutrients"
+    },
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 136,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients",
+     "note": "옥살산으로 실제 흡수율은 낮음"
+    }
+   ]
+  },
+  {
+   "nutrientId": "phosphorus",
+   "unit": "mg",
+   "note": "값은 USDA 인(mg) 기준입니다. 인은 단백질 식품 전반에 폭넓게 들어 있습니다.",
+   "foods": [
+    {
+     "name": "연어",
+     "servingLabel": "구운 연어 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 252,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 175168 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+    },
+    {
+     "name": "닭가슴살",
+     "servingLabel": "구운 닭가슴살 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 228,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171477 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+    },
+    {
+     "name": "두부",
+     "servingLabel": "두부 반 모 (150g)",
+     "portionUnit": "모",
+     "gramPerServing": 150,
+     "amountPerServing": 285,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 172475 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/172475/nutrients"
+    },
+    {
+     "name": "우유",
+     "servingLabel": "우유 1컵 (200mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 200,
+     "amountPerServing": 168,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171265 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171265/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "magnesium",
+   "unit": "mg",
+   "note": "값은 USDA 마그네슘(mg) 기준입니다.",
+   "foods": [
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 87,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    },
+    {
+     "name": "아몬드",
+     "servingLabel": "아몬드 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 76,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170567 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170567/nutrients"
+    },
+    {
+     "name": "호박씨",
+     "servingLabel": "호박씨 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 166,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170556 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170556/nutrients"
+    },
+    {
+     "name": "검은콩",
+     "servingLabel": "삶은 검은콩 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 70,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 173735 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/173735/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "potassium",
+   "unit": "mg",
+   "note": "값은 USDA 칼륨(mg) 기준입니다. 신장질환으로 칼륨 제한이 있는 경우 의사와 상담하세요.",
+   "foods": [
+    {
+     "name": "바나나",
+     "servingLabel": "바나나 1개 (118g)",
+     "portionUnit": "개",
+     "gramPerServing": 118,
+     "amountPerServing": 422,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 173944 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+    },
+    {
+     "name": "고구마",
+     "servingLabel": "구운 고구마 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 475,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168483 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168483/nutrients"
+    },
+    {
+     "name": "감자",
+     "servingLabel": "구운 감자 100g",
+     "portionUnit": "개",
+     "gramPerServing": 100,
+     "amountPerServing": 391,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170033 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170033/nutrients"
+    },
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 466,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "iron",
+   "unit": "mg",
+   "note": "식물성 철(비헴철)은 흡수율이 5~15%로 동물성(헴철)보다 낮습니다. 비타민 C와 함께 먹으면 흡수가 늘고, 차·커피는 줄입니다.",
+   "foods": [
+    {
+     "name": "쇠고기",
+     "servingLabel": "쇠고기 등심 구이 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 3.3,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168649 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168649/nutrients"
+    },
+    {
+     "name": "렌틸콩",
+     "servingLabel": "삶은 렌틸콩 1컵 (198g)",
+     "portionUnit": "컵",
+     "gramPerServing": 198,
+     "amountPerServing": 6.6,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 172421 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+     "note": "비헴철"
+    },
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 3.6,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients",
+     "note": "비헴철 · 흡수율 낮음"
+    },
+    {
+     "name": "호박씨",
+     "servingLabel": "호박씨 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 2.5,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170556 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+     "note": "비헴철"
+    }
+   ]
+  },
+  {
+   "nutrientId": "zinc",
+   "unit": "mg",
+   "note": "값은 USDA 아연(mg) 기준입니다. 굴은 조리법·산지에 따라 함량 변동이 매우 큽니다.",
+   "foods": [
+    {
+     "name": "굴",
+     "servingLabel": "굴 삶은 것 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 78.6,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171980 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171980/nutrients"
+    },
+    {
+     "name": "쇠고기",
+     "servingLabel": "쇠고기 등심 구이 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 5.2,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168649 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168649/nutrients"
+    },
+    {
+     "name": "호박씨",
+     "servingLabel": "호박씨 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 2.2,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170556 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170556/nutrients"
+    },
+    {
+     "name": "병아리콩",
+     "servingLabel": "삶은 병아리콩 1컵 (164g)",
+     "portionUnit": "컵",
+     "gramPerServing": 164,
+     "amountPerServing": 2.5,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 173757 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/173757/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "copper",
+   "unit": "mg",
+   "note": "값은 USDA 구리(mg) 기준입니다. 소간·굴은 1회 분량으로도 하루 필요량을 크게 넘길 수 있습니다.",
+   "foods": [
+    {
+     "name": "소간",
+     "servingLabel": "소간 구이 30g",
+     "portionUnit": "인분",
+     "gramPerServing": 30,
+     "amountPerServing": 4.4,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168627 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168627/nutrients"
+    },
+    {
+     "name": "굴",
+     "servingLabel": "굴 삶은 것 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 5.7,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171980 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171980/nutrients"
+    },
+    {
+     "name": "캐슈넛",
+     "servingLabel": "캐슈넛 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 0.61,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170162 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170162/nutrients"
+    },
+    {
+     "name": "렌틸콩",
+     "servingLabel": "삶은 렌틸콩 1컵 (198g)",
+     "portionUnit": "컵",
+     "gramPerServing": 198,
+     "amountPerServing": 0.5,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 172421 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "iodine",
+   "unit": "µg",
+   "note": "USDA FoodData Central에는 요오드 분석값이 없어 NIH ODS Fact Sheet 표를 사용했습니다. 해조류는 종류·산지별 함량 차이가 수십~수백 배로 큽니다.",
+   "foods": [
+    {
+     "name": "김",
+     "servingLabel": "김 5g (약 2큰술)",
+     "portionUnit": "인분",
+     "gramPerServing": 5,
+     "amountPerServing": 116,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Iodine Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+     "note": "마른 김 기준 · 산지별 변동 큼"
+    },
+    {
+     "name": "대구",
+     "servingLabel": "대구 구이 85g (3 oz)",
+     "portionUnit": "토막",
+     "gramPerServing": 85,
+     "amountPerServing": 146,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Iodine Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
+    },
+    {
+     "name": "우유",
+     "servingLabel": "우유 1컵 (240mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 240,
+     "amountPerServing": 84,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Iodine Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
+    },
+    {
+     "name": "요오드화 소금",
+     "servingLabel": "요오드화 소금 1/4작은술",
+     "portionUnit": "작은술",
+     "gramPerServing": 1.5,
+     "amountPerServing": 78,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Iodine Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+     "note": "요오드화 소금 기준 · 국내 천일염은 함량이 다름"
+    }
+   ]
+  },
+  {
+   "nutrientId": "selenium",
+   "unit": "µg",
+   "note": "값은 USDA 셀레늄(µg) 기준입니다. 브라질너트 1개로 하루 필요량을 채울 수 있어 과다 섭취에 주의합니다.",
+   "foods": [
+    {
+     "name": "브라질너트",
+     "servingLabel": "브라질너트 1개 (5g)",
+     "portionUnit": "개",
+     "gramPerServing": 5,
+     "amountPerServing": 96,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 170569 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170569/nutrients"
+    },
+    {
+     "name": "참치",
+     "servingLabel": "참치 통조림 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 80,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 171986 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171986/nutrients"
+    },
+    {
+     "name": "닭가슴살",
+     "servingLabel": "구운 닭가슴살 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 28,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 171477 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+    },
+    {
+     "name": "달걀",
+     "servingLabel": "달걀 1개 (50g)",
+     "portionUnit": "개",
+     "gramPerServing": 50,
+     "amountPerServing": 15,
+     "unit": "µg",
+     "sourceLabel": "USDA FoodData Central (FDC 171287 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "manganese",
+   "unit": "mg",
+   "note": "값은 USDA 망간(mg) 기준입니다.",
+   "foods": [
+    {
+     "name": "귀리",
+     "servingLabel": "마른 귀리 50g",
+     "portionUnit": "인분",
+     "gramPerServing": 50,
+     "amountPerServing": 1.82,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 173904 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/173904/nutrients"
+    },
+    {
+     "name": "현미밥",
+     "servingLabel": "현미밥 1공기 (210g)",
+     "portionUnit": "공기",
+     "gramPerServing": 210,
+     "amountPerServing": 2.05,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 169704 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/169704/nutrients"
+    },
+    {
+     "name": "헤이즐넛",
+     "servingLabel": "헤이즐넛 한 줌 (28g)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 1.73,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 170581 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/170581/nutrients"
+    },
+    {
+     "name": "시금치",
+     "servingLabel": "데친 시금치 100g",
+     "portionUnit": "접시",
+     "gramPerServing": 100,
+     "amountPerServing": 0.94,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 168463 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+    }
+   ]
+  },
+  {
+   "nutrientId": "chromium",
+   "unit": "µg",
+   "note": "NIH ODS Fact Sheet 식품 표 기준. 크롬은 토양·가공·조리 기구에 따라 같은 식품도 함량이 크게 달라집니다.",
+   "foods": [
+    {
+     "name": "포도주스",
+     "servingLabel": "포도주스 1컵 (240mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 240,
+     "amountPerServing": 7.5,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Chromium Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/"
+    },
+    {
+     "name": "오렌지주스",
+     "servingLabel": "오렌지주스 1컵 (240mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 240,
+     "amountPerServing": 2.2,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Chromium Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/"
+    },
+    {
+     "name": "쇠고기",
+     "servingLabel": "쇠고기 85g (3 oz)",
+     "portionUnit": "인분",
+     "gramPerServing": 85,
+     "amountPerServing": 2.0,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Chromium Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/"
+    },
+    {
+     "name": "통밀빵",
+     "servingLabel": "통밀빵 1조각",
+     "portionUnit": "조각",
+     "gramPerServing": 28,
+     "amountPerServing": 1.0,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Chromium Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/"
+    }
+   ]
+  },
+  {
+   "nutrientId": "molybdenum",
+   "unit": "µg",
+   "note": "NIH ODS Fact Sheet 식품 표 기준. 콩류가 가장 풍부한 공급원입니다.",
+   "foods": [
+    {
+     "name": "검은눈콩",
+     "servingLabel": "삶은 검은눈콩 1/2컵",
+     "portionUnit": "컵",
+     "gramPerServing": 82,
+     "amountPerServing": 288,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Molybdenum Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/"
+    },
+    {
+     "name": "소간",
+     "servingLabel": "소간 구이 85g (3 oz)",
+     "portionUnit": "인분",
+     "gramPerServing": 85,
+     "amountPerServing": 104,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Molybdenum Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/"
+    },
+    {
+     "name": "우유",
+     "servingLabel": "우유(2%) 1컵 (240mL)",
+     "portionUnit": "컵",
+     "gramPerServing": 240,
+     "amountPerServing": 22,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Molybdenum Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/"
+    },
+    {
+     "name": "땅콩",
+     "servingLabel": "땅콩 볶은 것 28g (1 oz)",
+     "portionUnit": "줌",
+     "gramPerServing": 28,
+     "amountPerServing": 11,
+     "unit": "µg",
+     "sourceLabel": "NIH ODS – Molybdenum Health Professional Fact Sheet",
+     "sourceUrl": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/"
+    }
+   ]
+  },
+  {
+   "nutrientId": "omega3",
+   "unit": "mg",
+   "note": "EPA + DHA 합(mg)만 계산합니다. 식물성 알파리놀렌산(ALA: 들깨·아마씨·호두)은 이 단위에 포함되지 않습니다.",
+   "foods": [
+    {
+     "name": "연어",
+     "servingLabel": "구운 연어 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 2147,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 175168 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
+     "note": "EPA 690 + DHA 1,457 mg"
+    },
+    {
+     "name": "고등어",
+     "servingLabel": "구운 고등어 100g",
+     "portionUnit": "토막",
+     "gramPerServing": 100,
+     "amountPerServing": 1203,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 175120 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175120/nutrients",
+     "note": "EPA 504 + DHA 699 mg"
+    },
+    {
+     "name": "정어리",
+     "servingLabel": "정어리 통조림 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 982,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 175139 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/175139/nutrients",
+     "note": "EPA 473 + DHA 509 mg"
+    },
+    {
+     "name": "참치",
+     "servingLabel": "참치 통조림 100g",
+     "portionUnit": "인분",
+     "gramPerServing": 100,
+     "amountPerServing": 270,
+     "unit": "mg",
+     "sourceLabel": "USDA FoodData Central (FDC 171986 · SR Legacy)",
+     "sourceUrl": "https://fdc.nal.usda.gov/food-details/171986/nutrients",
+     "note": "EPA 47 + DHA 223 mg"
+    }
+   ]
   }
  ],
  "debates": [

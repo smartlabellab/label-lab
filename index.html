@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E4E4A">
   <title>라벨 랩 · LABEL LAB — 약·영양제·스킨케어 자동 스케줄 & 상호작용 체크</title>
-  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. v2.1 통합 팩트체크(🔍)·국내 의약품 e약은요 검색·미국 직구 영양제(NIH DSLD) 검색·사진으로 전성분 읽기(브라우저 내 무료 OCR)·내 제품 등록과 식약처 공식 사전을 담았습니다. 모든 기록은 내 브라우저에만 저장됩니다.">
+  <meta name="description" content="복용 중인 약·영양제·화장품을 한눈에 정리하고, 시간대별 스케줄·상호작용·CYP450·일일 영양소 %·위시리스트를 미리 확인하는 참고용 도구. v2.2 제형 기술 백과 23종·내 영양소 누적 막대와 음식 환산·컴팩트 카드 팩트체크(🔍)·국내 의약품 e약은요 검색·미국 직구 영양제(NIH DSLD) 검색·사진으로 전성분 읽기(브라우저 내 무료 OCR)·내 제품 등록과 식약처 공식 사전을 담았습니다. 모든 기록은 내 브라우저에만 저장됩니다.">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -52,7 +52,7 @@
       </button>
       <button class="tab" role="tab" id="tabbtn-formulations" aria-controls="tab-formulations" aria-selected="false" data-tab="formulations">
         <span class="tab-icon" aria-hidden="true">⚗️</span>
-        <span class="tab-label"><b>제형 기술 백과</b><small>리포좀·나노·서방형 12종</small></span>
+        <span class="tab-label"><b>제형 기술 백과</b><small>제형·전달 기술 23종</small></span>
       </button>
       <button class="tab" role="tab" id="tabbtn-official" aria-controls="tab-official" aria-selected="false" data-tab="official">
         <span class="tab-icon" aria-hidden="true">📚</span>
@@ -202,6 +202,38 @@
         <div class="stat-row" id="nut-stats"></div>
         <div id="nut-interference" class="interference-wrap"></div>
 
+        <!-- v2.2: 내 영양소 누적 막대 · 부족분 · 음식 환산 -->
+        <div class="card nutviz-card" id="nutviz-card">
+          <div class="card-head wrap">
+            <div>
+              <h3 class="card-title">📊 내 영양소 누적 막대 · 부족분 · 음식 환산 <span class="pill-soft">v2.2</span></h3>
+              <p class="panel-sub small">현재 복용(진한 막대)과 위시리스트 추가 시(빗금 막대)를 권장량 100% 선·상한선(UL)과 함께 보여줍니다. 부족한 양은 실제 음식 분량으로 바꿔 계산해요.</p>
+            </div>
+            <div class="seg nutviz-mode" id="nut-viz-mode" role="group" aria-label="막대 표시 기준">
+              <button type="button" data-nutmode="current">현재 복용</button>
+              <button type="button" data-nutmode="combo" class="active">+ 위시리스트 포함 시</button>
+            </div>
+          </div>
+          <div class="nutviz-legend">
+            <span class="nv-leg"><i class="nv-sw cur"></i>현재 복용</span>
+            <span class="nv-leg"><i class="nv-sw wish"></i>+ 위시리스트</span>
+            <span class="nv-leg"><i class="nv-sw target"></i>권장량 100%</span>
+            <span class="nv-leg"><i class="nv-sw ul"></i>상한선(UL)</span>
+          </div>
+          <div class="nutviz-summary" id="nutviz-summary"></div>
+          <div class="nutviz-toolbar">
+            <div class="filters" id="nut-viz-filters" role="group" aria-label="누적 막대 필터">
+              <button type="button" data-nvf="all" class="active">전체 28</button>
+              <button type="button" data-nvf="short">부족한 성분만 (&lt;100%)</button>
+              <button type="button" data-nvf="met">충족 (100%+)</button>
+              <button type="button" data-nvf="ul">⚠️ 상한 주의</button>
+            </div>
+            <span class="nutviz-hint" id="nutviz-hint"></span>
+          </div>
+          <div class="nutviz-list" id="nutviz-list"></div>
+          <p class="nutviz-disclaimer" id="nutviz-disclaimer"></p>
+        </div>
+
         <div class="card">
           <div class="card-head wrap">
             <div>
@@ -274,67 +306,55 @@
         <div id="enc-empty" class="empty-state" hidden>검색 결과가 없어요. 다른 검색어나 필터를 사용해 다시 찾아보세요.</div>
       </section>
 
-      <!-- ───────────── 5. 🔍 팩트체크 (v2.1 통합: 광고·효과 + 찬반 논쟁 + 최신 저널 + 매일 1편) ───────────── -->
+      <!-- ───────────── 5. 🔍 팩트체크 (v2.2: 컴팩트 카드 + 상세 모달 + 더 보기) ───────────── -->
       <section class="tab-panel" id="tab-factcheck" role="tabpanel" aria-labelledby="tabbtn-factcheck">
         <div class="panel-head">
           <div>
             <h2>🔍 팩트체크</h2>
-            <p class="panel-sub">광고·효과 팩트체크 · 찬반 논쟁(9단계) · 최신 검증 저널을 한 곳에서 찾아봅니다. PubMed·FDA·NIH 등 공식 출처 기반이며, 매일 1편 자동 발행 피드가 준비되면 이 맨 위에 최신순으로 추가됩니다.</p>
+            <p class="panel-sub">광고 문구·찬반 논쟁·검증 저널을 공식 근거로 확인합니다. 카드를 누르면 전체 내용이 모달로 열려요.</p>
           </div>
           <div class="enc-count" id="fc-count"></div>
         </div>
-        <div class="fc-hero" id="fc-hero"></div>
-        <div class="card fc-search-card" role="search">
+
+        <div class="card fc2-toolbar">
           <div class="fc-search-row">
             <div class="search-wrap fc-search-wrap">
-              <input class="search-input" id="fc-search" type="search" autocomplete="off" placeholder="통합 검색 — 성분명·영문명·광고 문구·논쟁·저널 키워드 (예: 콜라겐, 설하, 멜라토닌, 흡수율)" aria-label="팩트체크 통합 검색">
+              <input class="search-input" id="fc-search" type="search" autocomplete="off" placeholder="성분명·광고 문구·논쟁·저널 검색 (예: 콜라겐, 흡수율, 멜라토닌)" aria-label="팩트체크 통합 검색">
             </div>
             <button class="btn tiny ghost fc-clear-btn" id="fc-search-clear" type="button" hidden>✕ 지우기</button>
           </div>
-          <div class="fc-kind" id="fc-kind" role="group" aria-label="팩트체크 종류 필터"></div>
-          <div class="fc-search-meta"><span class="fc-live-count" id="fc-live-count" aria-live="polite">불러오는 중…</span><span class="fc-search-hint">성분명 · 영문명 · 광고 문구 · 제형 · 판정 요약 · 9단계 논쟁 · 저널 · 매일 피드를 한 번에 검색합니다</span></div>
-        </div>
-        <div class="fc-level-row">
-          <span class="chip-row-label">근거 등급</span>
-          <div class="fc-filter" id="fc-level" role="group" aria-label="근거 등급 필터"></div>
-          <button type="button" class="chip mini fc-reset-chip" data-fc-reset="1" id="fc-reset">↺ 필터 초기화</button>
-        </div>
-
-        <!-- 매일 1편 · 최신 논문 팩트체크 피드 (data/factcheck-feed.json 있을 때만 표시) -->
-        <div id="fc-feed-sec" class="fc-section fc-feed-sec" hidden>
-          <div class="fc-sec-head"><h3>📡 매일 1편 · 최신 논문 팩트체크</h3><span class="fc-sec-count" id="fc-feed-count"></span></div>
-          <div id="fc-feed" class="fc-feed-list"></div>
-        </div>
-
-        <!-- 🔥 광고·효과 팩트체크 -->
-        <div class="fc-section" id="fc-sec-ad" data-fc-section="ad">
-          <div class="fc-sec-head"><h3>🔥 광고·효과 팩트체크</h3><span class="fc-sec-count" id="fc-ad-count"></span></div>
-          <div class="fc-grid" id="fc-grid"></div>
-        </div>
-
-        <!-- ⚖️ 찬반 논쟁 9단계 -->
-        <div class="fc-section" id="fc-sec-debate" data-fc-section="debate">
-          <div class="fc-sec-head"><h3>⚖️ 찬반 논쟁 · 9단계 검증</h3><span class="fc-sec-count" id="debate-count"></span></div>
-          <div class="card enc-controls fc-sub-controls">
-            <div class="chip-row" id="debate-fields" role="group" aria-label="논쟁 분야 필터"></div>
-            <div class="chip-row small">
-              <button class="chip mini" id="debate-expand-all" type="button">▾ 모두 펼치기</button>
-              <button class="chip mini" id="debate-collapse-all" type="button">▴ 모두 접기</button>
+          <div class="fc-tabs" id="fc-kind" role="tablist" aria-label="팩트체크 종류"></div>
+          <div class="fc2-subrow">
+            <details class="fc2-details" id="fc-more-filters">
+              <summary>⚙️ 세부 필터 <span class="fc2-details-sum" id="fc-more-summary"></span></summary>
+              <div class="fc2-details-body">
+                <div class="fc2-filter-line">
+                  <span class="fc2-fl-label">분야</span>
+                  <div class="chip-row fc2-chips" id="fc-field" role="group" aria-label="분야 필터"></div>
+                </div>
+                <div class="fc2-filter-line">
+                  <span class="fc2-fl-label">근거 수준</span>
+                  <div class="chip-row fc2-chips" id="fc-level" role="group" aria-label="근거 수준 필터"></div>
+                </div>
+                <div class="fc2-details-foot">
+                  <span class="fc2-level-legend" id="fc-level-legend"></span>
+                </div>
+              </div>
+            </details>
+            <div class="fc2-live-wrap">
+              <span class="fc-live-count" id="fc-live-count" aria-live="polite">불러오는 중…</span>
+              <button type="button" class="chip mini fc-reset-chip" data-fc-reset="1" id="fc-reset">↺ 필터 초기화</button>
             </div>
           </div>
-          <div class="deb-list" id="debate-list"></div>
-          <div id="debate-empty" class="empty-state" hidden>조건에 맞는 논쟁 항목이 없어요. 필터나 검색어를 바꿔 보세요.</div>
         </div>
 
-        <!-- 📰 최신 검증 저널 -->
-        <div class="fc-section" id="fc-sec-journal" data-fc-section="journal">
-          <div class="fc-sec-head"><h3>📰 최신 검증 저널</h3><span class="fc-sec-count" id="journal-count"></span></div>
-          <div class="journal-note" id="journal-note"></div>
-          <div class="journal-filter" id="journal-tags" role="group" aria-label="저널 태그 필터"></div>
-          <div class="journal-grid" id="journal-grid"></div>
-          <div id="journal-empty" class="empty-state" hidden>선택한 조건의 글이 없어요. 태그나 검색어를 바꿔 보세요.</div>
+        <div id="fc-feed-sec" class="fc-feed-sec" hidden></div>
+        <div class="fc2-grid" id="fc-grid"></div>
+        <div id="fc-empty" class="empty-state" hidden>조건에 맞는 팩트체크가 없어요. 검색어나 필터를 바꿔 보세요.<br><button type="button" class="chip mini" data-fc-reset="1">↺ 검색·필터 초기화</button></div>
+        <div class="fc2-more-wrap" id="fc-more-wrap" hidden>
+          <button type="button" class="btn ghost fc2-more-btn" id="fc-more-btn">더 보기 <span id="fc-more-n"></span></button>
         </div>
-        <div id="fc-empty" class="empty-state" hidden>조건에 맞는 팩트체크·논쟁·저널이 없어요. 검색어나 필터를 바꿔 보세요.<br><button type="button" class="chip mini" data-fc-reset="1">↺ 검색·필터 초기화</button></div>
+        <p class="fc2-disclaimer" id="fc2-note"></p>
       </section>
 
       <!-- ───────────── 6. 제형 기술 백과 ───────────── -->
@@ -342,13 +362,13 @@
         <div class="panel-head">
           <div>
             <h2>⚗️ 제형 기술 백과</h2>
-            <p class="panel-sub">리포좀·나노입자·마이크로캡슐화·미셀·피토좀·장용 코팅·서방형·속방형·구강붕해정·설하정·경피 전달시스템·마이크로니들 12종의 작동 원리와 실제 전달 근거를 확인하세요.</p>
+            <p class="panel-sub">리포좀·나노입자·마이크로캡슐화·미셀·피토좀·장용 코팅·서방형·속방형·구강붕해정·설하정·경피 전달시스템·마이크로니들에 킬레이트·사이클로덱스트린 포접·자체 유화 시스템·전구약물·발포정·구강필름·스피큘·니오좀·에토좀·하이드로겔·캡슐화 레티놀까지 23종의 작동 원리와 실제 전달 근거를 확인하세요.</p>
           </div>
           <div class="enc-count" id="form-count"></div>
         </div>
         <div class="card enc-controls">
           <div class="search-wrap">
-            <input class="search-input" id="form-search" type="search" autocomplete="off" placeholder="제형명·원리 검색 (예: 리포좀, 장용, 서방형, 마이크로니들)" aria-label="제형 기술 검색">
+            <input class="search-input" id="form-search" type="search" autocomplete="off" placeholder="제형명·원리 검색 (예: 리포좀, 스피큘, 킬레이트, 장용)" aria-label="제형 기술 검색">
           </div>
           <div class="chip-row" id="form-cats" role="group" aria-label="제형 카테고리 필터"></div>
           <div class="fc-levels" id="form-level-legend" aria-label="근거 수준 배지 안내"></div>
@@ -537,7 +557,7 @@
 
     <footer class="footer">
       <p id="footer-disclaimer"></p>
-      <p class="footer-meta">라벨 랩 LABEL LAB · v2.1.0 · 최종 데이터 검토 2026-12-21 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음 · 공식 출처: 식품의약품안전처(공공데이터포털 data.go.kr · e약은요 · 식품안전나라) · NIH ODS DSLD (CC0) · Open Beauty Facts</p>
+      <p class="footer-meta">라벨 랩 LABEL LAB · v2.2.0 · 최종 데이터 검토 2026-12-21 · 기록은 내 브라우저에만 저장 · 제미나이/서버 호출 없음 · 공식 출처: 식품의약품안전처(공공데이터포털 data.go.kr · e약은요 · 식품안전나라) · NIH ODS DSLD (CC0) · Open Beauty Facts</p>
     </footer>
   </div>
 

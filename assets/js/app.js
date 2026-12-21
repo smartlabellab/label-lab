@@ -89,6 +89,8 @@
     fcQuery: '',
     fcKind: 'all',
     fcLevel: 'all',
+    fcField: 'all',
+    fcShown: 12,
     productQuery: '',
     parsed: null,
     cyp: 'CYP3A4',
@@ -99,7 +101,10 @@
     debateField: 'all',
     debateLevel: 'all',
     debateOpen: {},
-    journalTag: 'all'
+    journalTag: 'all',
+    // v2.2
+    nutVizMode: 'combo',
+    nutVizFilter: 'all'
   };
 
   // ───────────────────────── 유틸 ─────────────────────────
@@ -878,6 +883,173 @@
     } else {
       bars.innerHTML = show.map(function (r) { return nutCardHtml(r.n, r.amount); }).join('');
     }
+    renderNutrientViz(totals);
+  }
+
+  // ───────────────────────── v2.2: 내 영양소 누적 막대 · 부족분 · 음식 환산 ─────────────────────────
+  var FOOD_BY_NUT = {};
+  (D.foodSources || []).forEach(function (fs) { FOOD_BY_NUT[fs.nutrientId] = fs; });
+
+  function wishlistNutrientEntries() {
+    return state.wishlist.filter(function (w) { return !state.routine.some(function (r) { return r.id === w.id; }); })
+      .map(function (w) { return { uid: w.uid, id: w.id, value: w.value, ing: ING_BY_ID[w.id], source: 'wishlist' }; });
+  }
+  function niceMult(k) {
+    if (!(k > 0)) return 0;
+    if (k < 1) return Math.max(0.1, Math.round(k * 10) / 10);
+    if (k < 5) return Math.round(k * 2) / 2;
+    return Math.round(k);
+  }
+  function multLabel(m) {
+    if (Math.abs(m - Math.round(m)) < 1e-9) return String(Math.round(m));
+    return String(Math.round(m * 10) / 10);
+  }
+  function gramLabel(g) {
+    if (g == null) return '';
+    var v = Math.round(g);
+    if (v >= 1000) return (Math.round(v / 100) / 10).toFixed(1) + 'kg';
+    return v + 'g';
+  }
+
+  function nutVizFoodsHtml(n, shortfall) {
+    var fs = FOOD_BY_NUT[n.id];
+    if (!fs || !fs.foods || !fs.foods.length) return '';
+    var items = fs.foods.map(function (f) {
+      var k = f.amountPerServing > 0 ? shortfall / f.amountPerServing : 0;
+      var capped = k > 10;
+      var m = capped ? 10 : niceMult(k);
+      var grams = capped ? null : (f.gramPerServing != null ? f.gramPerServing * m : null);
+      var qty = capped ? ('10' + (f.portionUnit || '인분') + ' 이상') : ('약 ' + multLabel(m) + (f.portionUnit || '인분'));
+      var gramsTxt = (grams != null && m > 0) ? (' (' + gramLabel(grams) + ')') : '';
+      return { f: f, capped: capped, m: m, qty: qty, gramsTxt: gramsTxt };
+    });
+    var inline = items.slice(0, 3).map(function (x) {
+      return '<span class="nv-food-q' + (x.capped ? ' over' : '') + '">' + esc(x.f.name) + ' ' + esc(x.qty) + '</span>';
+    }).join('<span class="nv-or">또는</span>');
+    var details = items.map(function (x) {
+      return '<div class="nv-food-item">' +
+        '<div class="nv-food-main"><b>' + esc(x.f.servingLabel) + '</b> = ' + num(x.f.amountPerServing) + ' ' + esc(x.f.unit) +
+        (x.f.note ? '<small> · ' + esc(x.f.note) + '</small>' : '') + '</div>' +
+        '<div class="nv-food-calc' + (x.capped ? ' over' : '') + '">부족분 ' + num(shortfall) + ' ' + esc(n.unit) + ' → <b>' + esc(x.f.name) + ' ' +
+        (x.capped ? ('10' + (x.f.portionUnit || '인분') + ' 이상 (음식만으로 채우기엔 양이 많아요)') : ('약 ' + multLabel(x.m) + (x.f.portionUnit || '인분') + x.gramsTxt)) + '</b></div>' +
+        '<a class="nv-food-src" href="' + esc(x.f.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(x.f.sourceLabel) + ' ↗</a>' +
+        '</div>';
+    }).join('');
+    return '<div class="nv-food-inline"><span class="nv-short-tag">부족 ' + num(shortfall) + ' ' + esc(n.unit) + '</span><span class="nv-arrow">→</span>' + inline + '</div>' +
+      '<details class="nv-food-details"><summary>🥗 음식으로 채우기 · 함량·출처 보기</summary>' +
+      '<div class="nv-food-list">' + details + '</div>' +
+      (fs.note ? '<div class="nv-food-note">ℹ️ ' + esc(fs.note) + '</div>' : '') +
+      '</details>';
+  }
+
+  function nutVizRowHtml(n, cur, wish) {
+    var target = n[state.ref][state.sex] || 0;
+    var ul = ulFor(n);
+    var combo = cur + wish;
+    var comboMode = state.nutVizMode !== 'current';
+    var active = comboMode ? combo : cur;
+    var pct = target > 0 ? (active / target) * 100 : 0;
+    var curPct = target > 0 ? (cur / target) * 100 : 0;
+    var comboPct = target > 0 ? (combo / target) * 100 : 0;
+    var over = !!(ul && active > ul);
+    var status = over ? 'over' : (pct >= 100 ? 'met' : 'short');
+    var scaleMax = Math.max(target * 1.05, active * 1.03, ul || 0);
+    var curW = Math.min(100, (cur / scaleMax) * 100);
+    var wishW = Math.min(100 - curW, (wish / scaleMax) * 100);
+    var targetPos = Math.min(100, (target / scaleMax) * 100);
+    var ulPos = ul ? Math.min(100, (ul / scaleMax) * 100) : null;
+    var shortfall = Math.max(0, target - active);
+    var chipLabel = over ? '🛑 상한 초과' : (status === 'met' ? '✅ 충족 ' + pctText(pct) : '부족 ' + pctText(pct));
+
+    var html = '<div class="nv-row ' + status + '" data-nv-nut="' + esc(n.id) + '" data-nv-status="' + status + '">' +
+      '<div class="nv-head"><div class="nv-title"><b>' + esc(n.name) + '</b><small>' + esc(n.unit) + '</small></div>' +
+      '<div class="nv-badges"><span class="nv-chip ' + status + '">' + chipLabel + '</span>' +
+      (ul ? '<span class="nv-ul-info" title="상한섭취량(UL)">UL ' + num(ul) + ' ' + esc(n.unit) + '</span>' : '<span class="nv-ul-info none">UL 미설정</span>') +
+      '<button type="button" class="nv-guide-btn" data-open-nut="' + esc(n.id) + '" aria-label="' + esc(n.name) + ' 가이드 열기">📏</button></div></div>' +
+      '<div class="nv-amounts"><span class="nv-cur">현재 ' + num(cur) + ' ' + esc(n.unit) + ' / 권장 ' + num(target) + ' ' + esc(n.unit) + ' (' + pctText(curPct) + ')</span>' +
+      (wish > 0 ? '<span class="nv-wish">+ 위시 ' + num(wish) + ' → 합계 ' + num(combo) + ' ' + esc(n.unit) + ' (' + pctText(comboPct) + ')</span>' : '') + '</div>' +
+      '<div class="nv-bar" role="img" aria-label="' + esc(n.name + ' 현재 ' + num(cur) + ' ' + n.unit + ', 권장 ' + num(target) + ' ' + n.unit + ', ' + Math.round(pct) + '%') + '">' +
+        '<div class="nv-track">' +
+          '<div class="nv-seg cur" style="width:' + curW.toFixed(2) + '%"></div>' +
+          (comboMode && wish > 0 && wishW > 0 ? '<div class="nv-seg wish" style="left:' + curW.toFixed(2) + '%;width:' + wishW.toFixed(2) + '%"></div>' : '') +
+          '<div class="nv-mark target" style="left:' + targetPos.toFixed(2) + '%"><span>100%</span></div>' +
+          (ul ? '<div class="nv-mark ul" style="left:' + ulPos.toFixed(2) + '%"><span>UL</span></div>' : '') +
+        '</div>' +
+      '</div>';
+    if (over) html += '<div class="nv-over-note">🛑 상한섭취량(UL ' + num(ul) + ' ' + esc(n.unit) + ')을 ' + num(active - ul) + ' ' + esc(n.unit) + ' 초과했어요.</div>';
+    if (shortfall > 0) html += nutVizFoodsHtml(n, shortfall);
+    html += '</div>';
+    return html;
+  }
+
+  function renderNutrientViz(curTotals) {
+    var box = $('#nutviz-list');
+    if (!box) return;
+    var wishEntries = wishlistNutrientEntries();
+    var wishTotals = computeNutrients(wishEntries);
+    var mode = state.nutVizMode === 'current' ? 'current' : 'combo';
+    state.nutVizMode = mode;
+    var filter = state.nutVizFilter || 'all';
+    $$('#nut-viz-mode button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-nutmode') === mode); });
+    $$('#nut-viz-filters button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-nvf') === filter); });
+
+    var stats = { cur: { short: 0, met: 0, ul: 0 }, combo: { short: 0, met: 0, ul: 0 } };
+    var rows = [];
+    NUT.forEach(function (n, idx) {
+      var target = n[state.ref][state.sex] || 0;
+      var ul = ulFor(n);
+      var cur = curTotals[n.id] || 0;
+      var wish = wishTotals[n.id] || 0;
+      var combo = cur + wish;
+      [['cur', cur], ['combo', combo]].forEach(function (p) {
+        var amt = p[1];
+        var pct = target > 0 ? (amt / target) * 100 : 0;
+        var over = !!(ul && amt > ul);
+        if (over) stats[p[0]].ul++;
+        else if (pct >= 100) stats[p[0]].met++;
+        else stats[p[0]].short++;
+      });
+      var active = mode === 'combo' ? combo : cur;
+      var pct = target > 0 ? (active / target) * 100 : 0;
+      var over = !!(ul && active > ul);
+      var st = over ? 'over' : (pct >= 100 ? 'met' : 'short');
+      rows.push({ n: n, cur: cur, wish: wish, active: active, target: target, ul: ul, pct: pct, st: st, idx: idx });
+    });
+
+    function sumCol(key, title, sub) {
+      var st = stats[key];
+      return '<div class="nv-sum-col ' + key + '"><div class="nv-sum-head"><b>' + title + '</b><small>' + esc(sub) + '</small></div>' +
+        '<div class="nv-sum-grid">' +
+          '<div class="nv-sum-item short"><b>' + st.short + '</b><span>부족 &lt;100%</span></div>' +
+          '<div class="nv-sum-item met"><b>' + st.met + '</b><span>충족 100%+</span></div>' +
+          '<div class="nv-sum-item ul"><b>' + st.ul + '</b><span>⚠️ 상한 주의 &gt;UL</span></div>' +
+        '</div></div>';
+    }
+    var sumBox = $('#nutviz-summary');
+    if (sumBox) {
+      sumBox.innerHTML = sumCol('cur', '현재 복용', '루틴 ' + state.routine.length + '개') +
+        sumCol('combo', '+ 위시리스트 포함 시', wishEntries.length ? ('추가 ' + wishEntries.length + '개') : '추가 항목 없음');
+    }
+
+    var show = rows.filter(function (r) {
+      if (filter === 'short') return r.st === 'short';
+      if (filter === 'met') return r.st === 'met';
+      if (filter === 'ul') return r.st === 'over';
+      return true;
+    });
+    var pri = { over: 0, short: 1, met: 2 };
+    show.sort(function (a, b) { return pri[a.st] - pri[b.st] || a.idx - b.idx; });
+    box.innerHTML = show.length ? show.map(function (r) { return nutVizRowHtml(r.n, r.cur, r.wish); }).join('') :
+      '<div class="empty-state">이 조건에 해당하는 영양소가 없어요.</div>';
+
+    var hint = $('#nutviz-hint');
+    if (hint) {
+      var fname = { all: '전체 28', short: '부족한 성분만', met: '충족', ul: '상한 주의' }[filter] || '전체';
+      hint.textContent = '지금 보기: ' + (mode === 'combo' ? '현재 + 위시리스트' : '현재 복용') + ' · ' + fname + ' ' + show.length + '종' +
+        (!state.routine.length ? ' · 아직 루틴이 비어 있어 0% 기준이에요' : '');
+    }
+    var disc = $('#nutviz-disclaimer');
+    if (disc) disc.textContent = '⚠️ ' + ((D.meta && D.meta.foodSourceNote) || '음식 함량은 평균값이며 조리법·산지별 차이가 있습니다.');
   }
 
   // ───────────────────────── 렌더: 위시리스트 & 시뮬레이션 ─────────────────────────
@@ -1726,139 +1898,202 @@
     return filterDebates(state.fcQuery, state.debateField, state.fcLevel);
   }
 
-  function renderFactCheck() {
-    var hero = $('#fc-hero');
-    if (hero && !hero.innerHTML) {
-      hero.innerHTML = '<div class="fc-hero-in"><b>🔍 광고 문구부터 9단계 논쟁까지, 한 곳에서 근거로 검증합니다</b>' +
-        '<p>NIH ODS · NCCIH · FDA · EFSA · PubChem · PubMed 동료심사 논문을 기준으로 <b>근거 수준</b>, <b>흡수율·분자량</b>, <b>제형별 차이</b>, <b>광고 문구의 진위</b>, <b>찬반 논쟁</b>, <b>검증 저널</b>을 한 탭에 정리했습니다.</p>' +
-        '<div class="fc-levels">' + FC_LEVEL_KEYS.map(function (k) { var lv = fcLevelInfo(k); return '<span class="fc-badge lv-' + esc(k) + '">' + esc(lv.icon) + ' ' + esc(lv.label) + ' <small>' + esc(lv.desc) + '</small></span>'; }).join('') + '</div>' +
-        '<p class="fc-hero-note">' + esc((D.meta && D.meta.factcheckNote) || '') + '</p></div>';
+  // ═══════════════ v2.2: 🔍 팩트체크 — 컴팩트 카드 + 상세 모달 + 더 보기 ═══════════════
+  var FC_TYPE_META = {
+    ad: { label: '🔥 광고·효과', cls: 'ad' },
+    debate: { label: '⚖️ 찬반 논쟁', cls: 'debate' },
+    journal: { label: '📰 최신 저널', cls: 'journal' },
+    feed: { label: '📡 매일 1편', cls: 'feed' }
+  };
+  var FC_FIELD_META = { all: '전체', cosmetic: '화장품', supplement: '영양제', common: '공통' };
+  var FC_FIELD_KEYS = ['all', 'cosmetic', 'supplement', 'common'];
+  var FC_PAGE_SIZE = 12;
+  var DEBATE_BY_ID = {};
+  DEBATES.forEach(function (d) { DEBATE_BY_ID[d.id] = d; });
+  var JOURNAL_BY_ID = {};
+  JOURNAL.forEach(function (a) { JOURNAL_BY_ID[a.id] = a; });
+
+  function fcFieldOfAd(fc) {
+    var ing = ING_BY_ID[fc.ingredientId];
+    if (ing) return (ing.mainCategory === 'skin' || ing.type === 'cosmetic') ? 'cosmetic' : 'supplement';
+    return /피부|바르|경피|크림|세럼/.test(String(fc.title || '')) ? 'cosmetic' : 'supplement';
+  }
+  function fcFieldOfJournal(a) {
+    var tags = a.tags || [];
+    if (tags.indexOf('피부과 테스트') >= 0 || tags.indexOf('저자극') >= 0) return 'cosmetic';
+    if (tags.indexOf('비타민') >= 0 || tags.indexOf('엽산') >= 0 || tags.indexOf('활성형') >= 0) return 'supplement';
+    return 'common';
+  }
+  function debateMatchesQuery(d, q) {
+    return filterDebates(q, 'all', 'all').indexOf(d) >= 0;
+  }
+
+  // 종류(kind)·근거(level)·분야(field)·검색어(q)를 모두 적용한 통합 목록
+  function factcheckUnified(q, kind, level, field) {
+    var out = [];
+    function pass(lv, fld) {
+      if (level !== 'all' && lv !== level) return false;
+      if (field !== 'all' && fld !== field) return false;
+      return true;
     }
+    if (kind === 'all' || kind === 'ad') {
+      FACTCHECKS.forEach(function (fc) {
+        var fld = fcFieldOfAd(fc);
+        if (!pass(fc.level, fld) || !fcMatchesQuery(fc, q)) return;
+        out.push({ type: 'ad', id: fc.id, num: fc.num, level: fc.level, field: fld, title: fc.title,
+          summary: fc.verdict || '', sourcesCount: (fc.sources || []).length, data: fc });
+      });
+    }
+    if (kind === 'all' || kind === 'debate') {
+      DEBATES.forEach(function (d) {
+        var fld = d.field === 'cosmetic' ? 'cosmetic' : 'supplement';
+        if (!pass(d.level, fld) || !debateMatchesQuery(d, q)) return;
+        out.push({ type: 'debate', id: d.id, num: d.num, level: d.level, field: fld, title: d.title,
+          summary: d.conclusion || '', sourcesCount: (d.sources || []).length, data: d });
+      });
+    }
+    if (kind === 'all' || kind === 'journal') {
+      JOURNAL.forEach(function (a) {
+        var fld = fcFieldOfJournal(a);
+        if (!pass(a.level, fld) || !journalMatchesQuery(a, q)) return;
+        out.push({ type: 'journal', id: a.id, num: a.num, level: a.level, field: fld, title: a.title,
+          summary: a.conclusion || a.myth || '', sourcesCount: (a.sources || []).length, data: a });
+      });
+    }
+    if (kind === 'all' && FEED.items.length) {
+      FEED.items.forEach(function (it) {
+        if (!pass(it.level || 'limited', 'common') || !feedMatchesQuery(it, q)) return;
+        out.push({ type: 'feed', id: it.id, num: (it.num || 0), level: it.level || 'limited', field: 'common', title: it.title,
+          summary: it.verdict || it.summary || '', sourcesCount: (it.sources || []).length, data: it });
+      });
+    }
+    return out;
+  }
+
+  function fc2CardHtml(it) {
+    var tm = FC_TYPE_META[it.type] || FC_TYPE_META.ad;
+    var lv = fcLevelInfo(it.level);
+    return '<article class="fc2-card type-' + tm.cls + '" id="fcitem-' + esc(it.type) + '-' + esc(it.id) + '" data-fc-item="' + esc(it.type + ':' + it.id) + '" data-fc-type="' + esc(it.type) + '" data-fc-id="' + esc(it.id) + '" data-level="' + esc(it.level) + '" data-field="' + esc(it.field) + '" tabindex="0" role="button" aria-label="' + esc(it.title + ' — 자세히 보기') + '">' +
+      '<div class="fc2-card-top"><span class="fc2-type-pill ' + tm.cls + '">' + tm.label + '</span>' +
+      '<span class="fc-badge lv-' + esc(it.level) + '" title="' + esc(lv.desc || '') + '">' + esc(lv.icon || '') + ' ' + esc(lv.label || it.level) + '</span></div>' +
+      '<h3 class="fc2-title">' + esc(it.title) + '</h3>' +
+      '<p class="fc2-sum"><b>결론</b> ' + esc(it.summary) + '</p>' +
+      '<div class="fc2-card-foot"><span class="fc2-src-count">📎 근거 ' + it.sourcesCount + '건</span><span class="fc2-go">자세히 보기 →</span></div>' +
+      '</article>';
+  }
+
+  function renderFactCheck() {
     var q = state.fcQuery || '';
     var kind = state.fcKind || 'all';
     var level = state.fcLevel || 'all';
+    var field = state.fcField || 'all';
+    if (!state.fcShown || state.fcShown < FC_PAGE_SIZE) state.fcShown = FC_PAGE_SIZE;
 
-    // 종류별 필터(검색·근거 등급 적용)
-    var adByQ = FACTCHECKS.filter(function (f) { return fcMatchesQuery(f, q); });
-    var adList = adByQ.filter(function (f) { return level === 'all' || f.level === level; })
-      .slice().sort(function (a, b) { return a.num - b.num; });
-    var debByQ = filterDebates(q, 'all', 'all');
-    var debList = filterDebates(q, state.debateField, level);
-    var jnByQ = JOURNAL.filter(function (a) { return journalMatchesQuery(a, q); });
-    var jnBase = jnByQ.filter(function (a) { return level === 'all' || a.level === level; });
-    var jnList = jnBase.filter(function (a) { return state.journalTag === 'all' || (a.tags || []).indexOf(state.journalTag) >= 0; });
-    var feedByQ = FEED.items.filter(function (it) { return feedMatchesQuery(it, q); });
-    var feedList = feedByQ.filter(function (it) { return level === 'all' || it.level === level; });
+    var counts = {};
+    ['all', 'ad', 'debate', 'journal'].forEach(function (k) { counts[k] = factcheckUnified(q, k, level, field).length; });
 
-    // 종류 칩
-    var kindCounts = { all: adList.length + debList.length + jnBase.length + feedList.length, ad: adList.length, debate: debList.length, journal: jnBase.length };
+    // 1) 종류 탭 (전체 / 광고·효과 / 찬반 논쟁 / 최신 저널)
     var kindBox = $('#fc-kind');
     if (kindBox) {
-      kindBox.innerHTML =
-        '<button type="button" class="chip kind-chip' + (kind === 'all' ? ' active' : '') + '" data-fc-kind="all">전체<span class="n">' + kindCounts.all + '</span></button>' +
-        '<button type="button" class="chip kind-chip' + (kind === 'ad' ? ' active' : '') + '" data-fc-kind="ad">🔥 광고·효과<span class="n">' + kindCounts.ad + '</span></button>' +
-        '<button type="button" class="chip kind-chip' + (kind === 'debate' ? ' active' : '') + '" data-fc-kind="debate">⚖️ 찬반 논쟁<span class="n">' + kindCounts.debate + '</span></button>' +
-        '<button type="button" class="chip kind-chip' + (kind === 'journal' ? ' active' : '') + '" data-fc-kind="journal">📰 최신 저널<span class="n">' + kindCounts.journal + '</span></button>';
+      var tabs = [
+        { k: 'all', label: '전체' },
+        { k: 'ad', label: '🔥 광고·효과' },
+        { k: 'debate', label: '⚖️ 찬반 논쟁' },
+        { k: 'journal', label: '📰 최신 저널' }
+      ];
+      kindBox.innerHTML = tabs.map(function (t) {
+        return '<button type="button" class="fc-tab' + (kind === t.k ? ' active' : '') + '" role="tab" aria-selected="' + (kind === t.k ? 'true' : 'false') + '" data-fc-kind="' + t.k + '">' + t.label + '<span class="n">' + counts[t.k] + '</span></button>';
+      }).join('');
     }
 
-    // 근거 등급 칩 (공통 필터)
-    var levelBase = [];
-    if (kind === 'all' || kind === 'ad') levelBase = levelBase.concat(adByQ);
-    if (kind === 'all' || kind === 'debate') levelBase = levelBase.concat(debByQ);
-    if (kind === 'all' || kind === 'journal') levelBase = levelBase.concat(jnByQ);
-    if (kind === 'all') levelBase = levelBase.concat(feedByQ);
-    var lvCounts = {};
-    levelBase.forEach(function (x) { var k = x.level || 'limited'; lvCounts[k] = (lvCounts[k] || 0) + 1; });
+    // 2) 세부 필터 — 분야
+    var fieldBox = $('#fc-field');
+    if (fieldBox) {
+      fieldBox.innerHTML = FC_FIELD_KEYS.map(function (f) {
+        var n = factcheckUnified(q, kind, level, f).length;
+        return '<button type="button" class="chip' + (field === f ? ' active' : '') + '" data-fc-field="' + f + '">' + FC_FIELD_META[f] + '<span class="n">' + n + '</span></button>';
+      }).join('');
+    }
+
+    // 3) 세부 필터 — 근거 수준
     var levelBox = $('#fc-level');
     if (levelBox) {
-      levelBox.innerHTML = '<button type="button" class="chip' + (level === 'all' ? ' active' : '') + '" data-fc-level="all">전체<span class="n">' + levelBase.length + '</span></button>' +
-        FC_LEVEL_KEYS.map(function (k) { var lv = fcLevelInfo(k); return '<button type="button" class="chip' + (level === k ? ' active' : '') + '" data-fc-level="' + esc(k) + '">' + esc(lv.icon) + ' ' + esc(lv.label) + '<span class="n">' + (lvCounts[k] || 0) + '</span></button>'; }).join('');
+      var lvAll = factcheckUnified(q, kind, 'all', field).length;
+      levelBox.innerHTML = '<button type="button" class="chip' + (level === 'all' ? ' active' : '') + '" data-fc-level="all">전체<span class="n">' + lvAll + '</span></button>' +
+        FC_LEVEL_KEYS.map(function (k) {
+          var lv = fcLevelInfo(k);
+          var n = factcheckUnified(q, kind, k, field).length;
+          return '<button type="button" class="chip' + (level === k ? ' active' : '') + '" data-fc-level="' + esc(k) + '">' + esc(lv.icon) + ' ' + esc(lv.label) + '<span class="n">' + n + '</span></button>';
+        }).join('');
+    }
+    var legend = $('#fc-level-legend');
+    if (legend) {
+      legend.innerHTML = FC_LEVEL_KEYS.map(function (k) {
+        var lv = fcLevelInfo(k);
+        return '<span class="fc-badge lv-' + esc(k) + '" title="' + esc(lv.desc || '') + '">' + esc(lv.icon || '') + ' ' + esc(lv.label || k) + '</span>';
+      }).join('');
+    }
+    var moreSum = $('#fc-more-summary');
+    if (moreSum) {
+      var activeBits = [];
+      if (field !== 'all') activeBits.push('분야 ' + FC_FIELD_META[field]);
+      if (level !== 'all') activeBits.push('근거 ' + fcLevelInfo(level).label);
+      moreSum.textContent = activeBits.length ? '— ' + activeBits.join(' · ') + ' 적용 중' : '— 분야·근거 수준';
     }
 
-    var showAd = kind === 'all' || kind === 'ad';
-    var showDeb = kind === 'all' || kind === 'debate';
-    var showJn = kind === 'all' || kind === 'journal';
-    var showFeed = kind === 'all';
-    var secAd = $('#fc-sec-ad'); if (secAd) secAd.hidden = !showAd;
-    var secDeb = $('#fc-sec-debate'); if (secDeb) secDeb.hidden = !showDeb;
-    var secJn = $('#fc-sec-journal'); if (secJn) secJn.hidden = !showJn;
-    var secFeed = $('#fc-feed-sec'); if (secFeed) secFeed.hidden = !(showFeed && feedList.length);
-
-    // 매일 1편 피드
-    var feedBox = $('#fc-feed');
-    if (feedBox) {
-      if (showFeed && feedList.length) {
-        var feedSorted = feedList.slice().sort(function (a, b) { return String(b.publishedAt || b.generatedAt || '').localeCompare(String(a.publishedAt || a.generatedAt || '')); });
-        feedBox.innerHTML = feedSorted.map(feedCardHtml).join('');
-        var fcFeedCount = $('#fc-feed-count'); if (fcFeedCount) fcFeedCount.textContent = feedSorted.length + '편 · 최신순';
-      } else {
-        feedBox.innerHTML = '';
-      }
-    }
-
-    // 🔥 광고·효과 팩트체크
-    var adCount = $('#fc-ad-count');
-    if (adCount) adCount.textContent = FACTCHECKS.length + '건 중 ' + adList.length + '건 표시';
+    // 4) 카드 목록 + 더 보기
+    var list = factcheckUnified(q, kind, level, field);
+    var shown = list.slice(0, state.fcShown);
     var grid = $('#fc-grid');
-    if (grid) grid.innerHTML = adList.length ? adList.map(fcCardHtml).join('') : '';
+    if (grid) grid.innerHTML = shown.map(fc2CardHtml).join('');
+    var empty = $('#fc-empty');
+    if (empty) empty.hidden = list.length > 0;
+    var moreWrap = $('#fc-more-wrap');
+    if (moreWrap) moreWrap.hidden = !(list.length > shown.length);
+    var moreBtn = $('#fc-more-btn');
+    if (moreBtn) moreBtn.innerHTML = '더 보기 <span id="fc-more-n">(남은 ' + Math.max(0, list.length - shown.length) + '건)</span>';
 
-    // ⚖️ 찬반 논쟁 9단계
-    var fields = $('#debate-fields');
-    if (fields) {
-      var nAll = DEBATES.length;
-      var nCos = DEBATES.filter(function (d) { return d.field === 'cosmetic'; }).length;
-      var nSup = DEBATES.filter(function (d) { return d.field === 'supplement'; }).length;
-      fields.innerHTML = '<button type="button" class="chip' + (state.debateField === 'all' ? ' active' : '') + '" data-deb-field="all">전체<span class="n">' + nAll + '</span></button>' +
-        '<button type="button" class="chip' + (state.debateField === 'cosmetic' ? ' active' : '') + '" data-deb-field="cosmetic">' + esc(DEBATE_FIELDS.cosmetic.icon) + ' ' + esc(DEBATE_FIELDS.cosmetic.label) + '<span class="n">' + nCos + '</span></button>' +
-        '<button type="button" class="chip' + (state.debateField === 'supplement' ? ' active' : '') + '" data-deb-field="supplement">' + esc(DEBATE_FIELDS.supplement.icon) + ' ' + esc(DEBATE_FIELDS.supplement.label) + '<span class="n">' + nSup + '</span></button>';
-    }
-    var dCount = $('#debate-count');
-    if (dCount) dCount.textContent = '9단계 논쟁 ' + DEBATES.length + '건 중 ' + debList.length + '건 표시 · 화장품 15 · 영양제 18';
-    var dBox = $('#debate-list');
-    if (dBox) dBox.innerHTML = debList.length ? debList.map(debateCardHtml).join('') : '';
-    var dEmpty = $('#debate-empty');
-    if (dEmpty) dEmpty.hidden = debList.length > 0;
-
-    // 📰 최신 검증 저널
-    var note = $('#journal-note');
-    if (note) {
-      note.innerHTML = '<b>ℹ️ 정적 근거 리뷰 안내</b><p>' + esc((D.meta && D.meta.journalNote) || '편집자가 공식 기관·동료심사 문헌을 직접 검토해 작성한 정적(static) 근거 리뷰입니다. 방문자 브라우저에서 AI(제미나이)를 호출하지 않으며(호출 0회), 서버 저장도 없습니다.') + '</p>';
-    }
-    var tagBox = $('#journal-tags');
-    if (tagBox) {
-      var tags = journalTags();
-      var tCount = {};
-      jnBase.forEach(function (a) { (a.tags || []).forEach(function (t) { tCount[t] = (tCount[t] || 0) + 1; }); });
-      var barTags = tags.filter(function (t) { return tCount[t] >= 2; });
-      if (state.journalTag !== 'all' && barTags.indexOf(state.journalTag) < 0) barTags = [state.journalTag].concat(barTags);
-      tagBox.innerHTML = '<button type="button" class="chip mini' + (state.journalTag === 'all' ? ' active' : '') + '" data-journal-tag="all">전체<span class="n">' + jnBase.length + '</span></button>' +
-        barTags.map(function (t) {
-          return '<button type="button" class="chip mini' + (state.journalTag === t ? ' active' : '') + '" data-journal-tag="' + esc(t) + '">#' + esc(t) + '<span class="n">' + (tCount[t] || 0) + '</span></button>';
-        }).join('') +
-        '<span class="jn-filter-hint">글 안의 태그를 누르면 해당 주제만 모아 볼 수 있어요</span>';
-    }
-    var jCount = $('#journal-count');
-    if (jCount) jCount.textContent = '검증 저널 ' + JOURNAL.length + '편 중 ' + jnList.length + '편 표시 · 발행일 2026-12-20';
-    var jGrid = $('#journal-grid');
-    if (jGrid) jGrid.innerHTML = jnList.length ? jnList.map(journalCardHtml).join('') : '';
-    var jEmpty = $('#journal-empty');
-    if (jEmpty) jEmpty.hidden = jnList.length > 0;
-
-    var shown = (showFeed ? feedList.length : 0) + (showAd ? adList.length : 0) + (showDeb ? debList.length : 0) + (showJn ? jnList.length : 0);
     var live = $('#fc-live-count');
-    if (live) live.textContent = '총 ' + kindCounts.all + '건 중 ' + shown + '건 표시' + (q ? ' · 검색 “' + q + '”' : '');
+    if (live) live.textContent = '총 ' + counts[kind] + '건 중 ' + shown.length + '건 표시' + (q ? ' · 검색 “' + q + '”' : '');
     var clearBtn = $('#fc-search-clear');
     if (clearBtn) clearBtn.hidden = !q;
     var count = $('#fc-count');
     if (count) count.textContent = '광고·효과 ' + FACTCHECKS.length + ' · 찬반 논쟁 ' + DEBATES.length + ' · 저널 ' + JOURNAL.length + '편' + (FEED.items.length ? ' · 매일 피드 ' + FEED.items.length + '편' : '');
-    var fEmpty = $('#fc-empty');
-    if (fEmpty) fEmpty.hidden = !((kind === 'ad' || kind === 'all') && shown === 0);
+    var note = $('#fc2-note');
+    if (note) note.textContent = (D.meta && D.meta.factcheckNote) || '';
     var rst = $('#fc-reset');
-    if (rst) rst.classList.toggle('on', !!(q || kind !== 'all' || level !== 'all' || state.debateField !== 'all' || state.journalTag !== 'all'));
+    if (rst) rst.classList.toggle('on', !!(q || kind !== 'all' || level !== 'all' || field !== 'all'));
+    var feedSec = $('#fc-feed-sec');
+    if (feedSec) { feedSec.hidden = true; feedSec.innerHTML = ''; }
   }
 
-  function debateCardHtml(d) {
-    var open = !!state.debateOpen[d.id];
+  // ── 상세 모달 본문 빌더 ──
+  function fcSourcesBoxHtml(srcs) {
+    if (!srcs || !srcs.length) return '';
+    return '<div class="fc-src"><b>공식 출처</b> ' + srcs.map(function (s) {
+      return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>';
+    }).join('') + '</div>';
+  }
+  function fcDetailAdHtml(fc) {
+    var ing = ING_BY_ID[fc.ingredientId];
+    var metrics = ((fc.absorption && fc.absorption.metrics) || []).map(function (m) {
+      return '<div class="fc-metric"><span>' + esc(m.label) + '</span><b>' + esc(m.value) + '</b></div>';
+    }).join('');
+    var rows = (fc.formulations || []).map(function (f) {
+      return '<tr><td class="name">' + esc(f.name) + '</td><td>' + esc(f.absorption) + '</td><td><span class="fc-evi">' + esc(f.evidence) + '</span></td></tr>';
+    }).join('');
+    var claims = (fc.claims || []).map(function (c) {
+      return '<div class="fc-claim"><div class="fc-quote">' + esc(c.quote) + ' <span class="fc-verdict-tag">' + esc(c.verdict) + '</span></div><p>' + esc(c.analysis) + '</p></div>';
+    }).join('');
+    return '<p class="fc-detail-verdict"><b>결론</b> ' + esc(fc.verdict) + '</p>' +
+      '<div class="fc-sec"><h4>🧪 흡수율 · 분자량 핵심</h4><p>' + esc((fc.absorption && fc.absorption.text) || '') + '</p><div class="fc-metrics">' + metrics + '</div></div>' +
+      '<div class="fc-sec"><h4>💊 제형별 비교 — 먹는 것 vs 바르는 것</h4><div class="table-scroll"><table class="fc-table"><thead><tr><th>제형/방법</th><th>흡수·작용 특징</th><th>근거 수준</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+      '<div class="fc-sec"><h4>📢 광고 문구 팩트체크</h4><div class="fc-claims">' + claims + '</div></div>' +
+      '<div class="fc-two"><div class="fc-sec"><h4>✅ 핵심 포인트</h4><ul>' + (fc.keyPoints || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="fc-sec"><h4>⚠️ 주의사항</h4><ul>' + (fc.cautions || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div></div>' +
+      (ing ? '<div class="fc-foot"><button type="button" class="btn tiny ghost" data-open-ing="' + esc(ing.id) + '">📚 ' + esc(ing.name.split(' (')[0]) + ' 상세 모달 열기</button></div>' : '');
+  }
+  function fcDetailDebateHtml(d) {
     var ingChips = (d.ingredientIds || []).map(function (id) {
       var ing = ING_BY_ID[id];
       if (!ing) return '';
@@ -1883,53 +2118,71 @@
           return '<div class="deb-sub6-item"><b>' + esc(s.title) + '</b><p>' + esc(s.summary) + '</p><span class="deb-sub6-verdict">' + esc(s.verdict) + '</span></div>';
         }).join('') + '</div></div>';
     }
-    var fieldBadge = '<span class="deb-field-badge ' + esc(d.field) + '">' + esc((DEBATE_FIELDS[d.field] || {}).icon || '') + ' ' + esc(d.fieldLabel || d.field) + '</span>';
-    return '<article class="deb-card' + (open ? ' open' : '') + '" id="deb-' + esc(d.id) + '" data-deb-card="' + esc(d.id) + '" data-field="' + esc(d.field) + '" data-level="' + esc(d.level) + '">' +
-      '<button type="button" class="deb-head" data-deb-toggle="' + esc(d.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="deb-body-' + esc(d.id) + '">' +
-        '<span class="deb-num">' + ('0' + d.num).slice(-2) + '</span>' +
-        '<span class="deb-title-wrap">' +
-          '<span class="deb-badges">' + fieldBadge + levelBadgeHtml(d.level) + '<span class="deb-step-count">9단계 표준 포맷</span></span>' +
-          '<strong class="deb-title">' + esc(d.title) + '</strong>' +
-        '</span>' +
-        '<span class="deb-toggle">' + (open ? '접기 ▴' : '9단계 보기 ▾') + '</span>' +
-      '</button>' +
-      '<div class="deb-body" id="deb-body-' + esc(d.id) + '"' + (open ? '' : ' hidden') + '>' +
-        '<ol class="deb-steps">' + steps + '</ol>' + sub +
-        '<div class="deb-foot">' + (ingChips ? '<div class="deb-ings"><span>관련 성분 상세 보기</span>' + ingChips + '</div>' : '') +
-        '<div class="fc-src"><b>공식 출처</b> ' + (d.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>'; }).join('') + '</div></div>' +
-      '</div>' +
-      '</article>';
+    return '<p class="fc-detail-verdict"><b>한눈에 결론</b> ' + esc(d.conclusion || '') + '</p>' +
+      '<ol class="deb-steps">' + steps + '</ol>' + sub +
+      (ingChips ? '<div class="deb-ings"><span>관련 성분 상세 보기</span>' + ingChips + '</div>' : '');
   }
-
-  function journalTags() {
-    var seen = {}, out = [];
-    JOURNAL.forEach(function (a) { (a.tags || []).forEach(function (t) { if (!seen[t]) { seen[t] = 1; out.push(t); } }); });
-    return out;
-  }
-
-  function filteredJournal() {
-    return JOURNAL.filter(function (a) {
-      if (state.journalTag !== 'all' && (a.tags || []).indexOf(state.journalTag) < 0) return false;
-      return true;
-    });
-  }
-
-  function journalCardHtml(a) {
+  function fcDetailJournalHtml(a) {
     var sci = (a.science || []).map(function (s) { return '<div class="jn-sci-item"><h5>' + esc(s.heading) + '</h5><p>' + esc(s.text) + '</p></div>'; }).join('');
     var traps = (a.adTraps || []).map(function (t) { return '<div class="fc-claim"><div class="fc-quote">' + esc(t.quote) + '</div><p>' + esc(t.why) + '</p></div>'; }).join('');
-    var tags = (a.tags || []).map(function (t) { return '<button type="button" class="jn-tag' + (state.journalTag === t ? ' active' : '') + '" data-journal-tag="' + esc(t) + '">#' + esc(t) + '</button>'; }).join('');
-    return '<article class="journal-card" id="journal-' + esc(a.id) + '" data-journal-card="' + esc(a.id) + '">' +
-      '<div class="jn-head"><div class="fc-num">' + ('0' + a.num).slice(-2) + '</div>' +
-        '<div class="jn-title-wrap"><h3>' + esc(a.title) + '</h3>' +
-          '<div class="jn-meta"><span class="jn-verdict-badge">⚖️ ' + esc(a.verdictBadge) + '</span>' + levelBadgeHtml(a.level) + '<span class="jn-date">📅 발행 ' + esc(a.publishedAt) + '</span></div></div></div>' +
-      '<div class="jn-myth"><span class="jn-myth-k">❌ 흔한 오해·광고 문구</span><q>' + esc(a.myth) + '</q></div>' +
-      '<div class="jn-conclusion"><span class="jn-conc-k">✅ 한눈에 결론</span><p>' + esc(a.conclusion) + '</p></div>' +
+    var tags = (a.tags || []).map(function (t) { return '<span class="jn-tag">#' + esc(t) + '</span>'; }).join('');
+    return '<div class="jn-myth"><span class="jn-myth-k">❌ 흔한 오해·광고 문구</span><q>' + esc(a.myth || '') + '</q></div>' +
+      '<div class="jn-conclusion"><span class="jn-conc-k">✅ 한눈에 결론</span><p>' + esc(a.conclusion || '') + '</p></div>' +
       '<div class="fc-sec"><h4>🔬 핵심 과학 설명</h4><div class="jn-sci">' + sci + '</div></div>' +
       '<div class="fc-sec"><h4>📢 실제 광고 함정 예시</h4><div class="fc-claims">' + traps + '</div></div>' +
       '<div class="fc-sec"><h4>🧾 소비자 체크리스트</h4><ul class="jn-check">' + (a.checklist || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="fc-src"><b>공식 출처</b> ' + (a.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>'; }).join('') + '</div>' +
-      '<div class="jn-tags">' + tags + '</div>' +
-      '</article>';
+      '<div class="jn-tags">' + tags + '</div>';
+  }
+  function fcDetailFeedHtml(it) {
+    var lv = fcLevelInfo(it.level);
+    return '<p class="fc-detail-verdict"><b>판정</b> ' + esc(it.verdict || '') + '</p>' +
+      (it.summary ? '<p>' + esc(it.summary) + '</p>' : '') +
+      ((it.keyPoints || []).length ? '<div class="fc-sec"><h4>✅ 핵심 포인트</h4><ul>' + it.keyPoints.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      ((it.cautions || []).length ? '<div class="fc-sec"><h4>⚠️ 주의사항</h4><ul>' + it.cautions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<p class="fc-feed-note">' + esc(it.journal || '') + ' · ' + esc(it.publishedAt || it.generatedAt || '') + ' · ' + esc(it.levelLabel || lv.label || '') + '</p>';
+  }
+
+  function openFactcheckDetail(type, id) {
+    var it = null, body = '', sources = [];
+    if (type === 'ad') {
+      var fc = FC_BY_ID[id]; if (!fc) return;
+      it = { type: 'ad', id: fc.id, level: fc.level, field: fcFieldOfAd(fc), title: fc.title };
+      body = fcDetailAdHtml(fc); sources = fc.sources || [];
+    } else if (type === 'debate') {
+      var d = DEBATE_BY_ID[id]; if (!d) return;
+      it = { type: 'debate', id: d.id, level: d.level, field: d.field === 'cosmetic' ? 'cosmetic' : 'supplement', title: d.title };
+      body = fcDetailDebateHtml(d); sources = d.sources || [];
+    } else if (type === 'journal') {
+      var a = JOURNAL_BY_ID[id]; if (!a) return;
+      it = { type: 'journal', id: a.id, level: a.level, field: fcFieldOfJournal(a), title: a.title };
+      body = fcDetailJournalHtml(a); sources = a.sources || [];
+    } else if (type === 'feed') {
+      var fit = FEED.items.filter(function (x) { return x.id === id; })[0]; if (!fit) return;
+      it = { type: 'feed', id: fit.id, level: fit.level || 'limited', field: 'common', title: fit.title };
+      body = fcDetailFeedHtml(fit); sources = fit.sources || [];
+    }
+    if (!it) return;
+    var tm = FC_TYPE_META[it.type] || FC_TYPE_META.ad;
+    var lv = fcLevelInfo(it.level);
+    var metaBits = [];
+    if (it.field) metaBits.push('분야: ' + FC_FIELD_META[it.field]);
+    metaBits.push('근거: ' + (lv.label || it.level));
+    if (it.type === 'journal' && JOURNAL_BY_ID[id] && JOURNAL_BY_ID[id].publishedAt) metaBits.push('발행 ' + JOURNAL_BY_ID[id].publishedAt);
+    if (it.type === 'journal' && JOURNAL_BY_ID[id] && JOURNAL_BY_ID[id].verdictBadge) metaBits.unshift('판정: ' + JOURNAL_BY_ID[id].verdictBadge);
+    var html = '<div class="fc-detail" data-fc-detail="' + esc(it.type + ':' + it.id) + '">' +
+      '<div class="m-top"><span class="fc2-type-pill ' + tm.cls + '">' + tm.label + '</span>' +
+      '<span class="fc-badge lv-' + esc(it.level) + '" title="' + esc(lv.desc || '') + '">' + esc(lv.icon || '') + ' ' + esc(lv.label || it.level) + '</span></div>' +
+      '<h3 class="m-name" id="modal-title">' + esc(it.title) + '</h3>' +
+      '<div class="m-en">' + esc(metaBits.join(' · ')) + '</div>' +
+      '<div class="fc-detail-body">' + body + '</div>' +
+      fcSourcesBoxHtml(sources) +
+      '<div class="m-reviewed">공식 기관·동료심사 문헌을 바탕으로 한 참고용 정리이며 진단·처방을 대체하지 않습니다. · 최종 검토 ' + esc((D.meta && D.meta.reviewed) || '') + '</div>' +
+      '</div>';
+    $('#modal-body').innerHTML = html;
+    var modal = $('#modal');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-panel').scrollTop = 0;
   }
 
   function debateBlockHtml(ing) {
@@ -2378,6 +2631,21 @@
       var b = e.target.closest('button[data-filter]'); if (!b) return;
       state.nutFilter = b.getAttribute('data-filter'); renderNutrition();
     });
+    var nutVizModeEl = $('#nut-viz-mode');
+    if (nutVizModeEl) nutVizModeEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-nutmode]'); if (!b) return;
+      state.nutVizMode = b.getAttribute('data-nutmode'); renderNutrition();
+    });
+    var nutVizFilterEl = $('#nut-viz-filters');
+    if (nutVizFilterEl) nutVizFilterEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-nvf]'); if (!b) return;
+      state.nutVizFilter = b.getAttribute('data-nvf'); renderNutrition();
+    });
+    var nutVizListEl = $('#nutviz-list');
+    if (nutVizListEl) nutVizListEl.addEventListener('click', function (e) {
+      var bn = e.target.closest('[data-open-nut]'); if (bn) { openNutrientModal(bn.getAttribute('data-open-nut')); return; }
+      var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
+    });
     $('#nutrient-bars').addEventListener('click', function (e) {
       var bn = e.target.closest('[data-open-nut]'); if (bn) { openNutrientModal(bn.getAttribute('data-open-nut')); return; }
       var b = e.target.closest('[data-open-ing]'); if (b) openModal(b.getAttribute('data-open-ing'));
@@ -2428,87 +2696,57 @@
       addParsedSelected(b.getAttribute('data-parser-add'));
     });
 
-    // v2.1 🔍 팩트체크 통합 — 종류·근거 등급·통합 검색·논쟁 아코디언·저널 태그
+    // v2.2 🔍 팩트체크 — 컴팩트 카드 · 탭 · 세부 필터 · 더 보기 · 상세 모달
     var fcSearchEl = $('#fc-search');
     var resetFactCheckFilters = function () {
-      state.fcQuery = ''; state.fcKind = 'all'; state.fcLevel = 'all'; state.debateField = 'all'; state.journalTag = 'all';
+      state.fcQuery = ''; state.fcKind = 'all'; state.fcLevel = 'all'; state.fcField = 'all'; state.fcShown = FC_PAGE_SIZE;
       if (fcSearchEl) fcSearchEl.value = '';
       renderFactCheck();
     };
-    if (fcSearchEl) fcSearchEl.addEventListener('input', function (e) { state.fcQuery = e.target.value; renderFactCheck(); });
+    if (fcSearchEl) fcSearchEl.addEventListener('input', function (e) { state.fcQuery = e.target.value; state.fcShown = FC_PAGE_SIZE; renderFactCheck(); });
     var fcClearEl = $('#fc-search-clear');
     if (fcClearEl) fcClearEl.addEventListener('click', function () {
-      state.fcQuery = ''; if (fcSearchEl) { fcSearchEl.value = ''; fcSearchEl.focus(); }
+      state.fcQuery = ''; state.fcShown = FC_PAGE_SIZE; if (fcSearchEl) { fcSearchEl.value = ''; fcSearchEl.focus(); }
       renderFactCheck();
     });
     var fcKindEl = $('#fc-kind');
     if (fcKindEl) fcKindEl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-fc-kind]'); if (!b) return;
-      state.fcKind = b.getAttribute('data-fc-kind'); renderFactCheck();
+      state.fcKind = b.getAttribute('data-fc-kind'); state.fcShown = FC_PAGE_SIZE; renderFactCheck();
+    });
+    var fcFieldEl = $('#fc-field');
+    if (fcFieldEl) fcFieldEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fc-field]'); if (!b) return;
+      state.fcField = b.getAttribute('data-fc-field'); state.fcShown = FC_PAGE_SIZE; renderFactCheck();
     });
     var fcLevelEl = $('#fc-level');
     if (fcLevelEl) fcLevelEl.addEventListener('click', function (e) {
-      var rs = e.target.closest('[data-fc-reset]'); if (rs) { resetFactCheckFilters(); return; }
       var b = e.target.closest('[data-fc-level]'); if (!b) return;
-      state.fcLevel = b.getAttribute('data-fc-level'); renderFactCheck();
+      state.fcLevel = b.getAttribute('data-fc-level'); state.fcShown = FC_PAGE_SIZE; renderFactCheck();
     });
     var fcResetEl = $('#fc-reset');
     if (fcResetEl) fcResetEl.addEventListener('click', resetFactCheckFilters);
     var fcEmptyEl = $('#fc-empty');
     if (fcEmptyEl) fcEmptyEl.addEventListener('click', function (e) { if (e.target.closest('[data-fc-reset]')) resetFactCheckFilters(); });
+    var fcMoreEl = $('#fc-more-btn');
+    if (fcMoreEl) fcMoreEl.addEventListener('click', function () {
+      state.fcShown = (state.fcShown || FC_PAGE_SIZE) + FC_PAGE_SIZE;
+      renderFactCheck();
+    });
+    var fcGridEl = $('#fc-grid');
+    if (fcGridEl) fcGridEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var c = e.target.closest('.fc2-card'); if (!c) return;
+      e.preventDefault();
+      openFactcheckDetail(c.getAttribute('data-fc-type'), c.getAttribute('data-fc-id'));
+    });
     var fcSectionEl = $('#tab-factcheck');
     if (fcSectionEl) fcSectionEl.addEventListener('click', function (e) {
       if (e.target.closest('#fc-reset')) { resetFactCheckFilters(); return; }
       var rs = e.target.closest('#fc-empty [data-fc-reset]'); if (rs) { resetFactCheckFilters(); return; }
-      var oing = e.target.closest('[data-open-ing]'); if (oing) openModal(oing.getAttribute('data-open-ing'));
-    });
-
-    // ⚖️ 찬반 논쟁 아코디언 (통합 탭 내부)
-    var debFieldsEl = $('#debate-fields');
-    if (debFieldsEl) debFieldsEl.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-deb-field]'); if (!b) return;
-      state.debateField = b.getAttribute('data-deb-field'); renderFactCheck();
-    });
-    var debExpandEl = $('#debate-expand-all');
-    if (debExpandEl) debExpandEl.addEventListener('click', function () {
-      filteredDebates().forEach(function (d) { state.debateOpen[d.id] = true; });
-      renderFactCheck();
-    });
-    var debCollapseEl = $('#debate-collapse-all');
-    if (debCollapseEl) debCollapseEl.addEventListener('click', function () {
-      state.debateOpen = {};
-      renderFactCheck();
-    });
-    var debListEl = $('#debate-list');
-    if (debListEl) debListEl.addEventListener('click', function (e) {
-      var tg = e.target.closest('[data-deb-toggle]');
-      if (tg) {
-        var id = tg.getAttribute('data-deb-toggle');
-        var card = tg.closest('.deb-card');
-        var body = document.getElementById('deb-body-' + id);
-        var willOpen = !state.debateOpen[id];
-        state.debateOpen[id] = willOpen;
-        if (card) card.classList.toggle('open', willOpen);
-        if (body) body.hidden = !willOpen;
-        tg.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        var lbl = tg.querySelector('.deb-toggle');
-        if (lbl) lbl.textContent = willOpen ? '접기 ▴' : '9단계 보기 ▾';
-        return;
-      }
-      var ing = e.target.closest('[data-open-ing]'); if (ing) openModal(ing.getAttribute('data-open-ing'));
-    });
-
-    // 📰 최신 검증 저널 태그 필터
-    var jnTagsEl = $('#journal-tags');
-    if (jnTagsEl) jnTagsEl.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-journal-tag]'); if (!b) return;
-      state.journalTag = b.getAttribute('data-journal-tag'); renderFactCheck();
-    });
-    var jnGridEl = $('#journal-grid');
-    if (jnGridEl) jnGridEl.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-journal-tag]'); if (!b) return;
-      state.journalTag = b.getAttribute('data-journal-tag'); renderFactCheck();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var oing = e.target.closest('[data-open-ing]'); if (oing) { openModal(oing.getAttribute('data-open-ing')); return; }
+      var card = e.target.closest('.fc2-card');
+      if (card) openFactcheckDetail(card.getAttribute('data-fc-type'), card.getAttribute('data-fc-id'));
     });
 
     // v1.3 제형 기술 백과
@@ -2572,27 +2810,22 @@
       if (gfc) {
         var fcid = gfc.getAttribute('data-goto-fc');
         closeModal();
-        state.fcKind = 'ad'; state.fcLevel = 'all'; state.fcQuery = ''; state.debateField = 'all'; state.journalTag = 'all';
+        state.fcKind = 'ad'; state.fcLevel = 'all'; state.fcField = 'all'; state.fcQuery = ''; state.fcShown = 999;
         var fcs = $('#fc-search'); if (fcs) fcs.value = '';
-        renderFactCheck(); setTab('factcheck', false);
-        var card = document.getElementById('fc-' + fcid);
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTab('factcheck', false);
+        renderFactCheck();
+        openFactcheckDetail('ad', fcid);
         return;
       }
       var gdb = e.target.closest('[data-goto-debate]');
       if (gdb) {
         var dbid = gdb.getAttribute('data-goto-debate');
         closeModal();
-        state.fcKind = 'debate'; state.debateField = 'all'; state.fcLevel = 'all'; state.fcQuery = ''; state.journalTag = 'all';
+        state.fcKind = 'debate'; state.fcLevel = 'all'; state.fcField = 'all'; state.fcQuery = ''; state.fcShown = 999;
         var dsearch = $('#fc-search'); if (dsearch) dsearch.value = '';
-        state.debateOpen = {}; state.debateOpen[dbid] = true;
-        renderFactCheck(); setTab('factcheck', false);
-        var dcard = document.getElementById('deb-' + dbid);
-        if (dcard) {
-          dcard.classList.add('deb-hit');
-          dcard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(function () { dcard.classList.remove('deb-hit'); }, 2600);
-        }
+        setTab('factcheck', false);
+        renderFactCheck();
+        openFactcheckDetail('debate', dbid);
         return;
       }
       var add = e.target.closest('[data-modal-add]');
