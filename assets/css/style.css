@@ -1347,3 +1347,22 @@ p { margin: 0; }
   .nutviz-toolbar { flex-direction: column; align-items: flex-start; }
 }
 .fc2-live-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ═══════════════════════════════════════════════════════════════
+   v3.1.1 — iOS Safari 🔍 팩트체크 검색 입력 안정화
+   · font-size 16px 이상: iOS Safari 포커스 시 자동 확대 방지
+   · touch-action: 입력 지연·제스처 충돌 최소화, pointer-events/z-index 겹침 방지
+   ═══════════════════════════════════════════════════════════════ */
+#fc-search {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+@media (max-width: 760px) {
+  #fc-search { font-size: 16px; line-height: 1.35; }
+  .fc2-toolbar { position: relative; z-index: 5; }
+  .fc2-toolbar .fc-search-row { position: relative; z-index: 6; }
+}

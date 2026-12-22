@@ -1589,12 +1589,19 @@
     _fcHay[fc.id] = hay;
     return hay;
   }
-  function fcMatchesQuery(fc, q) {
+  function fcQueryTokens(q) {
     var s = String(q || '').trim().toLowerCase();
-    if (!s) return true;
-    var tokens = s.replace(/[“”"']/g, '').split(/\s+/).filter(Boolean);
-    var hay = fcHaystack(fc);
-    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+    if (!s) return [];
+    return s.replace(/[“”"']/g, '').split(/\s+/).filter(Boolean);
+  }
+  function hayHasTokens(hay, tokens) {
+    for (var i = 0; i < tokens.length; i++) { if (hay.indexOf(tokens[i]) < 0) return false; }
+    return true;
+  }
+  function fcMatchesQuery(fc, q) {
+    var tokens = fcQueryTokens(q);
+    if (!tokens.length) return true;
+    return hayHasTokens(fcHaystack(fc), tokens);
   }
 
   // ═══════════════ v2.1: 🔍 팩트체크 통합 (광고·효과 + 찬반 논쟁 + 최신 저널 + 매일 1편) ═══════════════
@@ -1615,11 +1622,9 @@
     return hay;
   }
   function journalMatchesQuery(a, q) {
-    var s = String(q || '').trim().toLowerCase();
-    if (!s) return true;
-    var tokens = s.replace(/[“”"']/g, '').split(/\s+/).filter(Boolean);
-    var hay = journalHaystack(a);
-    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+    var tokens = fcQueryTokens(q);
+    if (!tokens.length) return true;
+    return hayHasTokens(journalHaystack(a), tokens);
   }
 
   // 매일 1편 자동 발행 피드 (data/factcheck-feed.json · 있을 때만 맨 위에 표시)
@@ -1633,6 +1638,7 @@
     }).then(function (j) {
       FEED.items = (j && Array.isArray(j.items)) ? j.items.filter(function (x) { return x && x.title; }) : [];
       FEED.meta = (j && j.meta) || null;
+      FEED.items.forEach(feedHaystack);
       FEED.loaded = true; FEED.loading = null;
       if (state.tab === 'factcheck') renderFactCheck();
       return FEED.items;
@@ -1646,6 +1652,13 @@
     ensureFeedData();
     renderFactCheck();
   }
+  // v3.1.1: 검색용 정규화 색인을 페이지 로드 때 한 번만 생성(키 입력마다 401건 문자열 재생성 방지)
+  function buildFactcheckSearchIndex() {
+    FACTCHECKS.forEach(fcHaystack);
+    DEBATES.forEach(debateHaystack);
+    JOURNAL.forEach(journalHaystack);
+    FEED.items.forEach(feedHaystack);
+  }
   var _feedHay = {};
   function feedHaystack(it) {
     if (_feedHay[it.id]) return _feedHay[it.id];
@@ -1657,11 +1670,9 @@
     return _feedHay[it.id];
   }
   function feedMatchesQuery(it, q) {
-    var s = String(q || '').trim().toLowerCase();
-    if (!s) return true;
-    var tokens = s.replace(/[“”"']/g, '').split(/\s+/).filter(Boolean);
-    var hay = feedHaystack(it);
-    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+    var tokens = fcQueryTokens(q);
+    if (!tokens.length) return true;
+    return hayHasTokens(feedHaystack(it), tokens);
   }
   function feedCardHtml(it) {
     var lv = fcLevelInfo(it.level);
@@ -1683,19 +1694,24 @@
       '</article>';
   }
 
-  function filterDebates(qv, field, levelv) {
-    var s = String(qv || '').trim().toLowerCase();
-    var tokens = s ? s.split(/\s+/).filter(Boolean) : [];
+  var _dbHay = {};
+  function debateHaystack(d) {
+    if (_dbHay[d.id]) return _dbHay[d.id];
+    var ingNames = (d.ingredientIds || []).map(function (id) { var i = ING_BY_ID[id]; return i ? i.name + ' ' + i.nameEn : ''; }).join(' ');
+    var hay = [d.title, d.background, d.conclusion, d.mechanism, d.pro, d.con, d.humanTrials, d.preclinical, d.fieldLabel, d.levelLabel, ingNames]
+      .concat(d.checklist || [])
+      .concat((d.subDebates || []).map(function (sb) { return sb.title + ' ' + sb.summary + ' ' + sb.verdict; }))
+      .join(' ').toLowerCase().replace(/[“”"']/g, '');
+    _dbHay[d.id] = hay;
+    return hay;
+  }
+  function filterDebates(qv, field, levelv, tokensIn) {
+    var tokens = tokensIn || fcQueryTokens(qv);
     return DEBATES.filter(function (d) {
       if (field !== 'all' && d.field !== field) return false;
       if (levelv !== 'all' && d.level !== levelv) return false;
       if (!tokens.length) return true;
-      var ingNames = (d.ingredientIds || []).map(function (id) { var i = ING_BY_ID[id]; return i ? i.name + ' ' + i.nameEn : ''; }).join(' ');
-      var hay = [d.title, d.background, d.conclusion, d.mechanism, d.pro, d.con, d.humanTrials, d.preclinical, d.fieldLabel, d.levelLabel, ingNames]
-        .concat(d.checklist || [])
-        .concat((d.subDebates || []).map(function (sb) { return sb.title + ' ' + sb.summary + ' ' + sb.verdict; }))
-        .join(' ').toLowerCase();
-      return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+      return hayHasTokens(debateHaystack(d), tokens);
     });
   }
   // ───────────────────────── 렌더: 성분 백과 ─────────────────────────
@@ -1925,12 +1941,16 @@
     return 'common';
   }
   function debateMatchesQuery(d, q) {
-    return filterDebates(q, 'all', 'all').indexOf(d) >= 0;
+    var tokens = fcQueryTokens(q);
+    if (!tokens.length) return true;
+    return hayHasTokens(debateHaystack(d), tokens);
   }
 
   // 종류(kind)·근거(level)·분야(field)·검색어(q)를 모두 적용한 통합 목록
   function factcheckUnified(q, kind, level, field) {
     var out = [];
+    var tokens = fcQueryTokens(q);
+    var hasQ = tokens.length > 0;
     function pass(lv, fld) {
       if (level !== 'all' && lv !== level) return false;
       if (field !== 'all' && fld !== field) return false;
@@ -1939,7 +1959,8 @@
     if (kind === 'all' || kind === 'ad') {
       FACTCHECKS.forEach(function (fc) {
         var fld = fcFieldOfAd(fc);
-        if (!pass(fc.level, fld) || !fcMatchesQuery(fc, q)) return;
+        if (!pass(fc.level, fld)) return;
+        if (hasQ && !hayHasTokens(fcHaystack(fc), tokens)) return;
         out.push({ type: 'ad', id: fc.id, num: fc.num, level: fc.level, field: fld, title: fc.title,
           summary: fc.verdict || '', sourcesCount: (fc.sources || []).length, data: fc });
       });
@@ -1947,7 +1968,8 @@
     if (kind === 'all' || kind === 'debate') {
       DEBATES.forEach(function (d) {
         var fld = d.field === 'cosmetic' ? 'cosmetic' : 'supplement';
-        if (!pass(d.level, fld) || !debateMatchesQuery(d, q)) return;
+        if (!pass(d.level, fld)) return;
+        if (hasQ && !hayHasTokens(debateHaystack(d), tokens)) return;
         out.push({ type: 'debate', id: d.id, num: d.num, level: d.level, field: fld, title: d.title,
           summary: d.conclusion || '', sourcesCount: (d.sources || []).length, data: d });
       });
@@ -1955,14 +1977,16 @@
     if (kind === 'all' || kind === 'journal') {
       JOURNAL.forEach(function (a) {
         var fld = fcFieldOfJournal(a);
-        if (!pass(a.level, fld) || !journalMatchesQuery(a, q)) return;
+        if (!pass(a.level, fld)) return;
+        if (hasQ && !hayHasTokens(journalHaystack(a), tokens)) return;
         out.push({ type: 'journal', id: a.id, num: a.num, level: a.level, field: fld, title: a.title,
           summary: a.conclusion || a.myth || '', sourcesCount: (a.sources || []).length, data: a });
       });
     }
     if (kind === 'all' && FEED.items.length) {
       FEED.items.forEach(function (it) {
-        if (!pass(it.level || 'limited', 'common') || !feedMatchesQuery(it, q)) return;
+        if (!pass(it.level || 'limited', 'common')) return;
+        if (hasQ && !hayHasTokens(feedHaystack(it), tokens)) return;
         out.push({ type: 'feed', id: it.id, num: (it.num || 0), level: it.level || 'limited', field: 'common', title: it.title,
           summary: it.verdict || it.summary || '', sourcesCount: (it.sources || []).length, data: it });
       });
@@ -1989,8 +2013,31 @@
     var field = state.fcField || 'all';
     if (!state.fcShown || state.fcShown < FC_PAGE_SIZE) state.fcShown = FC_PAGE_SIZE;
 
-    var counts = {};
-    ['all', 'ad', 'debate', 'journal'].forEach(function (k) { counts[k] = factcheckUnified(q, k, level, field).length; });
+    // v3.1.1: 검색어로 한 번만 훑어 종류·분야·근거 카운트와 표시 목록을 한 번에 계산(입력 시 15회 재스캔 제거)
+    var all = factcheckUnified(q, 'all', 'all', 'all');
+    var counts = { all: 0, ad: 0, debate: 0, journal: 0, feed: 0 };
+    var fieldCounts = { all: 0, cosmetic: 0, supplement: 0, common: 0 };
+    var levelCounts = { all: 0, high: 0, moderate: 0, limited: 0, insufficient: 0, hype: 0 };
+    var list = [];
+    for (var i = 0; i < all.length; i++) {
+      var it = all[i];
+      var okKind = (kind === 'all' || it.type === kind);
+      var okLevel = (level === 'all' || it.level === level);
+      var okField = (field === 'all' || it.field === field);
+      if (okLevel && okField) {
+        counts.all++;
+        if (counts[it.type] !== undefined) counts[it.type]++;
+      }
+      if (okKind && okLevel) {
+        fieldCounts.all++;
+        if (fieldCounts[it.field] !== undefined) fieldCounts[it.field]++;
+      }
+      if (okKind && okField) {
+        levelCounts.all++;
+        if (levelCounts[it.level] !== undefined) levelCounts[it.level]++;
+      }
+      if (okKind && okLevel && okField) list.push(it);
+    }
 
     // 1) 종류 탭 (전체 / 광고·효과 / 찬반 논쟁 / 최신 저널)
     var kindBox = $('#fc-kind');
@@ -2010,7 +2057,7 @@
     var fieldBox = $('#fc-field');
     if (fieldBox) {
       fieldBox.innerHTML = FC_FIELD_KEYS.map(function (f) {
-        var n = factcheckUnified(q, kind, level, f).length;
+        var n = fieldCounts[f] || 0;
         return '<button type="button" class="chip' + (field === f ? ' active' : '') + '" data-fc-field="' + f + '">' + FC_FIELD_META[f] + '<span class="n">' + n + '</span></button>';
       }).join('');
     }
@@ -2018,11 +2065,11 @@
     // 3) 세부 필터 — 근거 수준
     var levelBox = $('#fc-level');
     if (levelBox) {
-      var lvAll = factcheckUnified(q, kind, 'all', field).length;
+      var lvAll = levelCounts.all;
       levelBox.innerHTML = '<button type="button" class="chip' + (level === 'all' ? ' active' : '') + '" data-fc-level="all">전체<span class="n">' + lvAll + '</span></button>' +
         FC_LEVEL_KEYS.map(function (k) {
           var lv = fcLevelInfo(k);
-          var n = factcheckUnified(q, kind, k, field).length;
+          var n = levelCounts[k] || 0;
           return '<button type="button" class="chip' + (level === k ? ' active' : '') + '" data-fc-level="' + esc(k) + '">' + esc(lv.icon) + ' ' + esc(lv.label) + '<span class="n">' + n + '</span></button>';
         }).join('');
     }
@@ -2042,7 +2089,6 @@
     }
 
     // 4) 카드 목록 + 더 보기
-    var list = factcheckUnified(q, kind, level, field);
     var shown = list.slice(0, state.fcShown);
     var grid = $('#fc-grid');
     if (grid) grid.innerHTML = shown.map(fc2CardHtml).join('');
@@ -2698,14 +2744,44 @@
 
     // v2.2 🔍 팩트체크 — 컴팩트 카드 · 탭 · 세부 필터 · 더 보기 · 상세 모달
     var fcSearchEl = $('#fc-search');
+    // v3.1.1: 한글 IME 조합 중에는 필터를 다시 그리지 않고, compositionend 뒤에만 적용.
+    // 일반 타이핑은 140ms 디바운스로 모바일 Safari 메인 스레드 블로킹을 막는다.
+    var fcComposing = false;
+    var fcSearchTimer = null;
+    var cancelFcSearchTimer = function () {
+      if (fcSearchTimer) { clearTimeout(fcSearchTimer); fcSearchTimer = null; }
+    };
+    var applyFcSearch = function () {
+      cancelFcSearchTimer();
+      if (!fcSearchEl) return;
+      var v = fcSearchEl.value;
+      if (state.fcQuery === v) return;
+      state.fcQuery = v; state.fcShown = FC_PAGE_SIZE; renderFactCheck();
+    };
+    var scheduleFcSearch = function () {
+      cancelFcSearchTimer();
+      fcSearchTimer = setTimeout(applyFcSearch, 140);
+    };
     var resetFactCheckFilters = function () {
+      fcComposing = false; cancelFcSearchTimer();
       state.fcQuery = ''; state.fcKind = 'all'; state.fcLevel = 'all'; state.fcField = 'all'; state.fcShown = FC_PAGE_SIZE;
       if (fcSearchEl) fcSearchEl.value = '';
       renderFactCheck();
     };
-    if (fcSearchEl) fcSearchEl.addEventListener('input', function (e) { state.fcQuery = e.target.value; state.fcShown = FC_PAGE_SIZE; renderFactCheck(); });
+    if (fcSearchEl) {
+      fcSearchEl.addEventListener('compositionstart', function () { fcComposing = true; cancelFcSearchTimer(); });
+      fcSearchEl.addEventListener('compositionend', function () { fcComposing = false; applyFcSearch(); });
+      fcSearchEl.addEventListener('input', function (e) {
+        if (fcComposing || (e && e.isComposing)) return;
+        scheduleFcSearch();
+      });
+      fcSearchEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !fcComposing && !e.isComposing) applyFcSearch();
+      });
+    }
     var fcClearEl = $('#fc-search-clear');
     if (fcClearEl) fcClearEl.addEventListener('click', function () {
+      cancelFcSearchTimer();
       state.fcQuery = ''; state.fcShown = FC_PAGE_SIZE; if (fcSearchEl) { fcSearchEl.value = ''; fcSearchEl.focus(); }
       renderFactCheck();
     });
@@ -4518,6 +4594,7 @@
 
   function init() {
     load();
+    buildFactcheckSearchIndex();
     loadMyProducts();
     bindEvents();
     bindOfficialEvents();

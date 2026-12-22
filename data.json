@@ -3,7 +3,7 @@
   "appName": "라벨 랩",
   "appNameEn": "LABEL LAB",
   "tagline": "약 · 영양제 · 스킨케어를 한눈에 정리하는 나만의 라벨 실험실",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "reviewed": "2026-12-22",
   "disclaimer": "본 도구는 식약처·NIH ODS·FDA 등 공식 근거 기반의 교육·정리 참고용이며 의학적 진단·처방을 대체하지 않습니다. 실제 복용/중단/용량 변경은 반드시 의사·약사와 상담하세요.",
   "disclaimerShort": "본 도구는 공식 근거 기반의 교육·정리 참고용이며, 의학적 진단·처방을 대체하지 않습니다. 실제 복용·중단·용량 변경은 반드시 의사·약사와 상담하세요.",
@@ -28,6 +28,7 @@
   "v29Note": "v2.9 팩트체크 확장(총 320건 — 300건 돌파) — 광고·효과 심층 팩트체크 10종(감기약 성분 비교, 구강청결제 비교, 멀미약 비교, 혈압약 대표 계열과 음식·영양제 상호작용, 스타틴+CoQ10·자몽·홍국·비타민 D 병용, 항응고제(와파린 vs DOAC) 상호작용, 알레르기·충혈 눈약 비교, 근육이완제·진통제 비교, 보툴리눔 톡신·필러 vs 바르는 주름 화장품, 비염 스프레이 비교)을 추가해 63→73종으로, 9단계 찬반 논쟁 20건(화장품 10: 아토피·건선 표백제·염수 목욕, 화이트헤드 압출 vs 아다팔렌 vs BHA, 주사(장미증) 치료, 겨드랑이 다한증, 구순염·입술 각질, 쿨링 샴푸(멘톨), 셀룰라이트, 마찰성 바디 색소침착, UPF 의류 vs 선크림, 켈로이드·비대흉터 실리콘 vs 양파추출물 / 영양제 10: 철분 IV vs 경구, 장 내시경 장 정결·약 조정, 편평·발바닥 사마귀, 경구피임약과 B군·엽산·마그네슘·세인트존스워트, 만성 변비 완하제, 급성 설사 로페라마이드·ORS·S. boulardii, 저용량 아스피린 1차 예방, 알코올과 손 떨림·수면, 안구건조증 온찜질 vs 오메가3, 치매 예방 은행잎·오메가3·비타민 B·운동)을 추가해 151→171건으로, 검증 저널 10편(약 보관법, 진통제 내성·약물과용두통, 약을 누워서·우유·커피로 삼키기, 처방약·한약·건강기능식품 기록과 DUR, 레이저·필링 시술 후 화장품 중단·재개, 감기엔 항생제, 소아·어르신 용량 계산과 정제 분할, 피부 노화의 80%는 광노화?, 페니실린 알레르기 실제 비율과 delabeling, 유튜브·명의 추천 영양제 체크리스트)을 추가해 66→76편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처는 HTTP 200으로 확인했고 기존 280건은 100% 유지합니다. 기존 280건과 주제가 겹치는 계획서 후보 3건(색소 질환 감별 ↔ 기미·잡티 앰플 vs 레이저, 알약 씹어·우유·커피로 삼키기 ↔ 영양제 가루·캡슐 열어 먹기, 해열제·감기약 성분 표 읽기 ↔ 감기약 성분 비교)은 중복 주제 0 원칙에 따라 주사(장미증) 치료, 약을 누워서·물 없이·우유·커피로 삼키기, 페니실린 알레르기 delabeling으로 교체·조정했습니다.",
   "v30Note": "v3.0 팩트체크 확장(총 360건 — 300건대 안착) — 광고·효과 심층 팩트체크 10종(당뇨약 대표 계열 비교, 콜레스테롤약 비교(스타틴 vs 에제티미브 vs PCSK9 억제제), 갑상선약 비교(레보티록신·메티마졸·프로필티오우라실), 통풍약 비교(알로푸리놀·페북소스타트·콜히친), 골다공증약 비교(비스포스포네이트·데노수맙·SERM), 수면제 비교(졸피뎀·에스조피클론·멜라토닌 서방형·오렉신 길항제), 화상 연고·습윤 드레싱 비교(실버설파디아진·바세린·하이드로콜로이드), 상처 소독약·지혈 비교(포비돈 요오드·과산화수소·클로르헥시딘), 편두통약 비교(트립탄·게판트·CGRP 단클론항체), 인후통 스프레이·트로키 비교)을 추가해 73→83종으로, 9단계 찬반 논쟁 20건(화장품 10: 아토피·습진 샤워법, 지루성 피부염(얼굴), 무좀약·습진 연고 혼용(tinea incognito), 화상 민간요법 vs 찬물 20분, 선크림과 여드름·논코메도제닉, 타투 잉크 안전성·MRI, 구취(원인과 혀클리너), 치아 시림(지각과민), 유아·소아 피부 관리, 임신 중 피부 가려움·발진 / 영양제 10: 금연 보조제, 생리대·탐폰·생리컵(TSS·유기농), 손발이 찬 수족냉증·레이노, 저혈압·기립성 어지러움, 만성 신장질환(CKD) 영양제·NSAIDs, 노년층 다약제와 낙상, 고산병·시차 적응, 카페인 금단·디카페인, 영양 수액·태반주사·신데렐라 주사, 예방접종 전후 해열진통제)을 추가해 171→191건으로, 검증 저널 10편(항생제 복용 기간, ‘천연’ 진통제·수면제에 숨은 스테로이드·시부트라민, 응급실 가야 할 약물 알레르기·아나필락시스·SJS 초기 신호, ‘1일 3회 식후 30분’ 복약 지시의 이유, ‘추출물 500 mg’ vs ‘지표성분 5 mg’, 한국·미국·유럽 영양소 권장량(%DV) 차이, 임신 준비·초기 금기 약물, 피부과 처방 약어·스테로이드 1~7단계 등급, 알레르기 검사(MAST vs 피부단자)와 IgG 불내증 검사, 건강기능식품 부작용 신고(1577-2488)와 의약품 부작용 피해구제)을 추가해 76→86편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처는 HTTP 200으로 확인했고 기존 320건은 100% 유지합니다. 기존 320건과 주제가 겹치는 계획서 후보 5건(발열·통증 패치/외용제 ↔ 기존 국소 NSAID 겔·파스, 기침·가래약 ↔ 기존 감기약 성분 비교, 코세척·네블라이저 ↔ 기존 비염 스프레이, 식중독·장염 수액 ↔ 기존 급성 설사, 처방약·일반약 중복 성분 ↔ 기존 감기약·DUR)은 중복 주제 0 원칙에 따라 수면제 비교·편두통약 비교·인후통 스프레이·트로키 비교·영양 수액·태반주사·‘1일 3회 식후 30분’ 복약 지시로 교체·조정했습니다.",
   "v31Note": "v3.1 팩트체크 확장(총 400건 — 400건 돌파) — 광고·효과 심층 팩트체크 10종(항우울제 대표 계열 비교, 항경련제·신경통약 비교, 천식·COPD 흡입제 비교, B형·C형 간염 항바이러스제 비교, 결핵약 대표 4제, 피임 방법 비교, 배뇨장애·전립선비대증약 비교, 영양제·보충 시작 전 혈액검사 패널, 중등도~중증 여드름 경구약 비교, 구강 궤양 치료제 비교)을 추가해 83→93종으로, 9단계 찬반 논쟁 20건(화장품 10: 대상포진, 두드러기·접촉피부염 가려움, 땀띠·짓무름, 원형탈모·휴지기 탈모, 건선, 여드름 흉터, 화농성 한선염·인그로운 헤어, 안검염·다래끼, 잇몸 질환·스케일링, 손 습진(한포진) / 영양제 10: 벌레 물림·벌 쏘임, 신장결석 예방, 담석·담낭염, 만성 위염·헬리코박터 제균, B형간염·간경변 영양제·진통제, 과민성 방광, 생리통(원발성 월경통), 이명·어지럼증, 수분 섭취량 ‘하루 2L 법칙’, 성인 예방접종(독감·폐렴구균·파상풍·HPV))을 추가해 191→211건으로, 검증 저널 10편(공복 혈액검사 전날 물·커피·영양제, MRI·CT 조영제 전 메트포르민·갑상선약·금식, 플라시보·노시보 효과, 수면 내시경 후 운전·약물·알코올, 약 설명서 ‘이상반응 1%’와 인과관계, 약물·식품 교차 알레르기, 해외여행 상비약·처방약 기내 반입, 건강기능식품 광고 표현 규제, 신장(eGFR)·간(AST/ALT) 수치 상승 시 점검 순서, 임상시험 1~4상과 혁신신약·우선심사)을 추가해 86→96편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처는 HTTP 200으로 확인했고 기존 360건은 100% 유지합니다. 기존 360건과 주제가 겹치는 계획서 후보 10건(외용 항진균·항바이러스·항생제 연고 ↔ 기존 입술 포진·무좀·연고 혼용, 구강 궤양·치통·잇몸약 ↔ 구취·치아 시림, 대상포진·단순포진 외용제 ↔ 입술 포진, 모낭염·등드름·가슴드름 ↔ 바디워시 등드름, 다크서클 ↔ 카페인 아이크림, 코·입가 각질 지루성 vs 건성 피부염 ↔ 얼굴 지루성 피부염, 철분·칼슘·갑상선약 외 상호작용 총정리 ↔ 레보티록신 간격·2시간 규칙, 방광염·과민성 방광(크랜베리) ↔ D-만노스·크랜베리, 월경전증후군 ↔ PMS 보충제, 처방약 교체 제네릭·바이오시밀러 ↔ 제네릭 vs 오리지널)은 중복 주제 0 원칙에 따라 새로운 주제로 교체·조정했습니다.",
+  "v311Note": "v3.1.1 실사용 비교 1편 추가(총 401건) — 🔥 광고·효과 심층 팩트체크 1종 ‘유기자차 vs 무기자차 vs 혼합자차 — 백탁·눈시림·발림성·세안·피부 타입별 실사용 비교’(93→94종)를 추가했습니다. 무기 필터의 자외선 반사는 평균 4~5%에 불과하고 대부분 흡수로 막는다는 광학 연구, 유기 1세대·신세대·무기 논나노·나노·혼합 5개 제형 비교, 백탁·눈시림·발림성·열감·민감피부·메이크업 밀림·세안·차단 스펙트럼·피부 타입 9개 실사용 기준, 광고 문구 팩트체크 6개를 담았습니다. PubMed 32개 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처 10개 URL은 HTTP 200으로 확인했고 기존 400건은 100% 유지합니다. 같은 버전에서 모바일 Safari 팩트체크 검색 입력 지연·한글 조합 문제를 고치기 위해 검색 색인 사전 계산·입력 디바운스(140ms)·한글 IME composition 처리를 적용했습니다.",
   "foodSourceNote": "음식 영양소 함량은 USDA FoodData Central(SR Legacy)·NIH ODS Fact Sheet를 바탕으로 한 1회 섭취량 평균값이며, 조리법·산지·브랜드에 따라 달라집니다. 식물성 철·칼슘처럼 흡수율이 낮은 성분은 실제 보충 효과가 표보다 작을 수 있습니다."
  },
  "majorCategories": [
@@ -41523,6 +41524,309 @@
     {
      "label": "DailyMed – triamcinolone dental paste 라벨 검색",
      "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=triamcinolone+dental"
+    }
+   ],
+   "levelLabel": "보통",
+   "levelDesc": "임상 근거 중간·조건부",
+   "levelIcon": "🟡"
+  },
+  {
+   "id": "sunscreen_type_practical_compare",
+   "num": 94,
+   "ingredientId": null,
+   "title": "유기자차 vs 무기자차 vs 혼합자차 — 백탁·눈시림·발림성·세안·피부 타입별 실사용 비교",
+   "shortTitle": "유기·무기·혼합자차 실사용 비교",
+   "level": "moderate",
+   "verdict": "백탁·눈시림·세안 난이도 같은 '실사용 불편'은 차단력의 차이가 아닙니다. 유기·무기·혼합 모두 SPF 30 이상·PA+++ 이상(가능하면 PA++++)·광범위(broad spectrum) 표기를 갖추고 충분히 바르면 자외선 차단 효과 자체는 크게 다르지 않습니다. 무기 필터(산화아연·산화티타늄)는 자외선을 100% 반사하는 '거울'이 아니며, 자외선 영역의 반사는 평균 4~5%(SPF 2 미만)에 불과하고 대부분 흡수로 막습니다. 유기 필터는 1세대(아보벤존·옥틸살리실레이트 등)와 신세대(비모트리졸·비스옥트리졸·DHHB 등)의 광안정성·사용감 차이가 큽니다. 선택 기준은 '무기 vs 유기' 이분법보다 ① 내 피부 타입(지성·건성·민감·여드름) ② 흰 가루뜸과 메이크업 호환 ③ 눈 시림 ④ 내수성과 세안 방법 ⑤ 향료·알코올·특정 필터 알레르기 순으로 보는 것이 실용적입니다. 충분한 양을 바르고 흘리거나 닦은 뒤·야외 2시간마다 덧바르는 것이 제품 유형 선택보다 결과를 더 크게 좌우합니다.",
+   "absorption": {
+    "text": "1) 유기자차(화학적 차단제)는 공액 구조의 지용성 분자가 특정 파장의 자외선을 흡수해 열로 풀어내는 방식입니다. 1세대 필터(아보벤존·옥티녹세이트·옥틸살리실레이트·호모살레이트·옥시벤존·옥토크릴렌)는 UVB와 일부 UVA를 막지만, 아보벤존은 빛에 분해되기 쉽고 옥시벤존·옥토크릴렌은 접촉·광알레르기와 눈 시림 보고가 상대적으로 많으며 전신 흡수·내분비 논의의 중심입니다. 신세대 필터(비모트리졸=티노소르브 S, 비스옥트리졸=티노소르브 M, DHHB=유비눌 A Plus, 에틸헥실트리아존)는 광범위·광안정성이 좋고, 비모트리졸은 2026년 미국 FDA에서도 새로 승인됐습니다. 2) 무기자차(물리적 차단제)는 산화아연(ZnO)·산화티타늄(TiO2) 반도체 입자가 주로 '자외선 흡수'로 막습니다. 적분구로 측정한 연구에서 UV 영역 반사는 평균 4~5%(SPF 2 미만)에 불과했고, 장파장 UVA·가시광선에서만 반사가 커져(최대 약 60%) 흰 가루뜸의 원인이 됩니다. ZnO는 장파장 UVA(>360 nm)에 강하고 TiO2는 UVB·짧은 UVA에 강해, TiO2만으로는 ZnO나 아보벤존을 대체하기 어렵습니다. 나노 입자(<100 nm)는 백탁을 줄이지만 가시광선 차단은 약해, 기미·색소침착에는 산화철을 넣은 틴티드 선크림이 더 적합합니다. 3) 혼합자차는 유기+무기 조합으로, 무기 입자가 피부 위에서 빛을 산란시켜 유기 필터의 흡수 경로를 늘리는 시너지(같은 SPF에서 흡수↑)를 노릴 수 있고 국내 유통 제품 대부분이 이 방식입니다. 다만 유기 필터 알레르기·백탁·눈시림 가능성은 남으며, 무기 함량이 적으면 백탁·반사 효과도 미미합니다.",
+    "metrics": [
+     {
+      "label": "백탁",
+      "value": "유기: 거의 없음(1세대는 옅은 노란빛 가능) · 무기 논나노: 흰 가루뜸 심함 → 톤업·틴티드로 활용 · 무기 나노: 덜하지만 어두운 피부엔 회백색 가능 · 혼합: 무기 함량에 비례(ZnO 농도↑ → 백탁↑)"
+     },
+     {
+      "label": "눈시림",
+      "value": "유기 1세대(특히 옥토크릴렌·용해도 높은 필터): 눈에 들어가면 시림 흔함 · 유기 신세대·캡슐화·수분 베이스: 덜함 · 무기: 입자·파우더가 눈에 들어가면 이물감 · 혼합: 유기 함량·제형에 따라 다름"
+     },
+     {
+      "label": "발림성·유분기",
+      "value": "유기: 가볍고 매끄러움, 유분·광택 있을 수 있음 · 무기 논나노: 되직하고 뻑뻑, 건조·들뜸 · 무기 나노: 밀크·크림처럼 부드러움 · 혼합: 물방울·젤·에센스 등 제형 폭이 넓음"
+     },
+     {
+      "label": "열감·답답함",
+      "value": "실제 땀 분비·체온 조절을 막는다는 근거는 없음(무기·유기 모두 소규모 시험에서 차이 없음) · 다만 고함량 무기·오일리한 워터프루프 제형은 주관적 답답함·번들거림이 큼 → 젤·워터리 제형 선택"
+     },
+     {
+      "label": "민감피부·영유아·임산부",
+      "value": "알레르기·광알레르기는 유기 필터에서 주로 보고(벤조페논·아보벤존·옥토크릴렌), 무기 필터는 보고가 드묾 · 민감·아토피·6개월 이상 영유아·임신부는 무향·저자극 무기(나노) 또는 신세대 유기 우선 · 6개월 미만은 선크림보다 그늘·옷·모자"
+     },
+     {
+      "label": "메이크업 밀림",
+      "value": "밀림(필링)은 선크림 단계에서 가장 흔함(41% 경험, 필링 사건 대다수가 선크림 후) · 문지르지 말고 두드리듯·한 방향으로, 층 사이 1~2분 대기 · 파운데이션이 선크림 필링을 대부분 완화 · 틴티드 무기는 베이스 겸용"
+     },
+     {
+      "label": "워터프루프·클렌징 난이도",
+      "value": "'워터프루프'는 없음 — 국내 내수성(약 1시간)·지속내수성(약 2시간), 미국 40/80분 표기 제품만 · 비내수성은 클렌저/클렌징 오일로 충분(물만은 잔여 54%) · 내수성은 클렌징 오일이 필수에 가까움(잔여 5.8% vs 클렌저 36.8%) · 무기라서 무조건 2차 세안은 아님"
+     },
+     {
+      "label": "차단 스펙트럼·광안정성",
+      "value": "세 유형 모두 SPF·PA·광범위 표기가 기준 · TiO2 단독은 장파장 UVA 약함 · 아보벤존은 광안정화(비모트리졸 등) 필요 · ZnO 함량↑은 UVA↑과 백탁↑이 함께 · 신세대 필터는 미국에서도 2026년부터 비모트리졸 승인"
+     },
+     {
+      "label": "추천 피부 타입",
+      "value": "지성·여드름: 오일프리·논코메도제닉 유기 신세대/혼합 · 건성: 크림·에센스 타입 유기 신세대/혼합 · 민감·주사·아토피: 무향 무기(나노), 패치 테스트 후 · 영유아: 6개월↑ 무기 TiO2/ZnO · 야외·물놀이: 내수성 제형 · 메이크업: 유기 신세대/혼합 플루이드·틴티드"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "유기자차 — 1세대 (아보벤존·옥틸살리실레이트·호모살레이트·옥티녹세이트·옥시벤존·옥토크릴렌)",
+     "absorption": "백탁은 거의 없고 발림은 가볍지만 유분·광택이 있을 수 있습니다. 아보벤존은 UVA 차단의 핵심이지만 빛에 분해되기 쉬워 광안정화제가 필요하고, 옥시벤존·옥토크릴렌은 접촉·광알레르기와 눈 시림 보고가 상대적으로 많습니다. 눈에 들어가면 시림이 흔하고, 물·땀에 강한 워터프루프 제형은 오일 클렌징이 필요합니다. 민감성·영유아·임신부는 향료·알코올·벤조페논계를 피하고 패치 테스트가 필요합니다. 정상~지성·건성의 일상용, 가벼운 발림을 원하는 사람에게 맞지만, 지금은 단독보다 신세대 필터·혼합 제형에 밀려 비중이 줄었습니다.",
+     "evidence": "높음 — 차단·안정성 연구 풍부 / 자극·알레르기 보고 상대적으로 많음"
+    },
+    {
+     "name": "유기자차 — 신세대 (비모트리졸·비스옥트리졸·DHHB·에틸헥실트리아존 등)",
+     "absorption": "백탁이 없고 에센스·플루이드처럼 가볍게 펴 발라지며 메이크업 밀림이 적습니다. 비모트리졸은 아보벤존의 광분해를 막아 SPF·UVA 차단을 오래 유지하고, 비스옥트리졸·DHHB는 장파장 UVA를 보완해 광범위 차단에 유리합니다. 국내·유럽·일본에서는 오래 쓰여 왔고 미국은 2026년 비모트리졸을 새로 승인했습니다. 눈 시림·알레르기는 1세대보다 덜하지만 향료·알코올·특정 유기 필터에 민감하면 자극이 생길 수 있어 무향·저자극 제품을 고르고 패치 테스트합니다. 건성·지성·민감성 대부분과 메이크업·야외활동에 두루 쓰기 좋습니다.",
+     "evidence": "높음 — 광안정성·광범위 차단·사용감 개선"
+    },
+    {
+     "name": "무기자차 — 논나노 (산화아연·산화티타늄 입자 큼)",
+     "absorption": "하얗게 뜨는 백탁이 가장 큰 단점이고, 되직해 펴 바르기 어렵고 건조함·뻑뻑함·각질 들뜸이 생기기 쉽습니다. ZnO 함량이 높을수록 백탁과 UVA 차단이 함께 커지며, 눈에 들어가면 입자 이물감이 있을 수 있습니다. 반면 알레르기·광알레르기 보고가 극히 드물고, 나노 입자와 달리 전신 흡수 우려가 작아 민감성·아토피·주사·임신부·6개월 이상 영유아의 안전한 선택지입니다. 톤업·틴티드(산화철) 제형은 백탁을 살리면서 가시광선·색소침착 보호에 도움이 되지만, 메이크업 위에 밀리기 쉽고 워터프루프 제형은 클렌징 오일이 필요합니다. 건조한 피부에선 보습제를 먼저 바릅니다.",
+     "evidence": "높음 — 저자극·안전성 / 사용감·백탁 부담 큼"
+    },
+    {
+     "name": "무기자차 — 나노 (산화아연·산화티타늄 <100 nm)",
+     "absorption": "입자를 작게 만들어 논나노의 하얀 가루뜸과 뻑뻑함을 크게 줄였고, 밀크·에센스·크림 타입으로 발림이 부드럽습니다. UV 영역은 흡수로 막고(반사는 4~5% 수준), 가시광선 반사는 줄어 기미·잡티 보호는 틴티드보다 약합니다. 어두운 피부(Fitzpatrick IV~VI)에서는 회백색·푸른 기가 돌 수 있고, 고함량이면 여전히 백탁이 남습니다. 나노 ZnO·TiO2는 건강한 피부에서 각질층 밖으로 침투하지 않으며 UVB로 화상 입은 피부에서도 전신 흡수는 검출되지 않았습니다(SCCS: 피부 도포 25%까지 안전, 분사·분말 흡입형은 권고 안 함). 알레르기 보고가 드물어 민감성·영유아·임신부에 추천되지만, 건조·각질 들뜸과 세안(내수성 제품은 오일 클렌징)은 확인합니다.",
+     "evidence": "높음 — 안전성·내약성 / 가시광선 차단·어두운 피부 톤 주의"
+    },
+    {
+     "name": "혼합자차 (유기 + 무기)",
+     "absorption": "국내 유통 선크림의 대부분이 이 방식으로, 유기 필터가 UV를 흡수하고 무기 입자가 빛을 산란시켜 유기 필터의 흡수 경로를 늘리는 시너지로 같은 SPF에서 더 나은 차단을 노립니다. 제형을 물방울·젤·에센스로 만들기 쉬워 가볍고 메이크업이 잘 받으며, 유기 필터 농도를 낮춰 자극을 줄이거나 무기 필터의 백탁을 줄이는 식으로 조정합니다. 그러나 '혼합=장점만'은 아니어서 ① 유기 필터(벤조페논·아보벤존·옥토크릴렌 등) 알레르기가 있으면 자극 ② 무기 함량이 높으면 백탁 ③ 무기 함량이 적으면 백탁·반사 효과가 거의 없음 ④ SPF·PA·광범위 표기와 광안정성은 제품별로 확인해야 합니다. 대부분의 피부 타입에 무난한 기본 선택입니다.",
+     "evidence": "높음 — 시너지·사용감 / 제품별 함량·알레르기 확인 필요"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“무기자차는 자외선을 100% 반사한다”",
+     "verdict": "사실 아님",
+     "analysis": "산화아연·산화티타늄 필름의 자외선 영역 평균 반사율은 약 4~5%(SPF 2 미만)에 불과하고, 나머지는 반도체 입자의 흡수로 막습니다. 장파장 UVA·가시광선에서는 반사가 커져(최대 약 60%) 흰 가루뜸이 생기는데, 이것이 '반사형 차단제'라는 옛 설명의 근거였습니다. 지금은 '무기도 유기처럼 흡수가 주역'으로 설명하는 것이 정확하며, 가시광선 차단은 산화철이 든 틴티드 제품이 담당합니다."
+    },
+    {
+     "quote": "“유기자차는 바르고 20~30분 지나야 효과가 난다”",
+     "verdict": "과장·조건부",
+     "analysis": "유기 필터는 바르는 순간부터 자외선을 흡수하기 시작하며 '성분이 활성화되는 20분'은 없습니다. 식약처·FDA·AAD가 외출 15분 전에 바르라고 하는 것은 필름이 고르게 펴지고 건조·정착할 시간을 주기 위한 것으로, 즉시 바르고 바로 나가도 차단 자체는 됩니다. 다만 충분한 양(얼굴 약 0.8~1.25 mL, 두 손가락 법칙)을 얇게 두 번에 나눠 바르면 뭉침과 밀림이 줄어듭니다."
+    },
+    {
+     "quote": "“혼합자차는 유기·무기의 장점만 모은 최고의 선택이다”",
+     "verdict": "과장",
+     "analysis": "혼합은 무기 입자가 유기 필터의 흡수 경로를 늘리는 시너지와 가벼운 제형 같은 장점이 있지만, 유기 필터 알레르기·향료 자극·무기 함량에 따른 백탁은 그대로 남습니다. '혼합'이라는 표기만으로 광범위 UVA·광안정성이 보장되지 않으므로 SPF 30 이상·PA+++ 이상·광범위(broad spectrum) 표기와 전성분을 확인해야 합니다."
+    },
+    {
+     "quote": "“무기자차는 무조건 2차 세안(오일 클렌징)을 해야 한다”",
+     "verdict": "사실 아님·조건부",
+     "analysis": "세안 난이도를 결정하는 것은 필터가 무기인지보다 '내수성(워터프루프)'과 메이크업 여부입니다. 비내수성 선크림은 세안제(클렌저)나 클렌징 오일 모두 잔여율이 낮았지만(15.6%·13.4%), 물만 씻으면 54%가 남았습니다. 내수성 선크림은 클렌저만으로는 36.8%가 남고 클렌징 오일은 5.8%까지 지워졌습니다. 즉 내수성·메이크업 제품이면 오일 클렌징, 아니라면 순한 클렌저 1차로 충분합니다."
+    },
+    {
+     "quote": "“눈시림이 있으면 유기자차는 아예 못 쓴다”",
+     "verdict": "조건부",
+     "analysis": "눈 시림은 '유기 vs 무기'보다 제형과 특정 필터에 좌우됩니다. 옥토크릴렌은 눈 통증 수용체(TRPV1)를 활성화해 불편감을 일으킬 수 있지만 옥티녹세이트는 그렇지 않았고, 무향·수분 베이스·내수성 필름으로 눈 자극을 줄인 SPF50 제품도 보고됐습니다. 유기자차를 쓰되 눈가를 피하고, 눈 주위에 보습제를 먼저 바르고, 향료·알코올 free·저자극 제품을 시도해 보세요. 그래도 반복되면 무기 크림·스틱으로 바꾸고, 무기 파우더·스프레이가 눈에 들어가지 않게 합니다."
+    },
+    {
+     "quote": "“여드름 피부에는 무기자차가 무조건 좋고 유기자차는 모공을 막는다”",
+     "verdict": "조건부",
+     "analysis": "여드름을 유발하는 것은 필터 종류라기보다 제품 전체의 유분·왁스·실리콘 베이스와 사용량입니다. 무기 논나노 제형은 되직고 오일리한 경우가 있어 지성·여드름 피부엔 오히려 부담이 될 수 있습니다. 오일프리·논코메도제닉 표기와 가벼운 젤·에센스·플루이드 타입을 고르고, 여드름 치료제(아다팔렌 등)와 함께 쓸 때는 진정 성분이 든 저자극 제품이 내약성에 도움이 됐다는 소규모 연구도 있습니다."
+    }
+   ],
+   "keyPoints": [
+    "차단력은 유형이 아니라 표기·용량이 좌우합니다. SPF 30 이상, PA+++ 이상(가능하면 PA++++), 광범위(broad spectrum), 내수성 표기를 먼저 확인하세요.",
+    "지성·여드름: 오일프리·논코메도제닉 표기의 가벼운 유기 신세대(에센스·젤) 또는 혼합을 고르고, 되직한 논나노 무기·고보습 크림은 피합니다. 레티노이드·벤조일퍼옥사이드 사용 중이면 무향 저자극 제품을 패치 테스트 후 씁니다.",
+    "건성: 유기 신세대 크림·에센스 또는 혼합 제형을 보습제 위에 바릅니다. 논나노 무기만 쓰면 건조·각질 들뜸이 생기기 쉬워 보습을 충분히 겹칩니다.",
+    "민감성·주사·아토피: 무향·알코올 프리·저자극 제품을 고르고 무기(나노) 또는 신세대 유기로 시작합니다. 벤조페논계(옥시벤존)·아보벤존·옥토크릴렌·향료는 알레르기 보고가 상대적으로 많으니 발진이 반복되면 피부과에서 패치·광패치 검사를 받습니다.",
+    "영유아·어린이: 6개월 미만은 자외선차단제를 바르지 말고 그늘·긴 옷·모자로 가립니다. 6개월 이상은 산화티타늄·산화아연 중심의 '베이비' 제품(성분 수가 적음)을 고르고 소량 패치 테스트 후 씁니다.",
+    "임신부: 자외선·가시광선은 기미를 악화시키므로 매일 광범위 선크림이 유리합니다. 최근 리뷰는 무기 기반을 우선하고, 사용감이 중요하면 안전성이 확인된 유기 필터로 보완하며, 기미엔 틴티드(산화철)를 권합니다. 성분이 걱정되면 산부인과·피부과와 상의합니다.",
+    "야외 스포츠·물놀이: 국내 '내수성(약 1시간)·지속내수성(약 2시간)' 제품(미국은 40/80분 표기)을 고르고, 땀·물에 들어갔다 나오면 2시간을 기다리지 말고 덧바릅니다. 얼굴 스프레이는 손에 덜어 바르고 눈·입에 들어가지 않게 합니다.",
+    "메이크업: 밀림(필링)은 선크림 단계에서 가장 흔하므로 문지르지 말고 두드리듯·한 방향으로 바르고 층 사이 1~2분 둡니다. 파운데이션·틴티드 제품이 필링을 덮는 데 도움이 됩니다.",
+    "세안: 비내수성은 순한 클렌저나 클렌징 오일로 충분하지만 물만으로는 부족합니다. 내수성·메이크업 제품은 클렌징 오일을 먼저 쓰고, 건조·민감 피부는 오일 후 저자극 클렌저를 짧게 씁니다.",
+    "덧바름·용량: 얼굴 약 0.8~1.25 mL(두 손가락 법칙)를 충분히 바르고, 야외 활동 땐 2시간마다·물놀이 후 즉시 다시 바릅니다. SPF 70·100도 적게 바르면 실제 SPF가 19·27까지 떨어졌습니다."
+   ],
+   "cautions": [
+    "자외선차단제는 100% 차단이 아닙니다. 그늘·챙 넓은 모자·선글라스·UPF 옷·자외선 지수 확인을 함께 합니다.",
+    "사용 후 발진·가려움·화끈거림·부종이 생기면 즉시 씻어내고 사용을 중단하며, 의심 제품을 가지고 피부과에서 패치·광패치 검사를 받습니다.",
+    "6개월 미만 영아에게는 자외선차단제를 권하지 않습니다(FDA·AAP). 6개월 이상도 소량 패치 테스트 후 얼굴·목 등 노출 부위에 성인보다 적게 씁니다.",
+    "눈·입에 들어가지 않게 주의합니다. 분사·분무형은 얼굴에 직접 뿌리지 말고 손에 덜어 바릅니다. 눈 시림이 지속되면 미온수로 씻고 안과 진료를 고려합니다.",
+    "상처·습진·시술 직후(레이저·필링 등) 손상된 피부에는 자극이 생길 수 있어 의료진 지시에 따릅니다. 광알레르기·광피부병(루푸스·포르피린증 등)은 의사가 지정한 제품을 씁니다.",
+    "제품 유통기한·개봉 후 사용기한을 지키고 고온·직사광선을 피해 보관합니다. 스프레이·분말형은 흡입을 피하고 어린이 손이 닿지 않게 보관합니다.",
+    "임신·수유 중이거나 특정 유기 필터(벤조페논·옥토크릴렌 등)에 대한 불안이 크면 무기 기반·무향 제품을 선택하고 전문가와 상의합니다."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Metal oxide sunscreens protect skin by absorption, not by reflection or scattering. (Photodermatol Photoimmunol Photomed 2016)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26431814/"
+    },
+    {
+     "label": "PubMed – Sunscreens part 1: Mechanisms and efficacy. (J Am Acad Dermatol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38772426/"
+    },
+    {
+     "label": "PubMed – Sunscreens part 2: Regulation and safety. (J Am Acad Dermatol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38777185/"
+    },
+    {
+     "label": "PubMed – Characterization of the UVA protection provided by avobenzone, zinc oxide, and titanium dioxide in broad-spectrum sunscreen products. (Am J Clin Dermatol 2010)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20806994/"
+    },
+    {
+     "label": "PubMed – Synergy effects between organic and inorganic UV filters in sunscreens. (J Biomed Opt 2005)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15847589/"
+    },
+    {
+     "label": "PubMed – Photostabilization of butyl methoxydibenzoylmethane (Avobenzone) and ethylhexyl methoxycinnamate by bis-ethylhexyloxyphenol methoxyphenyl triazine (Tinosorb S), a new UV broadband filter. (Photochem Photobiol 2001)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11594052/"
+    },
+    {
+     "label": "PubMed – Adverse Reactions to Sunscreens. (Curr Probl Dermatol 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34698020/"
+    },
+    {
+     "label": "PubMed – Sunscreens: A Review of UV Filters and Their Allergic Potential. (Dermatitis 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36279254/"
+    },
+    {
+     "label": "PubMed – Prospective Multi-Centre Photopatch Test Study of Photoallergy to Sunscreens and NSAIDs in Europe. (Br J Dermatol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41903515/"
+    },
+    {
+     "label": "PubMed – Safety of titanium dioxide nanoparticles in cosmetics. (J Eur Acad Dermatol Venereol 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31588611/"
+    },
+    {
+     "label": "PubMed – Titanium Dioxide and Zinc Oxide Nanoparticles in Sunscreens: A Review of Toxicological Data. (J Cosmet Sci 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31596227/"
+    },
+    {
+     "label": "PubMed – Safety evaluation of sunscreen formulations containing titanium dioxide and zinc oxide nanoparticles in UVB sunburned skin: an in vitro and in vivo study. (Toxicol Sci 2011)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21642632/"
+    },
+    {
+     "label": "PubMed – Three-tier testing approach for optimal ocular tolerance sunscreen. (Cutan Ocul Toxicol 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30935251/"
+    },
+    {
+     "label": "PubMed – A tear-free, SPF50 sunscreen product. (Cutan Ocul Toxicol 2008)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18988091/"
+    },
+    {
+     "label": "PubMed – Leveraging a TRPV1-overexpressing cell model: an integrated testing strategy for UV filter-induced ocular irritation. (Cutan Ocul Toxicol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41985167/"
+    },
+    {
+     "label": "PubMed – Comparison of Sunscreen Products for Babies and Children with Those for Adults. (Dermatology 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43179554/"
+    },
+    {
+     "label": "PubMed – Photoprotection in pregnancy: addressing safety concerns and optimizing skin health. (Front Med (Lausanne) 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40212279/"
+    },
+    {
+     "label": "PubMed – Endocrine and Reproductive Health Considerations of Sunscreen UV Filters: Insights from a Comprehensive Review 2014-2024. (Curr Environ Health Rep 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40751801/"
+    },
+    {
+     "label": "PubMed – The Role of Photoprotection in Optimizing the Treatment of Atopic Dermatitis. (Dermatol Ther (Heidelb) 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33582977/"
+    },
+    {
+     "label": "PubMed – Efficacy and Tolerability of a Sunscreen Containing Licochalcone a and L-Carnitine as an Adjunct to Retinoids in the Management of Acne and Post-Acne Pigmentation Among Malaysian Patients. (Clin Cosmet Investig Dermatol 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38152154/"
+    },
+    {
+     "label": "PubMed – A standardized scoring method for measuring white cast of mineral sunscreens and improving user compliance across diverse skin tones. (PLoS One 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40857339/"
+    },
+    {
+     "label": "PubMed – Photoprotection beyond ultraviolet radiation: A review of tinted sunscreens. (J Am Acad Dermatol 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32335182/"
+    },
+    {
+     "label": "PubMed – The optimal cleansing method for the removal of sunscreen:Water, cleanser or cleansing oil? (J Cosmet Dermatol 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31157512/"
+    },
+    {
+     "label": "PubMed – Understanding the causes of skincare product pilling. (Skin Res Technol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39092468/"
+    },
+    {
+     "label": "PubMed – Sub-optimal Application of a High SPF Sunscreen Prevents Epidermal DNA Damage in Vivo. (Acta Derm Venereol 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29944164/"
+    },
+    {
+     "label": "PubMed – High-SPF sunscreens (SPF ≥ 70) may provide ultraviolet protection above minimal recommended levels by adequately compensating for lower sunscreen user application amounts. (J Am Acad Dermatol 2012)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22463921/"
+    },
+    {
+     "label": "PubMed – When should sunscreen be reapplied? (J Am Acad Dermatol 2001)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11712033/"
+    },
+    {
+     "label": "PubMed – The dynamic behaviour of sunscreens under in-service conditions. (J Photochem Photobiol B 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35398656/"
+    },
+    {
+     "label": "PubMed – Water-resistant sunscreens for skin protection: an in vivo approach to the two sources of sunscreen failure to maintain UV protection on consumer skin. (Int J Cosmet Sci 2015)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25940835/"
+    },
+    {
+     "label": "PubMed – In vitro skin model for characterization of sunscreen substantivity upon perspiration. (Int J Cosmet Sci 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33728658/"
+    },
+    {
+     "label": "PubMed – Sunscreen does not alter sweating responses or critical environmental limits in young adults (PSU HEAT project). (J Appl Physiol (1985) 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38126091/"
+    },
+    {
+     "label": "PubMed – Ultraviolet filters in the United States and European Union: A review of safety and implications for the future of US sunscreens. (J Am Acad Dermatol 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36442641/"
+    },
+    {
+     "label": "AAD – How to decode a sunscreen label (chemical·physical·hybrid)",
+     "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/understand-sunscreen-labels"
+    },
+    {
+     "label": "AAD – How to apply sunscreen",
+     "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen"
+    },
+    {
+     "label": "FDA – Sunscreen: How to Help Protect Your Skin from the Sun",
+     "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun"
+    },
+    {
+     "label": "DermNet – Sunscreens: A Complete Overview",
+     "url": "https://dermnetnz.org/topics/topical-sunscreen-agents"
+    },
+    {
+     "label": "HealthyChildren.org (AAP) – Sun Safety",
+     "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Sun-Safety.aspx"
+    },
+    {
+     "label": "ACOG – Skin Conditions During Pregnancy",
+     "url": "https://www.acog.org/womens-health/faqs/skin-conditions-during-pregnancy"
+    },
+    {
+     "label": "Skin Cancer Foundation – Sun Protection",
+     "url": "https://www.skincancer.org/skin-cancer-prevention/sun-protection/"
+    },
+    {
+     "label": "NHS – Sunscreen and sun safety",
+     "url": "https://www.nhs.uk/live-well/healthy-body/sunscreen-and-sun-safety/"
+    },
+    {
+     "label": "식품의약품안전처 – 여름철 자외선차단제 올바르게 사용하세요 (2026-06-05)",
+     "url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50049"
+    },
+    {
+     "label": "질병관리청 국가건강정보포털 – 여름철 피부 고민, 걱정하지 마세요!",
+     "url": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=72"
     }
    ],
    "levelLabel": "보통",
