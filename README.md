@@ -1,6 +1,8 @@
-# 🧪 라벨 랩 (LABEL LAB) — v3.1.1 (🔍 팩트체크 401건 — 광고·효과 94 · 찬반 논쟁 211 · 최신 저널 96 + 모바일 검색 IME 개선)
+# 🧪 라벨 랩 (LABEL LAB) — v3.1.2 (🔍 팩트체크 402건 — 광고·효과 95 · 찬반 논쟁 211 · 최신 저널 96 + 화장품 주의·논란 성분 총정리)
 
 약 · 영양제 · 화장품을 한눈에 정리하는 **정적 웹** 프로토타입입니다.
+
+v3.1.2는 **화장품 주의·논란 성분 총정리 1편 추가(401 → 402건, 광고·효과 94 → 95종)** — **광고·효과 심층 팩트체크 1종 추가**: ‘화장품 주의·논란 성분 총정리 — 실제 유해 근거 vs 배합한도 vs 진짜 피해야 할 사람’(파라벤·페녹시에탄올·프탈레이트·포름알데히드 방출제·SLS/SLES·향료/에센셜오일·변성알코올·BHA/BHT·벤조페논-3(옥시벤존)·탈크/PFAS 10개 성분군을 ① 법적 배합금지 ② 배합한도 내 안전 관리 ③ 개별 피부 자극·알레르기 ④ 환경·잔류성으로 구분, 성분군 지표 10행·성분군별 비교 10행·광고 문구 팩트체크 6개·핵심 포인트 13개·주의사항 8개, 📚 공식 전체 사전 탭 교차 안내). PubMed 58개 PMID는 esummary 58/58, 비PubMed 공식 출처 22개 URL(MFDS·EU·SCCS·FDA·DermNet·IARC/PMC)은 HTTP 200 22/22를 확인했습니다.
 
 v3.1.1은 **유기자차·무기자차·혼합자차 실사용 비교 1편 추가(400 → 401건, 광고·효과 93 → 94종)** — ① **광고·효과 심층 팩트체크 1종 추가**: ‘유기자차 vs 무기자차 vs 혼합자차 — 백탁·눈시림·발림성·세안·피부 타입별 실사용 비교’(무기 필터 자외선 반사는 평균 4~5%에 불과하고 대부분 흡수로 차단, 유기 1세대·신세대·무기 논나노·나노·혼합 5개 제형, 백탁·눈시림·발림성·열감·민감피부·메이크업 밀림·워터프루프·클렌징·차단 스펙트럼·추천 피부 타입 9개 지표, 광고 문구 팩트체크 6개) ② **모바일 Safari 검색 입력 개선**: 팩트체크 검색 색인을 페이지 로드 때 한 번만 생성하고 입력 시 140ms 디바운스 + 한글 IME compositionstart/compositionend 처리, `renderFactCheck()` 단일 패스 계산, 검색창 16px(iOS 자동 확대 방지) CSS로 아이폰 Safari 한글 입력 지연·글자 누락을 해결했습니다. PubMed 32개 PMID는 esummary 32/32, 비PubMed 공식 출처 10개 URL은 HTTP 200 10/10을 확인했습니다.
 
@@ -113,17 +115,19 @@ work/label-lab/
 │   ├── data_journal_v25.py    # v2.5 📰 검증 저널 신규 10편 (단백질 섭취량·2시간 간격·증거 피라미드·해외 직구 고함량·SPF 50+ 덧바름·레몬물·애사비·7스킨·1일 1팩·항산화제 메가도스·약국 vs 온라인·식약처 기능성 화장품)
 │   ├── data_v24_sources.py    # v2.4 검증된 PubMed PMID 메타데이터(esummary 2026-12-21) + 공식 출처 URL 헬퍼
 │   ├── data_v25_sources.py    # v2.5 검증된 PubMed PMID 298개 메타데이터(esummary 2026-12-21) + 공식 출처 URL 헬퍼 53종
+│   ├── data_factchecks_v312.py # v3.1.2 🔍 광고·효과 심층 팩트체크 1종 (화장품 주의·논란 성분 총정리 — 배합금지·배합한도·알레르기·환경 이슈 10개 성분군)
+│   ├── data_v312_sources.py   # v3.1.2 검증된 PubMed PMID 58개 메타데이터(esummary 2026-12-22) + 공식 출처 URL 22개
 │   ├── data_factchecks_v31.py # v3.1 🔍 광고·효과 심층 팩트체크 10종 (항우울제·항경련제·천식COPD·간염·결핵·피임·전립선·혈액검사·여드름 경구약·구강 궤양)
 │   ├── data_debates_v31_cosmetics.py # v3.1 화장품·피부 9단계 논쟁 10건 (대상포진·두드러기·땀띠·원형탈모·건선·여드름 흉터·화농성 한선염·안검염·잇몸·손 습진)
 │   ├── data_debates_v31_supps.py # v3.1 영양제·생활건강 9단계 논쟁 10건 (벌레 물림·신장결석·담석·헬리코박터·간경변·과민성 방광·생리통·이명·수분 2L·성인 예방접종)
 │   ├── data_journal_v31.py    # v3.1 📰 검증 저널 10편 (공복 검사·조영제·플라시보·수면 내시경·이상반응 1%·교차 알레르기·여행 약·건기식 광고·eGFR/AST·임상시험 단계)
 │   ├── data_v31_sources.py    # v3.1 검증된 PubMed PMID 522개 메타데이터(esummary 2026-12-22) + 공식 출처 URL 118개
 │   ├── build_data.py          # data_*.py → data.json + assets/js/data.js (+ 양방향 interactionIndex)
-│   ├── validate_data.py       # 데이터 무결성 검사 35,463건 (2025 KDRIs·제형 23종·foodSources 28종·v3.1.1 팩트체크 401건 공식 수치/출처·앱 코드 검사 포함)
+│   ├── validate_data.py       # 데이터 무결성 검사 35,685건 (2025 KDRIs·제형 23종·foodSources 28종·v3.1.2 팩트체크 402건 공식 수치/출처·앱 코드 검사 포함)
 │   ├── fetch_official_data.py # v2.0~v2.1 공식 API 수집 스크립트 — 화장품 원료·사용제한·건기식 원료·e약은요 (내부 빌드 도구 · 배포 제외, 키는 환경변수로만)
 │   ├── daily_factcheck.py     # v2.1 매일 1편 자동 발행 (파이썬 표준 라이브러리 전용 · PubMed E-utilities + Gemini · GEMINI_API_KEY 없으면 exit 0 skip · 429/401/403 재시도 0회)
 │   ├── build_workflow.py      # v2.1 workflows/daily_factcheck.yml 복붙용 예시 생성기 (내부 도구)
-│   ├── smoke_playwright.py    # Playwright 전수 검수 648건 + 스크린샷
+│   ├── smoke_playwright.py    # Playwright 전수 검수 680건 + 스크린샷
 │   └── run_qa.sh              # 빌드→검증→QA→스크린샷 한 번에
 ├── workflows/
 │   └── daily_factcheck.yml    # (배포 제외) GitHub Actions 복붙용 예시 — 저장소 .github/workflows/ 로 올리고 GitHub Secrets(GEMINI_API_KEY)에 smartlabellab 전용 무료 키를 넣으면 활성화
@@ -131,6 +135,10 @@ work/label-lab/
 ├── .gitignore                 # SPEC.md·스크립트 산출물은 배포 대상 제외
 └── SPEC.md                    # (원본 기획 메모 · 내부 식별자 포함 → 푸시 금지)
 ```
+
+스크린샷(검수 산출물 · v3.1.2): `/workspace/downloads/label-lab-preview-v312/`
+- `01_v312_new_factcheck_modal_pc.png` (1440, 신규 ‘화장품 주의·논란 성분 총정리’ 상세 모달)
+- `02_v312_new_factcheck_mobile_390.png` (390, 모바일 — 같은 기사 상세 모달)
 
 스크린샷(검수 산출물 · v3.1.1): `/workspace/downloads/label-lab-preview-v311/`
 - `01_v311_new_factcheck_modal_pc.png` (1440, 신규 실사용 비교 ‘유기자차 vs 무기자차 vs 혼합자차’ 상세 모달)
@@ -388,6 +396,13 @@ work/label-lab/
 - **출처 검증(v2.9)**: 신규 40건의 PubMed 링크 전수 NCBI E-utilities esummary 확인, 비PubMed 공식 출처 URL HTTP 200 확인 (urllib + Chromium fallback)
 - **공식 출처 표기** — `식품의약품안전처(mfds_dur) · 식품안전나라 · NIH ODS · FDA · NCCIH · NIA · NEI · NIDCR · ADA · AAO · AAAAI · ACOG · CDC · WHO · USPSTF · NIAAA · NINDS · NHLBI · NIDDK · DermNet · AAD · NIAMS · DailyMed · MedlinePlus · PubMed`, 버전 `v2.9.0` (최종 검토일 2026-12-22)
 
+### ㉕-2 v3.1.2 화장품 주의·논란 성분 총정리 1편 (광고·효과 95 · 찬반 논쟁 211 · 최신 저널 96 = 402건)
+- **v3.1.2 확장 요약(2026-12-22)**: **광고·효과 심층 팩트체크 1종(94 → 95종)** ‘화장품 주의·논란 성분 총정리 — 실제 유해 근거 vs 배합한도 vs 진짜 피해야 할 사람’ 추가 — 파라벤·페녹시에탄올·프탈레이트·포름알데히드 방출제·SLS/SLES·향료/에센셜오일·변성알코올·BHA/BHT·옥시벤존(벤조페논-3)·탈크/PFAS 10개 성분군을 ① 법적 배합금지(DBP·DEHP·BBP, 석면 기준 부적합 탈크, 포름알데히드 원료) ② 배합한도(파라벤 단일 0.4%·혼합 0.8%, 페녹시에탄올 1%, DMDM하이단토인·이미다졸리디닐우레아 0.6%, 벤조페논-3 2.4/5%, EU 프로필+부틸파라벤 0.14%) ③ 개별 자극·알레르기(향료·에센셜오일, 포름알데히드 방출제, SLS, 고농도 알코올) ④ 환경·잔류성(PFAS, 벤조페논-3)으로 구분. 광고 문구 팩트체크 6개(‘화해 20가지 주의 성분’의 출처·‘무(Free)’ 개수·1,4-다이옥산/중금속 불순물·천연 에센셜오일·배합한도 의미·민감/임산부/영유아 최우선 1순위), 📚 공식 전체 사전 탭(식약처 사용제한 원료 7,514건) 교차 안내.
+- **수정 파일**: `scripts/data_factchecks_v312.py` · `scripts/data_v312_sources.py`(신규) · `scripts/build_data.py` · `index.html` · `README.md` · `assets/js/app.js`(분야 태그 정규식에 ‘화장품’ 추가) · `scripts/validate_data.py` · `scripts/smoke_playwright.py`
+- **검증(v3.1.2)**: `validate_data.py` **35,685건 검사 · 0 errors · 0 warnings** · Playwright **680 / 680 PASS** (PC 1440 + 모바일 390 · 콘솔 오류 0 · 가로 넘침 0 · ‘파라벤’ 6건·‘주의 성분’ 99건·‘주의 성분 총정리’ 1건 검색·신규 모달·기존 v3.1.1 IME/디바운스 회귀 없음)
+- **출처 검증(v3.1.2)**: PubMed 58개 PMID 전수 NCBI E-utilities esummary **58/58 확인**, 비PubMed 공식 출처 22개 URL **HTTP 200 22/22 확인**(urllib 11 + Chromium 11 fallback: FDA 7·EUR-Lex 4)
+- **공식 출처 표기** — `식품의약품안전처 · EU(1223/2009·2014/1004·2022/1176·2022/1181·2023/1545) · EU SCCS · FDA · DermNet · IARC/PMC · PubMed`, 버전 `v3.1.2` (최종 검토일 2026-12-22)
+
 ### ㉕-1 v3.1.1 자외선차단제 유형 실사용 비교 1편 + 모바일 검색 IME 개선 (광고·효과 94 · 찬반 논쟁 211 · 최신 저널 96 = 401건)
 - **v3.1.1 확장 요약(2026-12-22)**: **광고·효과 심층 팩트체크 1종(93 → 94종)** ‘유기자차 vs 무기자차 vs 혼합자차 — 백탁·눈시림·발림성·세안·피부 타입별 실사용 비교’ 추가 — 무기 필터(산화아연·산화티타늄)는 자외선 영역 반사가 평균 4~5%(SPF 2 미만)에 불과하고 대부분 흡수로 막는다는 광학 연구, 유기 1세대·유기 신세대·무기 논나노·무기 나노·혼합 5개 제형 비교, 백탁·눈시림·발림성·열감·민감피부·메이크업 밀림·워터프루프·클렌징·차단 스펙트럼·추천 피부 타입 9개 실사용 지표, 광고 문구 팩트체크 6개(100% 반사설·20~30분 활성화설·혼합자차 만능설·무조건 2차 세안설·눈시림 유기자차 불가설·여드름 무기 만능설), 피부 타입별(지성·여드름/건성/민감·주사·아토피/영유아/임신부/야외 스포츠·메이크업) 선택 가이드. 기존 #49 자외선 차단 필터 비교·무기 vs 유기 논쟁과 겹치지 않게 ‘실제 사용감’에 초점.
 - **모바일 검색 수정(v3.1.1)**: `assets/js/app.js` — ① 팩트체크·논쟁·저널 검색용 정규화 haystack을 페이지 로드 때 한 번만 생성(`buildFactcheckSearchIndex()` · `debateHaystack()`) ② `#fc-search`에 `compositionstart`/`compositionend` 한글 IME 처리 + 140ms 디바운스 ③ `renderFactCheck()`가 전체 401건을 한 번만 훑어 종류·분야·근거 카운트와 표시 목록을 한 번에 계산(키 입력마다 15회 재스캔 제거). `assets/css/style.css` — 모바일에서 `#fc-search` 16px(iOS 자동 확대 방지)·`touch-action: manipulation`·겹침 방지 z-index.
@@ -441,7 +456,7 @@ work/label-lab/
 | v1.4 형태별 환산 행 | **94행** (28종 × 평균 3.4형태) |
 | 레티노이드 비교 행 | 8행 (9종 중 레티닐 에스터·HPR·바쿠치올 포함) |
 | 제품 프리셋 | **16종** (공식·제조사·식약처·NIH DSLD 확인 라벨) |
-| 심층 팩트체크 | **94종** (v1.2 7 + v2.3 10 + v2.4 6 + v2.5 10 + v2.6 10 + v2.7 10 + v2.8 10 + v2.9 10 + v3.0 10 + v3.1 10 + v3.1.1 1) + 전 성분 간결 팩트체크 **226종** |
+| 심층 팩트체크 | **95종** (v1.2 7 + v2.3 10 + v2.4 6 + v2.5 10 + v2.6 10 + v2.7 10 + v2.8 10 + v2.9 10 + v3.0 10 + v3.1 10 + v3.1.1 1 + v3.1.2 1) + 전 성분 간결 팩트체크 **226종** |
 | 7대 대분류 / 소분류 | **7 / 28** · 다중 태그 교차 성분 **125종** |
 | 제형 기술 (v2.2) | **23종** (경구 10 · 피부 7 · 공통 6 — v1.3 12종 + v2.2 11종) |
 | v1.3 → v3.1 9단계 논쟁 | **211건** (화장품 104 · 영양제 107) · 5단계 근거 배지 전 단계 등장 |
@@ -450,7 +465,7 @@ work/label-lab/
 | v2.0 화장품 사용제한 원료 | **7,514종** (원천 31,891행 · 배합금지 5,921종 · 1.86MB) |
 | v2.0 건강기능식품 기능성 원료 | **786건** (식품안전나라 I-0040 원천 788행 중 중복 제거 · 0.28MB) |
 | v2.1 국내 의약품 (e약은요) | **4,735건** (식약처 15075057 원천 4,751행 · 낱알 이미지 2,740건 https · 11.28MB 원문 / gzip 약 1.7MB) |
-| v2.1 → v3.1.1 🔍 팩트체크 통합 | **401건** (광고·효과 94 + 찬반 논쟁 211 + 검증 저널 96) + 매일 1편 피드 `data/factcheck-feed.json` |
+| v2.1 → v3.1.2 🔍 팩트체크 통합 | **402건** (광고·효과 95 + 찬반 논쟁 211 + 검증 저널 96) + 매일 1편 피드 `data/factcheck-feed.json` |
 | v2.1 NIH DSLD | **실시간 실연동** (키 불필요 · CORS * · 검색+라벨 상세+심층 매칭·UL·상호작용) |
 | v2.1 건강기능식품 제품(C003) | 미수록 — 식품안전나라 `INFO-110` 활용신청 내역 없음 |
 | v2.2 foodSources (음식 환산) | **28종 영양소 × 음식 112개** (USDA FDC SR Legacy 2018-04 · NIH ODS HP · 공식 출처 URL 포함) |
@@ -465,8 +480,9 @@ work/label-lab/
 | v3.0 🔍 팩트체크 확장 | **+40건** (광고·효과 +10 · 찬반 논쟁 +20 · 검증 저널 +10) → **총 360건** · 종류 탭 360/83/191/86 · 신규 PMID 547개 esummary 547/547 · 비PubMed URL 112/112 HTTP 200 · 전체 페이지네이션 12→24→…→360 |
 | v3.1 🔍 팩트체크 확장 | **+40건** (광고·효과 +10 · 찬반 논쟁 +20 · 검증 저널 +10) → **총 400건** · 종류 탭 400/93/211/96 · 신규 PMID 522개 esummary 522/522 · 비PubMed URL 153/153 HTTP 200 · 전체 페이지네이션 12→24→…→400 |
 | v3.1.1 유형 실사용 비교 | **+1건** (광고·효과 +1) → **총 401건** · 종류 탭 401/94/211/96 · PubMed 32개 esummary 32/32 · 비PubMed URL 10/10 HTTP 200 · 모바일 검색 IME/디바운스 개선 · Playwright 664/664 |
-| 데이터 검증 | **35,463건 검사 · 0 errors · 0 warnings** (v3.1.1 팩트체크 401건·신규 ID 1건·출처 검사·앱 코드 검사 포함) |
-| Playwright 검수 | **664 / 664 PASS** (PC 1440 + 모바일 390 · 콘솔 오류 0 · 가로 넘침 0 · v3.1.1 신규 모달·모바일 IME/디바운스 검색 포함) |
+| v3.1.2 화장품 주의·논란 성분 총정리 | **+1건** (광고·효과 +1) → **총 402건** · 종류 탭 402/95/211/96 · 성분군 지표 10행·비교 10행·팩트체크 6개 · PubMed 58개 esummary 58/58 · 비PubMed 공식 URL 22/22 HTTP 200 · Playwright 680/680 |
+| 데이터 검증 | **35,685건 검사 · 0 errors · 0 warnings** (v3.1.2 팩트체크 402건·신규 ID 1건·출처 검사·앱 코드 검사 포함) |
+| Playwright 검수 | **680 / 680 PASS** (PC 1440 + 모바일 390 · 콘솔 오류 0 · 가로 넘침 0 · v3.1.2 신규 모달·한글 검색·기존 v3.1.1 IME/디바운스 검색 포함) |
 | 공식 출처 URL | 성분·룰·영양소·CYP·제형·논쟁·저널 전 항목 포함 (NIH ODS, FDA, NCCIH, PubMed, EFSA, DailyMed, 보건복지부 KDRIs 등) |
 
 ---
@@ -476,7 +492,7 @@ work/label-lab/
 ```bash
 cd /workspace/work/label-lab
 python3 scripts/build_data.py       # data_*.py → data.json + assets/js/data.js
-python3 scripts/validate_data.py    # 무결성 검사 35,463건 (v3.1.1 팩트체크 401건·v2.2 제형 23종·foodSources 28종·배포 파일 시크릿·UI 구조 포함)
+python3 scripts/validate_data.py    # 무결성 검사 35,685건 (v3.1.2 팩트체크 402건·v2.2 제형 23종·foodSources 28종·배포 파일 시크릿·UI 구조 포함)
 python3 scripts/daily_factcheck.py  # (선택) 매일 1편 발행 — GEMINI_API_KEY 없으면 exit 0 skip
 python3 scripts/build_workflow.py   # (선택) workflows/daily_factcheck.yml 재생성
 bash scripts/run_qa.sh              # 검증 + Playwright v3.1 + 스크린샷 저장

@@ -1932,7 +1932,7 @@
   function fcFieldOfAd(fc) {
     var ing = ING_BY_ID[fc.ingredientId];
     if (ing) return (ing.mainCategory === 'skin' || ing.type === 'cosmetic') ? 'cosmetic' : 'supplement';
-    return /피부|바르|경피|크림|세럼/.test(String(fc.title || '')) ? 'cosmetic' : 'supplement';
+    return /피부|바르|경피|크림|세럼|화장품/.test(String(fc.title || '')) ? 'cosmetic' : 'supplement';
   }
   function fcFieldOfJournal(a) {
     var tags = a.tags || [];

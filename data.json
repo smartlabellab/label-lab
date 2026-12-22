@@ -3,7 +3,7 @@
   "appName": "라벨 랩",
   "appNameEn": "LABEL LAB",
   "tagline": "약 · 영양제 · 스킨케어를 한눈에 정리하는 나만의 라벨 실험실",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "reviewed": "2026-12-22",
   "disclaimer": "본 도구는 식약처·NIH ODS·FDA 등 공식 근거 기반의 교육·정리 참고용이며 의학적 진단·처방을 대체하지 않습니다. 실제 복용/중단/용량 변경은 반드시 의사·약사와 상담하세요.",
   "disclaimerShort": "본 도구는 공식 근거 기반의 교육·정리 참고용이며, 의학적 진단·처방을 대체하지 않습니다. 실제 복용·중단·용량 변경은 반드시 의사·약사와 상담하세요.",
@@ -28,6 +28,7 @@
   "v29Note": "v2.9 팩트체크 확장(총 320건 — 300건 돌파) — 광고·효과 심층 팩트체크 10종(감기약 성분 비교, 구강청결제 비교, 멀미약 비교, 혈압약 대표 계열과 음식·영양제 상호작용, 스타틴+CoQ10·자몽·홍국·비타민 D 병용, 항응고제(와파린 vs DOAC) 상호작용, 알레르기·충혈 눈약 비교, 근육이완제·진통제 비교, 보툴리눔 톡신·필러 vs 바르는 주름 화장품, 비염 스프레이 비교)을 추가해 63→73종으로, 9단계 찬반 논쟁 20건(화장품 10: 아토피·건선 표백제·염수 목욕, 화이트헤드 압출 vs 아다팔렌 vs BHA, 주사(장미증) 치료, 겨드랑이 다한증, 구순염·입술 각질, 쿨링 샴푸(멘톨), 셀룰라이트, 마찰성 바디 색소침착, UPF 의류 vs 선크림, 켈로이드·비대흉터 실리콘 vs 양파추출물 / 영양제 10: 철분 IV vs 경구, 장 내시경 장 정결·약 조정, 편평·발바닥 사마귀, 경구피임약과 B군·엽산·마그네슘·세인트존스워트, 만성 변비 완하제, 급성 설사 로페라마이드·ORS·S. boulardii, 저용량 아스피린 1차 예방, 알코올과 손 떨림·수면, 안구건조증 온찜질 vs 오메가3, 치매 예방 은행잎·오메가3·비타민 B·운동)을 추가해 151→171건으로, 검증 저널 10편(약 보관법, 진통제 내성·약물과용두통, 약을 누워서·우유·커피로 삼키기, 처방약·한약·건강기능식품 기록과 DUR, 레이저·필링 시술 후 화장품 중단·재개, 감기엔 항생제, 소아·어르신 용량 계산과 정제 분할, 피부 노화의 80%는 광노화?, 페니실린 알레르기 실제 비율과 delabeling, 유튜브·명의 추천 영양제 체크리스트)을 추가해 66→76편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처는 HTTP 200으로 확인했고 기존 280건은 100% 유지합니다. 기존 280건과 주제가 겹치는 계획서 후보 3건(색소 질환 감별 ↔ 기미·잡티 앰플 vs 레이저, 알약 씹어·우유·커피로 삼키기 ↔ 영양제 가루·캡슐 열어 먹기, 해열제·감기약 성분 표 읽기 ↔ 감기약 성분 비교)은 중복 주제 0 원칙에 따라 주사(장미증) 치료, 약을 누워서·물 없이·우유·커피로 삼키기, 페니실린 알레르기 delabeling으로 교체·조정했습니다.",
   "v30Note": "v3.0 팩트체크 확장(총 360건 — 300건대 안착) — 광고·효과 심층 팩트체크 10종(당뇨약 대표 계열 비교, 콜레스테롤약 비교(스타틴 vs 에제티미브 vs PCSK9 억제제), 갑상선약 비교(레보티록신·메티마졸·프로필티오우라실), 통풍약 비교(알로푸리놀·페북소스타트·콜히친), 골다공증약 비교(비스포스포네이트·데노수맙·SERM), 수면제 비교(졸피뎀·에스조피클론·멜라토닌 서방형·오렉신 길항제), 화상 연고·습윤 드레싱 비교(실버설파디아진·바세린·하이드로콜로이드), 상처 소독약·지혈 비교(포비돈 요오드·과산화수소·클로르헥시딘), 편두통약 비교(트립탄·게판트·CGRP 단클론항체), 인후통 스프레이·트로키 비교)을 추가해 73→83종으로, 9단계 찬반 논쟁 20건(화장품 10: 아토피·습진 샤워법, 지루성 피부염(얼굴), 무좀약·습진 연고 혼용(tinea incognito), 화상 민간요법 vs 찬물 20분, 선크림과 여드름·논코메도제닉, 타투 잉크 안전성·MRI, 구취(원인과 혀클리너), 치아 시림(지각과민), 유아·소아 피부 관리, 임신 중 피부 가려움·발진 / 영양제 10: 금연 보조제, 생리대·탐폰·생리컵(TSS·유기농), 손발이 찬 수족냉증·레이노, 저혈압·기립성 어지러움, 만성 신장질환(CKD) 영양제·NSAIDs, 노년층 다약제와 낙상, 고산병·시차 적응, 카페인 금단·디카페인, 영양 수액·태반주사·신데렐라 주사, 예방접종 전후 해열진통제)을 추가해 171→191건으로, 검증 저널 10편(항생제 복용 기간, ‘천연’ 진통제·수면제에 숨은 스테로이드·시부트라민, 응급실 가야 할 약물 알레르기·아나필락시스·SJS 초기 신호, ‘1일 3회 식후 30분’ 복약 지시의 이유, ‘추출물 500 mg’ vs ‘지표성분 5 mg’, 한국·미국·유럽 영양소 권장량(%DV) 차이, 임신 준비·초기 금기 약물, 피부과 처방 약어·스테로이드 1~7단계 등급, 알레르기 검사(MAST vs 피부단자)와 IgG 불내증 검사, 건강기능식품 부작용 신고(1577-2488)와 의약품 부작용 피해구제)을 추가해 76→86편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처는 HTTP 200으로 확인했고 기존 320건은 100% 유지합니다. 기존 320건과 주제가 겹치는 계획서 후보 5건(발열·통증 패치/외용제 ↔ 기존 국소 NSAID 겔·파스, 기침·가래약 ↔ 기존 감기약 성분 비교, 코세척·네블라이저 ↔ 기존 비염 스프레이, 식중독·장염 수액 ↔ 기존 급성 설사, 처방약·일반약 중복 성분 ↔ 기존 감기약·DUR)은 중복 주제 0 원칙에 따라 수면제 비교·편두통약 비교·인후통 스프레이·트로키 비교·영양 수액·태반주사·‘1일 3회 식후 30분’ 복약 지시로 교체·조정했습니다.",
   "v31Note": "v3.1 팩트체크 확장(총 400건 — 400건 돌파) — 광고·효과 심층 팩트체크 10종(항우울제 대표 계열 비교, 항경련제·신경통약 비교, 천식·COPD 흡입제 비교, B형·C형 간염 항바이러스제 비교, 결핵약 대표 4제, 피임 방법 비교, 배뇨장애·전립선비대증약 비교, 영양제·보충 시작 전 혈액검사 패널, 중등도~중증 여드름 경구약 비교, 구강 궤양 치료제 비교)을 추가해 83→93종으로, 9단계 찬반 논쟁 20건(화장품 10: 대상포진, 두드러기·접촉피부염 가려움, 땀띠·짓무름, 원형탈모·휴지기 탈모, 건선, 여드름 흉터, 화농성 한선염·인그로운 헤어, 안검염·다래끼, 잇몸 질환·스케일링, 손 습진(한포진) / 영양제 10: 벌레 물림·벌 쏘임, 신장결석 예방, 담석·담낭염, 만성 위염·헬리코박터 제균, B형간염·간경변 영양제·진통제, 과민성 방광, 생리통(원발성 월경통), 이명·어지럼증, 수분 섭취량 ‘하루 2L 법칙’, 성인 예방접종(독감·폐렴구균·파상풍·HPV))을 추가해 191→211건으로, 검증 저널 10편(공복 혈액검사 전날 물·커피·영양제, MRI·CT 조영제 전 메트포르민·갑상선약·금식, 플라시보·노시보 효과, 수면 내시경 후 운전·약물·알코올, 약 설명서 ‘이상반응 1%’와 인과관계, 약물·식품 교차 알레르기, 해외여행 상비약·처방약 기내 반입, 건강기능식품 광고 표현 규제, 신장(eGFR)·간(AST/ALT) 수치 상승 시 점검 순서, 임상시험 1~4상과 혁신신약·우선심사)을 추가해 86→96편으로 확장했습니다. 모든 신규 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처는 HTTP 200으로 확인했고 기존 360건은 100% 유지합니다. 기존 360건과 주제가 겹치는 계획서 후보 10건(외용 항진균·항바이러스·항생제 연고 ↔ 기존 입술 포진·무좀·연고 혼용, 구강 궤양·치통·잇몸약 ↔ 구취·치아 시림, 대상포진·단순포진 외용제 ↔ 입술 포진, 모낭염·등드름·가슴드름 ↔ 바디워시 등드름, 다크서클 ↔ 카페인 아이크림, 코·입가 각질 지루성 vs 건성 피부염 ↔ 얼굴 지루성 피부염, 철분·칼슘·갑상선약 외 상호작용 총정리 ↔ 레보티록신 간격·2시간 규칙, 방광염·과민성 방광(크랜베리) ↔ D-만노스·크랜베리, 월경전증후군 ↔ PMS 보충제, 처방약 교체 제네릭·바이오시밀러 ↔ 제네릭 vs 오리지널)은 중복 주제 0 원칙에 따라 새로운 주제로 교체·조정했습니다.",
+  "v312Note": "v3.1.2 화장품 주의·논란 성분 총정리 1편 추가(총 402건) — 🔥 광고·효과 심층 팩트체크 1종 ‘화장품 주의·논란 성분 총정리 — 실제 유해 근거 vs 배합한도 vs 진짜 피해야 할 사람’(94→95종)을 추가했습니다. 파라벤·페녹시에탄올·프탈레이트·포름알데히드 방출제·SLS/SLES·향료/에센셜오일·변성알코올·BHA/BHT·벤조페논-3(옥시벤존)·탈크/PFAS 10개 성분군을 ① 법적 배합금지 ② 배합한도(파라벤 0.4/0.8%, 페녹시에탄올 1%, DMDM하이단토인 0.6%, 벤조페논-3 2.4/5%) ③ 개별 자극·알레르기 ④ 환경·잔류성으로 구분하고, 광고 문구 팩트체크 6개(20가지 주의 성분·무(Free)·1,4-다이옥산·천연 에센셜오일·배합한도·최우선 1순위)를 담았습니다. PubMed 58개 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처 22개 URL(MFDS·EU·SCCS·FDA·DermNet·IARC/PMC)은 HTTP 200으로 확인했고 기존 401건은 100% 유지합니다.",
   "v311Note": "v3.1.1 실사용 비교 1편 추가(총 401건) — 🔥 광고·효과 심층 팩트체크 1종 ‘유기자차 vs 무기자차 vs 혼합자차 — 백탁·눈시림·발림성·세안·피부 타입별 실사용 비교’(93→94종)를 추가했습니다. 무기 필터의 자외선 반사는 평균 4~5%에 불과하고 대부분 흡수로 막는다는 광학 연구, 유기 1세대·신세대·무기 논나노·나노·혼합 5개 제형 비교, 백탁·눈시림·발림성·열감·민감피부·메이크업 밀림·세안·차단 스펙트럼·피부 타입 9개 실사용 기준, 광고 문구 팩트체크 6개를 담았습니다. PubMed 32개 PMID는 NCBI E-utilities esummary로, 비PubMed 공식 출처 10개 URL은 HTTP 200으로 확인했고 기존 400건은 100% 유지합니다. 같은 버전에서 모바일 Safari 팩트체크 검색 입력 지연·한글 조합 문제를 고치기 위해 검색 색인 사전 계산·입력 디바운스(140ms)·한글 IME composition 처리를 적용했습니다.",
   "foodSourceNote": "음식 영양소 함량은 USDA FoodData Central(SR Legacy)·NIH ODS Fact Sheet를 바탕으로 한 1회 섭취량 평균값이며, 조리법·산지·브랜드에 따라 달라집니다. 식물성 철·칼슘처럼 흡수율이 낮은 성분은 실제 보충 효과가 표보다 작을 수 있습니다."
  },
@@ -41827,6 +41828,494 @@
     {
      "label": "질병관리청 국가건강정보포털 – 여름철 피부 고민, 걱정하지 마세요!",
      "url": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=72"
+    }
+   ],
+   "levelLabel": "보통",
+   "levelDesc": "임상 근거 중간·조건부",
+   "levelIcon": "🟡"
+  },
+  {
+   "id": "cosmetic_caution_ingredients_guide",
+   "num": 95,
+   "ingredientId": null,
+   "title": "화장품 주의·논란 성분 총정리 — 실제 유해 근거 vs 배합한도 vs 진짜 피해야 할 사람",
+   "shortTitle": "화장품 주의·논란 성분 총정리",
+   "level": "moderate",
+   "verdict": "주의 성분 목록의 상당수는 '독극물'이 아니라 '농도와 사용 조건이 정해진 허용 성분'입니다. 먼저 네 층을 구분하세요. ① 법적 배합금지(다이부틸·다이에틸헥실·부틸벤질프탈레이트, 석면 기준에 맞지 않는 탈크, 포름알데히드 원료) ② 배합한도 내 안전 관리(파라벤 단일 0.4%·혼합 0.8%, 페녹시에탄올 1%, DMDM하이단토인·이미다졸리디닐우레아 0.6%, 벤조페논-3 2.4%) ③ 개별 피부 자극·알레르기(향료·에센셜오일, 포름알데히드 방출제, SLS, 고농도 알코올) ④ 환경·잔류성 이슈(PFAS, 벤조페논-3)입니다. 실제로 피부 문제를 가장 흔히 일으키는 것은 '발암 괴담'의 주인공이 아니라 향료·에센셜오일과 방부제의 접촉 알레르기이며, 아토피·민감성·영유아·임산부가 먼저 줄일 것은 향료(리날룰·리모넨 등)·에센셜오일·고농도 알코올·강한 계면활성제(SLS)입니다. '무(Free)' 개수나 앱의 빨간불이 아니라, 내 피부에 반응한 성분을 패치테스트로 확인하고 사용 부위·씻어내는지 여부·전성분 순서와 규제 한도를 함께 보세요. 개별 성분의 금지·한도는 이 앱의 📚 공식 전체 사전 탭(식약처 사용제한 원료 7,514건)에서 바로 확인할 수 있습니다.",
+   "absorption": {
+    "text": "화장품에서 '위험한 성분'은 네 층으로 나눠 봐야 합니다. ① 배합금지: 식약처 「화장품 안전기준 등에 관한 규정」 별표1의 사용할 수 없는 원료(예: 다이부틸프탈레이트(DBP)·다이에틸헥실프탈레이트(DEHP)·부틸벤질프탈레이트(BBP) 등 프탈레이트류 3종, 석면 기준에 맞지 않는 탈크, 포름알데히드 원료 등)는 애초에 제조에 쓸 수 없습니다. ② 배합한도: 보존제·자외선차단제처럼 허용 목록에 있고 농도 상한이 정해진 성분입니다. 파라벤류(국내 단일 0.4%·혼합 0.8%, 산 기준), 페녹시에탄올 1%, DMDM하이단토인·이미다졸리디닐우레아 0.6%, 벤조페논-3(옥시벤존) 2.4%(얼굴·손·입술 5%) 등이 대표적입니다. EU는 여기에 더해 프로필·부틸파라벤 합산 0.14%를 따로 두고, 3세 미만 기저귀 부위용 leave-on 제품에 프로필·부틸파라벤을 금지합니다. 한도는 '위험하니 적게 넣자'가 아니라 '이 농도 이하에서는 위해평가상 안전 여유(MoS)가 확보된다'는 과학적 결론입니다. ③ 개별 자극·알레르기: 법적 한도와 별개로 특정 사람에서 접촉피부염을 일으키는 성분입니다. 향료 알레르겐(리날룰·리모넨·게라니올 등), 에센셜오일, 포름알데히드 방출제, SLS 같은 강한 계면활성제, 고농도 알코올이 여기에 속합니다. ④ 환경·잔류성: PFAS와 벤조페논-3 같은 일부 유기 자외선차단제는 인체 노출뿐 아니라 환경 잔류성·산호초 이슈로 EU 등에서 규제가 강화되고 있습니다. 또한 1,4-다이옥산·중금속·석면은 '원료'가 아니라 공정 부산물·오염물질이어서 비의도적 유래 물질 기준으로 따로 관리됩니다. 국내 기준은 디옥산 100μg/g, 포름알데히드 2,000μg/g(물휴지 20μg/g), 프탈레이트류 3종 합 100μg/g, 납 20μg/g(점토 분말 50μg/g), 수은 1μg/g 등입니다. 성분표에 이름이 없다고 아예 없는 것은 아니지만, 국내 유통 제품은 이 기준과 배합한도 안에서 관리됩니다. 각 성분의 금지·한도는 📚 공식 전체 사전 탭에서 확인하세요.",
+    "metrics": [
+     {
+      "label": "파라벤 (메틸·에틸·프로필·부틸)",
+      "value": "국내 단일 0.4%·혼합 0.8%(산 기준) · EU는 프로필+부틸 합산 0.14% 별도 한도 · 짧은 사슬(메틸·에틸)은 피부 에스테라제로 빨리 가수분해, 긴 사슬(프로필·부틸)이 내분비 논의 중심 · EU는 3세 미만 기저귀 부위 leave-on 제품에 프로필·부틸 금지 · SCCS·CIR은 현행 한도 내 안전으로 평가, 접촉 알레르기는 드묾 · 피할 사람: 파라벤 패치 양성자"
+     },
+     {
+      "label": "페녹시에탄올",
+      "value": "국내·EU 1% 한도 · SCCS 2016: 1%까지 영유아 포함 전 연령 안전, 동물 독성은 소비자 노출의 약 200배에서만 관찰 · 접촉 알레르기·접촉 두드러기는 매우 드문 사례 보고 · 피할 사람: 페녹시에탄올 알레르기 확인자, 기저귀 발진·상처처럼 장벽이 손상된 부위(자극 가능)"
+     },
+     {
+      "label": "프탈레이트 (DBP·DEHP·BBP / DEP)",
+      "value": "DBP·DEHP·BBP는 국내·EU 배합금지, 비의도적 합계 100μg/g 이하 · DEP는 향료 용제·고정제로 남아 있고 FDA는 현재 사용 수준에서 안전 평가 · '향료'로 뭉뚱그리면 개별 표기 의무가 없어 성분표에서 찾기 어려움 · 소변 대사체(MEP)가 향수·헤어제품 사용과 가장 강하게 연관 · 피할 사람: 임신부·영유아 노출을 줄이려는 사람"
+     },
+     {
+      "label": "포름알데히드 방출제 (DMDM하이단토인·이미다졸리디닐우레아 등)",
+      "value": "포름알데히드 원료 자체는 국내·EU 금지(국내 비의도적 2,000μg/g, 물휴지 20μg/g) · DMDM하이단토인 0.6%·이미다졸리디닐우레아 0.6%·다이아졸리디닐우레아 0.5%·쿼터늄-15 0.2% 한도 내 허용 · EU 2022/1181: 방출 포름알데히드 0.001%(10ppm) 초과 시 'releases formaldehyde' 표시 · 메타분석 접촉 알레르기: 포름알데히드 2.88%, 방출제별 1.2~2.8% · 피할 사람: 포름알데히드·방출제 패치 양성자"
+     },
+     {
+      "label": "SLS · SLES (소듐라우릴설페이트 / 소듐라우레스설페이트)",
+      "value": "세정·거품 성분, 법적 배합한도 없음 · SLS는 피부 지질·단백질을 탈지해 자극·TEWL 상승이 오래 남고, SLES는 더 순하며 APG는 반응이 거의 없었음 · '발암' 근거 없음 · 1,4-다이옥산은 SLES 등 에톡실화 공정의 미량 부산물(SCCS 10ppm 이하 안전, 국내 100μg/g) · 치약 SLS는 재발성 구강 궤양에 도움이 될 수 있다는 제한적 근거 · 피할 사람: 건성·아토피·장벽 손상 피부"
+     },
+     {
+      "label": "향료·에센셜오일 (리날룰·리모넨·게라니올 등)",
+      "value": "국내는 25종 알레르겐을 0.001%(leave-on)·0.01%(rinse-off) 초과 시 개별 표시(2020~) · EU는 기존 24개 항목에 56종을 추가해 80여 종 개별 표시(2023/1545, 새 제품 2026-07-31 적용) · 일반인구 접촉 알레르기 20.1% 중 향료 mix I 3.5%로 니켈 다음으로 흔함 · 산화 리날룰·리모넨은 환자군에서 각 7.0%·5.1% · 에센셜오일도 천연=무해 아님 · 피할 사람: 아토피·민감성·접촉피부염 환자"
+     },
+     {
+      "label": "변성알코올·에탄올 (Alcohol Denat.)",
+      "value": "용매·방부 보조·사용감 개선, 법적 한도 없음 · CIR은 화장품 용매로서 안전성 평가 · 휘발하며 수분을 날려 건조·자극·눈 시림을 줄 수 있고, 물에 불은 피부에서 TEWL이 유의하게 증가 · FDA '무알코올' 표시는 특정 알코올만 뜻해 다른 알코올은 포함될 수 있음 · 피할 사람: 건성·민감·장벽 손상·아토피, 알코올 제품에 따가운 사람"
+     },
+     {
+      "label": "BHA · BHT (부틸하이드록시아니솔 / 부틸하이드록시톨루엔)",
+      "value": "산화방지제, 통상 0.001~0.15% 미량 · BHA는 IARC 2B(설치류 위 앞부분 종양, 인간 관련성은 낮다고 IARC도 인정), SCCS 2026은 화장품 0.07%까지 안전으로 평가, EU 미규정 · BHT는 SCCS 2021·CIR 2023이 0.8%까지 안전으로 재확인 · 국내 제한 목록에 BHT가 있으나 별도 한도 없음 · 'BHA'는 여드름 성분 살리실산과 다른 물질 · 피할 사람: BHA·BHT 알레르기(드묾)"
+     },
+     {
+      "label": "옥시벤존 (벤조페논-3) — 1세대 유기 자외선차단제",
+      "value": "국내 2.4%(얼굴·손·입술 5%) · EU 6%(얼굴·손·입술)/2.2%(바디)/0.5%(기타) · 미국 6% · 전신 흡수·내분비·여성 생식 관련 연구 보고, SCCS 2021은 내분비 근거를 '결론 내리기 어려움'으로 평가, EU 2022/1176에서 바디 한도를 2.2%로 하향 · 한국인 소변 BP-3 검출률 86.0%로 흔함 · 광알레르기·접촉 알레르기가 가장 흔한 유기 차단제 · 산호초 이슈로 일부 지역 금지 · 피할 사람: 광알레르기·접촉 알레르기 환자, 임신부·영유아는 얼굴·손·입술 위주 또는 무기 차단제로 대체"
+     },
+     {
+      "label": "탈크(Talc) · PFAS (불소계 화합물)",
+      "value": "탈크: 대한민국약전 탤크의 석면 기준에 부적합하면 국내 배합금지, EU는 3세 미만 아동용 파우더형 제품에 제한 · IARC 2024는 석면 없는 탈크를 2A(발암 추정)로 분류, 회음부 탈크와 난소암은 사례대조연구 중심이고 코호트는 무관(RR 1.08) · PFAS: FDA MoCRA 보고서(2025-12) 등록 제품 0.41%(1,744개·51종)에 의도적 첨가, 다수는 안전성 데이터 부족 · EU는 약 10,000종 PFAS 제한 추진 · 성분표에 없어도 검출될 수 있음 · 피할 사람: 회음부 파우더를 오래 써 온 사람, 어린이·임신부, 불소계 방수·장벽 성분을 피하려는 사람"
+     }
+    ]
+   },
+   "formulations": [
+    {
+     "name": "1. 파라벤 — 메틸·에틸·프로필·부틸파라벤",
+     "absorption": "보존제. 국내 단일 0.4%·혼합 0.8%(산 기준), EU는 여기에 프로필+부틸 합산 0.14% 별도 한도. 메틸·에틸은 피부 에스테라제로 빠르게 가수분해되지만 긴 사슬의 프로필·부틸은 더 오래 남아 에스트로겐 활성·내분비 논의의 중심입니다. EU는 3세 미만 기저귀 부위 leave-on 제품에 프로필·부틸파라벤을 금지합니다. SCCS·CIR은 현행 한도 내 안전으로 평가했고 접촉 알레르기는 드뭅니다. 피할 사람: 파라벤 패치 양성자, 기저귀 부위 영유아.",
+     "evidence": "규제·독성학 근거 높음 / 인체 유해성 근거 제한적 / 알레르기 낮음"
+    },
+    {
+     "name": "2. 페녹시에탄올 (Phenoxyethanol)",
+     "absorption": "보존제. 국내·EU 1% 한도. SCCS 2016은 1%까지 영유아 포함 전 연령 안전으로 평가했고, 동물 독성은 소비자 노출의 약 200배에서만 나타났습니다. 접촉 알레르기·접촉 두드러기는 매우 드문 사례로 보고됩니다. 피할 사람: 페녹시에탄올 알레르기 확인자, 기저귀 발진·상처처럼 장벽이 손상된 부위(자극 가능).",
+     "evidence": "규제·안전성 근거 높음 / 알레르기 매우 낮음"
+    },
+    {
+     "name": "3. 프탈레이트 — DBP·DEHP·BBP / DEP",
+     "absorption": "DBP·DEHP·BBP는 국내·EU 배합금지(비의도적 합계 100μg/g 이하). DEP는 향료 용제·고정제로 남아 있으며 FDA는 현재 사용 수준에서 안전하다고 평가하지만, '향료'로 묶이면 개별 표시 의무가 없어 성분표에서 찾기 어렵습니다. 소변 MEP 수치가 향수·헤어제품 사용과 가장 강하게 연관됩니다. 피할 사람: 임신부·영유아(노출 연구 다수), 향료 제품에서 DEP를 피하려는 사람.",
+     "evidence": "규제 근거 높음(금지 3종) / DEP 인체 근거 제한적 / 노출 연구 다수"
+    },
+    {
+     "name": "4. 포름알데히드 방출제 — DMDM하이단토인·이미다졸리디닐우레아 등",
+     "absorption": "보존제. 포름알데히드 원료 자체는 국내·EU 금지(국내 비의도적 2,000μg/g, 물휴지 20μg/g). 방출제는 DMDM하이단토인 0.6%, 이미다졸리디닐우레아 0.6%, 다이아졸리디닐우레아 0.5%, 쿼터늄-15 0.2% 한도 내 허용. EU는 2022/1181로 방출 포름알데히드 0.001%(10ppm) 초과 시 'releases formaldehyde' 표시 의무. 메타분석 접촉 알레르기: 포름알데히드 2.88%, 방출제별 1.2~2.8%. 피할 사람: 포름알데히드·방출제 패치 양성자, 알레르기성 접촉피부염 환자.",
+     "evidence": "규제 근거 높음 / 접촉 알레르기 근거 높음 / 발암은 원료·직업 노출 기준"
+    },
+    {
+     "name": "5. SLS · SLES — 소듐라우릴설페이트 / 소듐라우레스설페이트",
+     "absorption": "세정·거품 성분. 법적 배합한도 없음(SLS+붕사+에탄올 혼합물은 외음부세정제 12% 한도). SLS는 피부 지질·단백질을 탈지해 자극과 TEWL 상승이 오래 남고, SLES는 더 순하며 APG는 반응이 거의 없었습니다. '발암' 근거는 없음. 1,4-다이옥산은 SLES 등 에톡실화 공정의 미량 부산물로, SCCS 10ppm 이하 안전·국내 100μg/g 기준. 치약 SLS는 재발성 구강 궤양에 도움이 될 수 있다는 제한적 근거. 피할 사람: 건성·아토피·장벽 손상 피부, 두피 가려움·자극이 잦은 사람.",
+     "evidence": "자극성 근거 높음 / 발암 근거 없음 / 1,4-다이옥산은 별도 관리"
+    },
+    {
+     "name": "6. 향료·에센셜오일 — 리날룰·리모넨·게라니올 등",
+     "absorption": "향료 알레르겐. 국내는 25종(2020~), EU는 2023/1545로 56종을 추가해 80여 종을 0.001%(leave-on)·0.01%(rinse-off) 초과 시 개별 표시(새 제품 2026-07-31 적용). 일반인구 접촉 알레르기 20.1% 중 향료 mix I 3.5%로 니켈 다음으로 흔함. 산화 리날룰·리모넨은 환자군에서 각 7.0%·5.1%, 에센셜오일도 천연=무해가 아님. 피할 사람: 아토피·민감성·접촉피부염 환자, 향료 패치 양성자.",
+     "evidence": "접촉 알레르기 근거 매우 높음 / 천연·합성 모두 해당"
+    },
+    {
+     "name": "7. 변성알코올 · 에탄올 (Alcohol Denat.)",
+     "absorption": "용매·방부 보조·사용감 개선. 법적 한도 없음. CIR은 화장품 용매로서 안전성 평가. 휘발하며 피부 수분을 날려 건조·자극·눈 시림을 줄 수 있고, 물에 불은 피부에서는 TEWL이 유의하게 증가했습니다. FDA의 '무알코올' 표시는 특정 알코올만 뜻해 다른 알코올은 포함될 수 있음. 피할 사람: 건성·민감·장벽 손상·아토피, 알코올 제품에 따갑거나 눈 시림이 있는 사람.",
+     "evidence": "사용감·자극 근거 중간 / 전신 유해성 낮음"
+    },
+    {
+     "name": "8. BHA · BHT — 부틸하이드록시아니솔 / 부틸하이드록시톨루엔",
+     "absorption": "산화방지제. 통상 0.001~0.15% 미량. BHA는 IARC 2B(설치류 위 앞부분 종양, 인간 관련성은 낮다고 IARC도 인정)이며 SCCS 2026은 화장품 0.07%까지 안전으로 평가(단 EU 미규정·바르는 제품과 씻어내는 제품 한정). BHT는 SCCS 2021·CIR 2023이 0.8%까지 안전으로 재확인. 국내 제한 목록에 BHT가 있으나 별도 한도 없음. 'BHA'는 여드름 성분 살리실산(BHA)과 다름. 피할 사람: BHA·BHT 알레르기(드묾), 고농도 함유 제품을 반복 사용하는 경우.",
+     "evidence": "규제·안전성 근거 높음 / 미량 사용 시 위험 낮음 / 고용량 동물 종양 논란"
+    },
+    {
+     "name": "9. 옥시벤존 (벤조페논-3) — 1세대 유기 자외선차단제",
+     "absorption": "자외선 차단제·변색방지제. 국내 2.4%(얼굴·손·입술 5%), EU 6%(얼굴·손·입술)/2.2%(바디)/0.5%(기타), 미국 6%. 전신 흡수·내분비·여성 생식 관련 연구 보고가 있으나 SCCS 2021은 내분비 근거를 '결론 내리기 어려움'으로 평가, EU 2022/1176에서 바디 한도를 2.2%로 낮춤. 한국인 소변 BP-3 검출률 86.0%로 흔하고, 광알레르기·접촉 알레르기가 가장 흔한 유기 차단제. 산호초 환경 이슈로 일부 지역 금지. 피할 사람: 광알레르기·접촉 알레르기 환자, 임신부·영유아는 얼굴·손·입술 위주 또는 무기 차단제로 대체.",
+     "evidence": "규제·노출 근거 높음 / 내분비 근거 불확실 / 알레르기 근거 중간"
+    },
+    {
+     "name": "10. 탈크(Talc) · PFAS (불소계 화합물)",
+     "absorption": "탈크: 대한민국약전 탤크의 석면 기준에 부적합하면 국내 배합금지, EU는 3세 미만 아동용 파우더형 제품에 제한. IARC 2024는 석면 없는 탈크를 2A(발암 추정)로 분류, 회음부 탈크와 난소암은 사례대조연구 중심이고 코호트는 무관(RR 1.08). PFAS: 방수·발림성·장벽용 불소계 화합물로 FDA MoCRA 보고서(2025-12) 기준 등록 제품 0.41%(1,744개·51종)에 의도적 첨가, 다수는 안전성 데이터 부족. EU는 약 10,000종 PFAS 제한을 추진. 성분표에 없어도 검출될 수 있음. 피할 사람: 회음부 파우더를 오래 써 온 사람, 어린이·임신부(환경 잔류성 기준), 방수·장벽용 불소계 성분을 피하려는 사람.",
+     "evidence": "탈크: 규제·역학 근거 중간 / PFAS: 규제 강화 중·자료 부족"
+    }
+   ],
+   "claims": [
+    {
+     "quote": "“화해 20가지 주의 성분은 다 발암물질·독극물이다”",
+     "verdict": "과장 — 정부 목록이 아닌 민간 도서 목록",
+     "analysis": "20가지 주의 성분은 2009년 책 『대한민국 화장품의 비밀』에서 나온 민간 참고 목록이며, 식약처 배합금지 목록이 아닙니다. 실제로 이 목록의 상당수(파라벤·페녹시에탄올·DMDM하이단토인·이미다졸리디닐우레아·벤조페논-3·아보벤존·TEA·BHT 등)는 국내에서 농도 한도를 지켜 합법적으로 쓰이는 허용 성분입니다. 같은 목록이라도 성질은 제각각이어서 향료·SLS는 주로 자극·알레르기, BHA·BHT는 미량 산화방지제의 고용량 동물 종양 논란, 호르몬류·석면 함유 탈크·DBP·DEHP는 실제 배합금지 성분입니다. '목록에 있다=독극물'이 아니라 '왜 올랐는지'를 나눠 봐야 합니다. 화해 앱도 빨간색 표시는 '사지 말라'가 아니라 참고 정보라고 안내합니다."
+    },
+    {
+     "quote": "“‘무(Free)’가 많을수록 무조건 더 안전하다”",
+     "verdict": "사실 아님 — 라벨은 부재만 알려 준다",
+     "analysis": "무파라벤·무향료·무알코올·무설페이트는 '그 성분이 없다'는 뜻일 뿐 제품 전체의 안전 등급이 아닙니다. 2022년 연구에서 '클린' 뷰티 제품 1,470개의 93.8%에 잠재 알레르겐이 최소 1개 들어 있었고, 가장 흔한 것은 향료·식물 추출물(82.9%)과 페녹시에탄올(40.2%)이었습니다. 방부제를 뺀 제품은 미생물 오염 위험이 커지고, 무향료 대신 쓴 에센셜오일도 알레르겐 덩어리입니다. '무' 개수를 세기보다 ① 내가 반응한 성분이 무엇인지 ② 씻어내는 제품인지 남는 제품인지 ③ 향료·알코올이 피부 장벽 상태에 맞는지 보는 것이 낫습니다."
+    },
+    {
+     "quote": "“1,4-다이옥산·중금속은 성분표에 안 쓰여 있으니 아예 안 든다”",
+     "verdict": "절반만 사실 — 원료가 아니라 불순물",
+     "analysis": "1,4-다이옥산은 의도적으로 넣는 성분이 아니라 PEG·폴리에틸렌글리콜·'-eth-' 계열 계면활성제(예: SLES)를 만드는 공정에서 생기는 미량 부산물입니다. 성분표에 적히지 않는 이유가 '없어서'가 아니라 '성분이 아니라 오염물질'이기 때문입니다. FDA 조사에서는 1981년 평균 50ppm에서 1997년 19ppm으로 줄었고, 2008년 조사 제품의 80%에서는 검출되지 않았으며, SCCS는 10ppm 이하를 소비자에게 안전하다고 봤습니다. 국내도 유통화장품의 비의도적 유래 물질 기준(디옥산 100μg/g, 납 20μg/g, 수은 1μg/g 등)으로 관리합니다. 중금속도 같은 맥락에서 제품별 비의도적 한도가 있습니다."
+    },
+    {
+     "quote": "“천연 에센셜 오일은 합성 향료보다 무조건 순하다”",
+     "verdict": "사실 아님 — 천연도 알레르겐이고 산화되면 더 강해진다",
+     "analysis": "라벤더·페퍼민트·티트리 같은 에센셜오일은 수십~수백 종의 화합물 혼합물이며, 리날룰·리모넨·게라니올 같은 알레르겐이 들어 있습니다. 특히 리날룰·리모넨은 공기와 접촉해 산화하면 하이드로퍼옥사이드가 생겨 감작력이 훨씬 세집니다. 접촉피부염 환자 5,773명 분석에서 산화 리날룰 7.0%, 산화 리모넨 5.1%가 양성 반응이었고, 에센셜오일 사용 증가와 함께 알레르기 보고가 늘고 있습니다. '천연'은 안전 등급이 아니며, 아토피·민감성 피부에서는 천연 에센셜오일도 향료와 똑같이 회피 대상으로 봅니다."
+    },
+    {
+     "quote": "“배합한도가 있다는 건 그 성분이 위험해서 먹으면 안 된다는 뜻이다”",
+     "verdict": "오해 — 한도는 '이 농도까지 안전'이라는 위해평가 결과",
+     "analysis": "배합한도는 '독성이 있어서 막아 둔 선'이 아니라, 독성시험에서 나온 안전 용량과 실제 사용량을 비교해 안전 여유(MoS)를 확보하는 최대 농도입니다. 파라벤 0.4/0.8%, 페녹시에탄올 1%, DMDM하이단토인 0.6%, 벤조페논-3 2.4% 등은 피부에 바르는 조건에서 안전하다고 평가된 값입니다. 반대로 '한도가 없다'는 말이 더 안전하다는 뜻도 아닙니다(SLS·향료·BHA는 한도 없이 쓰이지만 자극·알레르기 우려가 있음). 그리고 한도는 경구 섭취를 전제로 한 기준이 아니라, 피부 도포·씻어내기 같은 사용 조건을 반영한 값입니다. 제품을 먹거나 마시거나 정해진 용도를 벗어나 쓰면 안 되는 건 별개의 이유입니다."
+    },
+    {
+     "quote": "“민감·임산부·영유아가 진짜 최우선으로 봐야 할 1순위 성분은?”",
+     "verdict": "향료·에센셜오일 1순위, 다음 방부제·알코올·SLS",
+     "analysis": "피부 반응의 빈도와 피할 수 있다는 실용성을 함께 보면 1순위는 향료·에센셜오일입니다(일반인구 향료 mix I 알레르기 3.5%, 산화 리날룰·리모넨은 환자군에서 5~7%). 아토피·민감성 피부는 향료·에센셜오일·방부제(포름알데히드 방출제 포함)·고농도 알코올·SLS 계면활성제를 우선 줄이고, 임산부는 벤조페논-3처럼 전신 흡수 논의가 있는 유기 자외선차단제를 얼굴·손·입술 중심으로 쓰거나 무기 차단제·차광으로 대체하며, 영유아는 3세 미만 기저귀 부위에 프로필·부틸파라벤 leave-on 제품과 탈크 파우더를 피하고 자극이 적은 씻어내는 제품으로 최소화하는 것이 현실적입니다. 단, 꼭 피해야 할 것은 '1순위 성분 전체'가 아니라 내가 패치테스트에서 양성인 성분입니다."
+    }
+   ],
+   "keyPoints": [
+    "먼저 구분하세요: ① 배합금지(DBP·DEHP·BBP, 석면 기준 부적합 탈크, 포름알데히드 원료) ② 배합한도(파라벤 단일 0.4%·혼합 0.8%, 페녹시에탄올 1%, DMDM·이미다졸리디닐우레아 0.6%, 벤조페논-3 2.4/5%) ③ 개별 알레르기·자극(향료·에센셜오일, 포름알데히드 방출제, SLS, 고농도 알코올) ④ 환경·잔류성(PFAS, 벤조페논-3).",
+    "파라벤: 국내 단일 0.4%·혼합 0.8%(산 기준), EU는 프로필·부틸파라벤 합산 0.14% 이하 별도 한도. 메틸·에틸은 피부에서 빨리 가수분해되고, 프로필·부틸은 더 오래 남아 내분비 논의의 중심입니다. EU는 3세 미만 기저귀 부위용 leave-on 제품에 프로필·부틸파라벤을 금지합니다.",
+    "페녹시에탄올: 국내·EU 1% 한도. SCCS 2016은 1%까지 영유아 포함 전 연령 안전으로 결론 냈고 접촉 알레르기는 매우 드뭅니다. 다만 상처·기저귀 발진처럼 장벽이 손상된 부위에는 자극이 될 수 있어 신중하게 씁니다.",
+    "프탈레이트: DBP·DEHP·BBP는 국내·EU 배합금지. 향료 용제·고정제로 남아 있는 DEP는 현재 수준에서 FDA가 안전하다고 보지만 '향료' 표기 뒤에 숨을 수 있어, 향료가 뭉뚱그려진 제품은 개별 성분을 확인할 수 없습니다. 국내 비의도적 프탈레이트 3종 합 100μg/g 기준도 있습니다.",
+    "포름알데히드 방출제(DMDM하이단토인·이미다졸리디닐우레아 등): 개별 한도 0.6%(쿼터늄-15 0.2%, 다이아졸리디닐우레아 0.5%) 내 허용. EU는 2022년부터 방출 포름알데히드 0.001%(10ppm) 초과 시 'releases formaldehyde' 표시를 요구합니다. 메타분석상 접촉 알레르기 빈도는 1.2~2.8%로 무시할 수 없습니다.",
+    "SLS·SLES: '발암' 괴담의 근거는 없습니다. 문제는 자극성입니다. SLS는 피부 지질·단백질을 탈지해 TEWL 상승을 오래 남기고, SLES는 더 순하며 APG는 거의 반응이 없었습니다. 1,4-다이옥산은 SLES 등 에톡실화 공정의 미량 부산물로 별도 관리(SCCS 10ppm 이하 안전, 국내 100μg/g)됩니다.",
+    "향료·에센셜오일: 국내는 25종(2020년부터), EU는 2023/1545로 56종을 추가해 80여 종을 0.001%(leave-on)·0.01%(rinse-off) 초과 시 개별 표시합니다. 향료 mix I은 일반인구 접촉 알레르기 3.5%로 가장 흔한 알레르겐 중 하나이고, 산화 리날룰·리모넨은 환자군에서 7.0%·5.1%나 됩니다.",
+    "변성알코올: 용매로 쓰이며 법적 한도는 없습니다. 휘발하며 수분을 날려 건조·자극·눈 시림을 유발할 수 있어 건성·민감·아토피는 고농도 제품을 피하고 보습을 병행합니다. '무알코올' 라벨은 FDA 기준으로 특정 알코올만 뜻하며 다른 알코올을 포함할 수 있습니다.",
+    "BHA·BHT: 미량(0.001~0.15%) 산화방지제입니다. BHA는 IARC 2B(설치류 위 앞부분 종양·인간 관련성 낮음)지만 SCCS 2026은 화장품 0.07%까지 안전하다고 봤고, BHT는 SCCS 2021·CIR 2023이 0.8%까지 안전으로 재확인했습니다. 'BHA'는 여드름 성분 살리실산과 다른 물질입니다.",
+    "벤조페논-3(옥시벤존): 국내 2.4%(얼굴·손·입술 5%), EU 6%/2.2%/0.5%, 미국 6%. 전신 흡수·내분비·여성 생식 관련 연구가 보고되지만 SCCS 2021은 내분비 근거를 '결론 내리기 어려움'으로 평가했고, 한국인 위해평가(2026)는 국내 2.4% 기준 MoS 100 이상으로 안전하다고 봤습니다. 한국인 소변 검출률 86.0%로 흔하고, 광알레르기·접촉 알레르기도 가장 흔한 유기 차단제입니다.",
+    "탈크: 석면 기준에 맞지 않는 탈크는 국내 배합금지, EU는 3세 미만 아동용 파우더형 제품에 제한이 있습니다. IARC 2024는 석면 없는 탈크를 '발암 추정(2A)'로 분류했지만, 회음부 탈크와 난소암의 연관은 사례대조연구 중심이고 코호트 연구는 무관(RR 1.08)했습니다.",
+    "PFAS: FDA가 MoCRA에 따라 2025년 12월 발표한 보고서에서 등록 제품의 0.41%(1,744개 제품·51종)가 PFAS를 의도적으로 첨가했고, 다수는 안전성 데이터가 부족하다고 했습니다. EU는 약 10,000종 PFAS 제한을 추진 중입니다. 성분표에 없다고 실제로 검출되지 않는 것은 아니지만, 라벨과 실제 함량이 다른 경우도 있습니다.",
+    "선택의 우선순위: ① 내가 패치테스트에서 양성인 성분 ② 향료·에센셜오일 ③ 포름알데히드 방출제 등 알레르기 보고 방부제 ④ 고농도 알코올·SLS ⑤ 전신 흡수·환경 이슈 성분(벤조페논-3·PFAS·탈크). 앱의 📚 공식 전체 사전 탭에서 식약처 사용제한 원료 7,514건을 직접 검색해 확인하세요."
+   ],
+   "cautions": [
+    "이 글은 교육·참고용이며 개인별 진단이 아닙니다. 특정 성분에 발진·가려움·화끈거림·부종이 생기면 즉시 씻어내고 사용을 중단한 뒤, 제품을 가지고 피부과에서 패치·광패치 검사를 받습니다.",
+    "배합한도·허용 목록은 식약처 고시와 EU 규정을 기준으로 한 시점의 값이며 개정될 수 있습니다. 제품을 사기 전 📚 공식 전체 사전 탭에서 최신 규제와 전성분을 확인하세요.",
+    "임신·수유 중이거나 영유아·소아가 쓸 제품은 성분 수가 아니라 사용 부위·면적·빈도를 함께 봅니다. 특히 3세 미만의 기저귀 부위에는 프로필·부틸파라벤 leave-on 제품과 탈크 파우더를 피합니다.",
+    "아토피·습진·화상·상처 등 장벽이 손상된 피부에는 페녹시에탄올·알코올·SLS·향료·에센셜오일이 평소보다 더 자극적일 수 있습니다.",
+    "'무향료'와 '무향(unscented)'은 다릅니다. 무향 제품에도 마스킹 향료가 들어갈 수 있고, 에센셜오일·식물 추출물은 향료 표시 대상이 아니면서 알레르겐이 될 수 있습니다.",
+    "'클린뷰티', '천연', '비건'은 법적 안전성 등급이 아닙니다. 제품의 안전성은 성분 이름이 아니라 정해진 안전성 평가·규제 기준과 사용 조건으로 판단합니다.",
+    "PFAS·탈크·벤조페논-3 등 환경·잔류성 이슈는 현재 규제가 계속 바뀌고 있는 영역입니다. EU·미국·국내 규정이 다르므로 해외 직구 제품은 해당 국가의 한도와 국내 반입 규정을 함께 확인해야 합니다.",
+    "BHA(부틸하이드록시아니솔)는 여드름 치료 성분 BHA(살리실산)와 이름이 같지만 완전히 다른 성분입니다. 전성분표의 영문 약어만 보고 혼동하지 않도록 정식 명칭을 확인하세요."
+   ],
+   "sources": [
+    {
+     "label": "PubMed – Parabens and their effects on the endocrine system. (Mol Cell Endocrinol 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29596967/"
+    },
+    {
+     "label": "PubMed – Paraben Toxicology. (Dermatitis 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30570577/"
+    },
+    {
+     "label": "PubMed – Parabens. (Dermatitis 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30570578/"
+    },
+    {
+     "label": "PubMed – Amended Safety Assessment of Parabens as Used in Cosmetics. (Int J Toxicol 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32723119/"
+    },
+    {
+     "label": "PubMed – Minireview: Parabens Exposure and Breast Cancer. (Int J Environ Res Public Health 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35162895/"
+    },
+    {
+     "label": "PubMed – Preliminary safety risk assessment of parabens in children's cosmetics sold in China. (Regul Toxicol Pharmacol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40886820/"
+    },
+    {
+     "label": "PubMed – Urinary parabens and their potential sources of exposure among Korean children and adolescents: Korean National Environmental Health Survey 2015-2017. (Int J Hyg Environ Health 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34119851/"
+    },
+    {
+     "label": "PubMed – Hydrolysis of a series of parabens by skin microsomes and cytosol from human and minipigs and in whole skin in short-term culture. (Toxicol Appl Pharmacol 2007)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17889094/"
+    },
+    {
+     "label": "PubMed – Safety review of phenoxyethanol when used as a preservative in cosmetics. (J Eur Acad Dermatol Venereol 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31588615/"
+    },
+    {
+     "label": "PubMed – RIFM fragrance ingredient safety assessment, 2-phenoxyethanol, CAS Registry Number 122-99-6. (Food Chem Toxicol 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31242430/"
+    },
+    {
+     "label": "PubMed – Allergic contact dermatitis to phenoxyethanol: A rare, but possible cause of hand dermatitis. (Contact Dermatitis 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34921565/"
+    },
+    {
+     "label": "PubMed – Immunologic contact urticaria from phenoxyethanol in cosmetics. (Contact Dermatitis 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34080715/"
+    },
+    {
+     "label": "PubMed – Exposure to phthalates from personal care products: Urinary levels and predictors of exposure. (Environ Res 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35358548/"
+    },
+    {
+     "label": "PubMed – Exposure risks to phthalates by cosmetics and personal care products in pregnant women and early life: Urinary levels, mechanisms, biomarkers, and mitigation strategies: a review. (Chem Biol Interact 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41138964/"
+    },
+    {
+     "label": "PubMed – Effect of prenatal phthalate exposure on fetal development and maternal/neonatal health consequences: A systematic review. (Sci Total Environ 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39079634/"
+    },
+    {
+     "label": "PubMed – An Umbrella Review of Meta-Analyses Evaluating Associations between Human Health and Exposure to Major Classes of Plastic-Associated Chemicals. (Ann Glob Health 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39183960/"
+    },
+    {
+     "label": "PubMed – Amended safety assessment of formaldehyde and methylene glycol as used in cosmetics. (Int J Toxicol 2013)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24335968/"
+    },
+    {
+     "label": "PubMed – Formaldehyde in cosmetics in patch tested dermatitis patients with and without contact allergy to formaldehyde. (Contact Dermatitis 2016)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26696132/"
+    },
+    {
+     "label": "PubMed – Contact allergy to formaldehyde releasers. Prospective multicenter study. (Contact Dermatitis 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31617596/"
+    },
+    {
+     "label": "PubMed – The Prevalence of Contact Allergy to Formaldehyde and Formaldehyde Releasers: A Systematic Review and Meta-Analysis. (Contact Dermatitis 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42035787/"
+    },
+    {
+     "label": "PubMed – Cosmetics Preservation: A Review on Present Strategies. (Molecules 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29958439/"
+    },
+    {
+     "label": "PubMed – Surfactant irritations and allergies. (Eur J Dermatol 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36856374/"
+    },
+    {
+     "label": "PubMed – Subclinical, non-erythematous irritation with an open assay model (washing): sodium lauryl sulfate (SLS) versus sodium laureth sulfate (SLES). (Food Chem Toxicol 2001)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11278060/"
+    },
+    {
+     "label": "PubMed – Profile of irritant patch testing with detergents: sodium lauryl sulfate, sodium laureth sulfate and alkyl polyglucoside. (Contact Dermatitis 2003)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12641575/"
+    },
+    {
+     "label": "PubMed – Side effects of sodium lauryl sulfate applied in toothpastes: A scoping review. (Am J Dent 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35506963/"
+    },
+    {
+     "label": "PubMed – The determination of 1,4-dioxane in cosmetic products by gas chromatography with tandem mass spectrometry. (J Chromatogr A 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31405575/"
+    },
+    {
+     "label": "PubMed – Skin Cleansing without or with Compromise: Soaps and Syndets. (Molecules 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35335373/"
+    },
+    {
+     "label": "PubMed – Prevalence of contact allergy in the general population: A systematic review and meta-analysis. (Contact Dermatitis 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30370565/"
+    },
+    {
+     "label": "PubMed – Fragrance Contact Allergy - A Review Focusing on Patch Testing. (Acta Derm Venereol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39140486/"
+    },
+    {
+     "label": "PubMed – Linalool Hydroperoxides. (Dermatitis 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31313746/"
+    },
+    {
+     "label": "PubMed – Limonene Hydroperoxides. (Dermatitis 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31433385/"
+    },
+    {
+     "label": "PubMed – Contact allergy to oxidized linalool and oxidized limonene: Patch testing in consecutive patients with dermatitis. (Contact Dermatitis 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34561893/"
+    },
+    {
+     "label": "PubMed – Allergens in Atopic Dermatitis. (Clin Rev Allergy Immunol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39924626/"
+    },
+    {
+     "label": "PubMed – Fragrance Safety in Atopic Dermatitis: A Clinical Review. (J Clin Aesthet Dermatol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43042364/"
+    },
+    {
+     "label": "PubMed – Art of Prevention: Essential Oils - Natural Products Not Necessarily Safe. (Int J Womens Dermatol 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34222588/"
+    },
+    {
+     "label": "PubMed – Fragrance allergens in cosmetic products marketed for children in Denmark. (Contact Dermatitis 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37591237/"
+    },
+    {
+     "label": "PubMed – Final report of the safety assessment of Alcohol Denat., including SD Alcohol 3-A, SD Alcohol 30, SD Alcohol 39, SD Alcohol 39-B, SD Alcohol 39-C, SD Alcohol 40, SD Alcohol 40-B, and SD Alcohol 40-C, and the denaturants, Quassin, Brucine Sulfate/Brucine, and Denatonium Benzoate. (Int J Toxicol 2008)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18569160/"
+    },
+    {
+     "label": "PubMed – Skin barrier function after repeated short-term application of alcohol-based hand rub following intervention with water immersion or occlusion. (Contact Dermatitis 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32356388/"
+    },
+    {
+     "label": "PubMed – BHT - Butylated Hydroxytoluene. (Int J Toxicol 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37751543/"
+    },
+    {
+     "label": "PubMed – A review of the occurrence, metabolites and health risks of butylated hydroxyanisole (BHA). (J Sci Food Agric 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37127924/"
+    },
+    {
+     "label": "PubMed – Butylated hydroxyanisole: Carcinogenic food additive to be avoided or harmless antioxidant important to protect food supply? (Regul Toxicol Pharmacol 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33556417/"
+    },
+    {
+     "label": "PubMed – Final report on the safety assessment of BHT(1). (Int J Toxicol 2002)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12396675/"
+    },
+    {
+     "label": "PubMed – Benzophenone-3: Comprehensive review of the toxicological and human evidence with meta-analysis of human biomonitoring studies. (Environ Int 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36805158/"
+    },
+    {
+     "label": "PubMed – Risk assessment of benzophenone-3, a UV filter in cosmetics. (Toxicol Res 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42947925/"
+    },
+    {
+     "label": "PubMed – Endocrine and Reproductive Health Considerations of Sunscreen UV Filters: Insights from a Comprehensive Review 2014-2024. (Curr Environ Health Rep 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40751801/"
+    },
+    {
+     "label": "PubMed – Assessing human exposure to organic UV filters through biomonitoring in South Korea. (Sci Total Environ 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40834517/"
+    },
+    {
+     "label": "PubMed – Sunscreens part 2: Regulation and safety. (J Am Acad Dermatol 2025)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38777185/"
+    },
+    {
+     "label": "PubMed – Sunscreens: A Review of UV Filters and Their Allergic Potential. (Dermatitis 2023)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36279254/"
+    },
+    {
+     "label": "PubMed – Talc Exposure and Risk of Ovarian Cancer: A Systematic Review and Meta-Analysis with Limited Evidence on Cervical and Endometrial Cancers. (Cancers (Basel) 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42192949/"
+    },
+    {
+     "label": "PubMed – Genital use of talc and risk of ovarian cancer: a meta-analysis. (Eur J Cancer Prev 2018)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28079603/"
+    },
+    {
+     "label": "PubMed – Asbestos Contamination in Talc-Based Cosmetics: An Invisible Cancer Risk. (Environ Health Insights 2020)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33281454/"
+    },
+    {
+     "label": "PubMed – Inhalation Toxicity of Talc. (J Aerosol Med Pulm Drug Deliv 2021)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32816595/"
+    },
+    {
+     "label": "PubMed – Are cosmetics a significant source of PFAS in Europe? product inventories, chemical characterization and emission estimates. (Environ Sci Process Impacts 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35959763/"
+    },
+    {
+     "label": "PubMed – The Total Mass of Per- and Polyfluoroalkyl Substances (PFASs) in California Cosmetics. (Environ Sci Technol 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38935436/"
+    },
+    {
+     "label": "PubMed – Per- and Polyfluoroalkyl Substances in Cosmetics and Personal Care Products: State of the Art in Human Exposure. (Toxics 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42931717/"
+    },
+    {
+     "label": "PubMed – Declared versus actual presence of PFAS in cosmetic products: an INCI list analysis and critical appraisal of current regulatory frameworks. (Environ Sci Pollut Res Int 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42742923/"
+    },
+    {
+     "label": "PubMed – Natural Is Not Always Better: The Prevalence of Allergenic Ingredients in \"Clean\" Beauty Products. (Dermatitis 2022)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35256558/"
+    },
+    {
+     "label": "PubMed – The Dark Side of Clean Beauty: Implications for Cosmetic Safety. (Int J Toxicol 2026)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43056506/"
+    },
+    {
+     "label": "식품의약품안전처 – 화장품 안전기준 등에 관한 규정 (고시 제2026-19호, 2026-03-18)",
+     "url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14956"
+    },
+    {
+     "label": "식품의약품안전처 – 화장품 원료관리 및 안전기준 안내 (2024-11)",
+     "url": "https://mfds.go.kr/brd/m_641/down.do?brd_id=plc0152&data_tp=A&file_seq=6&seq=32468"
+    },
+    {
+     "label": "식품의약품안전처 – 화장품 향료 중 알레르기 유발물질 표시 지침 (2020-01-03)",
+     "url": "https://www.mfds.go.kr/brd/m_641/view.do?seq=32444"
+    },
+    {
+     "label": "EU – Regulation (EC) No 1223/2009 on cosmetic products (EC PDF)",
+     "url": "https://health.ec.europa.eu/system/files/2016-11/cosmetic_1223_2009_regulation_en_0.pdf"
+    },
+    {
+     "label": "EU – Commission Regulation (EU) No 1004/2014 (paraben limits)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R1004"
+    },
+    {
+     "label": "EU – Commission Regulation (EU) 2022/1176 (Benzophenone-3 · Octocrylene limits)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1176"
+    },
+    {
+     "label": "EU – Commission Regulation (EU) 2022/1181 (formaldehyde releasers labelling)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1181"
+    },
+    {
+     "label": "EU – Commission Regulation (EU) 2023/1545 (fragrance allergen labelling)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1545"
+    },
+    {
+     "label": "EU SCCS – Opinion on Phenoxyethanol (SCCS/1575/16, 2016)",
+     "url": "https://health.ec.europa.eu/publications/phenoxyethanol_en"
+    },
+    {
+     "label": "EU SCCS – Opinion on Benzophenone-3 (SCCS/1625/20, 2021)",
+     "url": "https://health.ec.europa.eu/publications/benzophenone-3_en"
+    },
+    {
+     "label": "EU SCCS – Scientific Advice on Butylated Hydroxyanisole (BHA) (SCCS/1682/25, 2026)",
+     "url": "https://health.ec.europa.eu/publications/sccs-scientific-advice-butylated-hydroxyanisole-bha_en"
+    },
+    {
+     "label": "EU SCCS – Opinion on Butylated Hydroxytoluene (BHT) (SCCS/1636/21, 2021)",
+     "url": "https://health.ec.europa.eu/publications/butylated-hydroxytoluene-bht_en"
+    },
+    {
+     "label": "EU SCCS – Opinion on Butylparaben (SCCS/1651/23, 2023)",
+     "url": "https://health.ec.europa.eu/publications/butylparaben-cas-no-94-26-8-ec-no-202-318-7_en"
+    },
+    {
+     "label": "FDA – Parabens in Cosmetics",
+     "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/parabens-cosmetics"
+    },
+    {
+     "label": "FDA – Phthalates in Cosmetics",
+     "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/phthalates-cosmetics"
+    },
+    {
+     "label": "FDA – Fragrances in Cosmetics",
+     "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics"
+    },
+    {
+     "label": "FDA – Talc in Cosmetics",
+     "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/talc"
+    },
+    {
+     "label": "FDA – Per and Polyfluoroalkyl Substances (PFAS) in Cosmetics",
+     "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/and-polyfluoroalkyl-substances-pfas-cosmetics"
+    },
+    {
+     "label": "FDA – 1,4-Dioxane in Cosmetics: A Manufacturing Byproduct",
+     "url": "https://www.fda.gov/cosmetics/potential-contaminants-cosmetics/14-dioxane-cosmetics-manufacturing-byproduct"
+    },
+    {
+     "label": "FDA – \"Alcohol Free\" labeling claims",
+     "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-claims/alcohol-free"
+    },
+    {
+     "label": "DermNet – Shampoo (shampoo-associated skin problems)",
+     "url": "https://dermnetnz.org/topics/shampoo"
+    },
+    {
+     "label": "IARC – Carcinogenicity of talc and acrylonitrile (Lancet Oncology 2024, PMC)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640649/"
     }
    ],
    "levelLabel": "보통",
